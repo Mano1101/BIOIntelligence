@@ -24,6 +24,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: write        # the build job attaches the installer to a release
+
 jobs:
   build:
     name: Build the application and installer
@@ -143,6 +146,38 @@ jobs:
         with:
           name: BIOINTELLIGENCE-windows
           path: dist/BIOINTELLIGENCE
+
+      # An artifact expires and needs a signed-in browser to fetch. A
+      # release keeps a plain download link for as long as the repository
+      # exists, which is what someone who cannot build this themselves
+      # actually needs.
+      - name: Publish the installer as a release
+        if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/heads/build/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "v1.0.0-build.${{ github.run_number }}"
+          $notes = @"
+          BIOINTELLIGENCE 1.0.0 for Windows, built from ${{ github.sha }}.
+
+          **BIOINTELLIGENCE_Setup_1.0.0.exe** installs the application.
+
+          The built application passed its own self-check on this runner:
+          the catalogue loaded with 12 categories and 394 methods, Qt's web
+          engine started, and all 34 pages opened. That is a check of the
+          frozen application, not of the source.
+
+          Windows SmartScreen will warn the first time it is run: the
+          installer is not code-signed. Choose "More info" then "Run anyway".
+
+          What the test suite did on this run is in the "Run the test suite"
+          job of the same workflow run.
+          "@
+          gh release create $tag `
+            "installer\BIOINTELLIGENCE_Setup_1.0.0.exe" `
+            --title "BIOINTELLIGENCE 1.0.0 (build ${{ github.run_number }})" `
+            --notes "$notes"
+          gh release view $tag --json url --jq .url
 
   test:
     name: Run the test suite
