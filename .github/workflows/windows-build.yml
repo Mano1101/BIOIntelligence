@@ -74,9 +74,24 @@ jobs:
           # a report the step cannot find says nothing about whether the
           # check wrote one.
           $report = "$env:RUNNER_TEMP\self_check.txt"
-          & "dist\BIOINTELLIGENCE\BIOINTELLIGENCE.exe" --self-check --self-check-log "$report"
-          $code = $LASTEXITCODE
-          # The exit code of a Windows crash names the fault:
+          # Start-Process -PassThru, not "& the exe". The application is
+          # built windowed, so it is a GUI-subsystem binary, and PowerShell
+          # does not wait for one of those: "&" returned at once, left
+          # $LASTEXITCODE unset, and $null -ne 0 is true -- so this step
+          # reported a failure four times while the application was still
+          # starting up behind it, and then killed it. Nothing was ever
+          # wrong with the build those four runs.
+          $process = Start-Process -FilePath "dist\BIOINTELLIGENCE\BIOINTELLIGENCE.exe" `
+                                   -ArgumentList "--self-check","--self-check-log","$report" `
+                                   -PassThru
+          if (-not $process.WaitForExit(900000)) {
+            $process.Kill()
+            Write-Host "The self-check did not finish within 15 minutes."
+            $code = 1
+          } else {
+            $code = $process.ExitCode
+          }
+          # A Windows crash code names the fault on its own:
           #   -1073741515  0xC0000135  a DLL could not be found
           #   -1073741819  0xC0000005  access violation
           Write-Host "exit code: $code"

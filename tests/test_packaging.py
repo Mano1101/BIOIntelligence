@@ -491,3 +491,24 @@ def test_the_self_check_reports_even_with_no_console(qapp, tmp_path, monkeypatch
     text = report.read_text(encoding="utf-8")
     assert "pages: 34" in text
     assert "self-check passed" in text
+
+
+def test_the_windows_checks_wait_for_a_windowed_executable():
+    """A GUI-subsystem binary is not waited for by default.
+
+    The application is built with console=False, so PowerShell's "&" and a
+    bare path in cmd both return immediately: the exit code is whatever was
+    there before, and the check reports on a process that is still
+    starting. Four CI runs failed that way with nothing wrong with the
+    build.
+    """
+    workflow = (ROOT / ".github" / "workflows" / "windows-build.yml").read_text()
+    assert "Start-Process" in workflow and "WaitForExit" in workflow, \
+        "the workflow does not wait for the application it is checking"
+    assert '& "dist\\BIOINTELLIGENCE\\BIOINTELLIGENCE.exe" --self-check' not in workflow
+
+    script = commands(BUILD)
+    found = [line for line in script.splitlines() if "--self-check" in line]
+    assert found, "the build script does not run the self-check"
+    assert any("start /wait" in line for line in found), \
+        "the build script does not wait for the windowed executable"

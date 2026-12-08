@@ -97,8 +97,12 @@ REM  opens a window. --self-check loads the catalogue, opens all 34 pages
 REM  and says what it found, so the build fails here rather than on your
 REM  machine later.
 echo         checking the built application...
-"dist\BIOINTELLIGENCE\BIOINTELLIGENCE.exe" --self-check
+REM  "start /wait", not the path on its own: the application is built
+REM  windowed, so cmd does not wait for it and errorlevel would be whatever
+REM  the last command left behind.
+start /wait "" "dist\BIOINTELLIGENCE\BIOINTELLIGENCE.exe" --self-check
 if errorlevel 1 goto :selfcheck_failed
+if exist "dist\BIOINTELLIGENCE\self_check.txt" type "dist\BIOINTELLIGENCE\self_check.txt"
 
 REM -- 6. the installer -------------------------------------------------------
 REM  Expanded outside the block below: cmd parses a block before expanding
