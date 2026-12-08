@@ -70,11 +70,18 @@ jobs:
           # this runner and a desktop.
           QTWEBENGINE_CHROMIUM_FLAGS: "--no-sandbox --disable-gpu-compositing"
         run: |
-          & "dist\BIOINTELLIGENCE\BIOINTELLIGENCE.exe" --self-check
+          # The report goes to the runner's temp folder, not into dist:
+          # a report the step cannot find says nothing about whether the
+          # check wrote one.
+          $report = "$env:RUNNER_TEMP\self_check.txt"
+          & "dist\BIOINTELLIGENCE\BIOINTELLIGENCE.exe" --self-check --self-check-log "$report"
           $code = $LASTEXITCODE
-          $report = "dist\BIOINTELLIGENCE\self_check.txt"
+          # The exit code of a Windows crash names the fault:
+          #   -1073741515  0xC0000135  a DLL could not be found
+          #   -1073741819  0xC0000005  access violation
+          Write-Host "exit code: $code"
           Write-Host "--- what is in the build folder ---"
-          Get-ChildItem "dist\BIOINTELLIGENCE" | Select-Object Name, Length
+          Get-ChildItem "dist\BIOINTELLIGENCE" -Force | ForEach-Object { $_.Name }
           if (Test-Path $report) {
             Write-Host "--- self-check report ---"
             Get-Content $report

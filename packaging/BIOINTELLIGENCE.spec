@@ -87,6 +87,13 @@ HEAVY = [
     "pytorch_lightning", "nvidia",
     # The single-cell stack that reaches for them.
     "scanpy", "cellxgene_census", "tiledbsoma", "pydeseq2",
+    # And the JIT they pull in. The Windows build reported
+    #   Library not found: could not resolve 'tbb12.dll', dependency of
+    #   numba\np\ufunc\tbbpool.cp312-win_amd64.pyd
+    # A .pyd whose DLL is missing does not raise on import: the Windows
+    # loader fails the process, with no traceback and no exit message,
+    # which is what the built application did. Nothing here imports numba.
+    "numba", "llvmlite",
 ]
 lean = os.environ.get("BIOINTEL_BUILD", "lean").lower() != "full"
 excludes = ["tkinter", "pytest", "_pytest"] + (HEAVY if lean else [])
