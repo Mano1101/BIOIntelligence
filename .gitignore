@@ -1,0 +1,17 @@
+# Build output
+build/
+dist/
+*.spec.bak
+build_log.txt
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local caches and databases — these are a user's own data, not source
+*.sqlite
+*.sqlite3
+
+# Installers are built by CI, not committed
+installer/*.exe
+packaging/retired/stale-artifacts/

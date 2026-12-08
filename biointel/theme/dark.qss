@@ -1,0 +1,162 @@
+/* BIOINTELLIGENCE theme: dark.qss
+ *
+ * This file is the application's stylesheet. Edit it and restart the
+ * application to see the change -- no Python, no rebuild. It is ordinary
+ * Qt Style Sheet syntax, which is CSS with Qt's widget names, so Qt
+ * Designer's stylesheet editor will open it too.
+ *
+ * If this file is deleted or cannot be parsed, the application falls back
+ * to the stylesheet built into widgets.py and carries on, so a mistake
+ * here cannot stop the program starting.
+ *
+ * To start again from the shipped version: python tools/export_theme.py
+ */
+
+QWidget { font-family: "Segoe UI Variable Text", "Segoe UI", Inter, "Noto Sans", "DejaVu Sans", system-ui, sans-serif; font-size: 13px; }
+QFrame#card { background: #0e2538; border: 1px solid #1e3a52; border-radius: 10px; }
+QLabel#cardTitle { font-size: 14px; font-weight: bold; color: #22d3ee; }
+QLabel#cardBody { color: #b9d0e0; }
+QLabel#h1 { font-size: 20px; font-weight: bold; color: #e6f3fa; }
+QLabel#h2 { font-size: 15px; font-weight: bold; color: #22d3ee; }
+QLabel#hint { color: #8fa8ba; font-size: 11px; }
+QListWidget#nav { background: #081d2e; border: none; outline: 0; font-size: 13px; }
+QListWidget#nav::item { padding: 11px 14px; border-left: 3px solid transparent; color: #c6dbe9; }
+QListWidget#nav::item:selected { background: #0e2538; border-left: 3px solid #22d3ee;
+                                  color: #22d3ee; font-weight: bold; }
+QListWidget#nav::item:hover { background: #0c2336; }
+QPushButton { background: #16364e; border: 1px solid #27506d; border-radius: 6px;
+               padding: 7px 14px; color: #e6f3fa; }
+QPushButton:hover { background: #1b4260; }
+QPushButton:disabled { background: #122b3d; color: #5c7489; border-color: #1c3248; }
+QPushButton#primary { background: #22d3ee; color: #06202e; font-weight: bold; border: none;
+                       padding: 9px 16px; }
+QPushButton#primary:hover { background: #4fe3f5; }
+QPushButton#primary:disabled { background: #27566b; color: #88a6b5; }
+QLineEdit, QPlainTextEdit, QTextBrowser, QSpinBox, QDoubleSpinBox, QComboBox {
+    background: #0b2033; border: 1px solid #27506d; border-radius: 6px; padding: 5px;
+    selection-background-color: #22d3ee; selection-color: #06202e; }
+QTabWidget::pane { border: 1px solid #27506d; border-radius: 6px; }
+QTabBar::tab { background: #0c2336; padding: 7px 15px; border: 1px solid #27506d;
+                border-bottom: none; border-top-left-radius: 6px; border-top-right-radius: 6px; }
+QTabBar::tab:selected { background: #0e2538; color: #22d3ee; font-weight: bold; }
+QHeaderView::section { background: #12314a; padding: 6px; border: none;
+                        border-right: 1px solid #27506d; }
+QTableWidget, QTableView { gridline-color: #1e3a52; }
+QProgressBar { border: 1px solid #27506d; border-radius: 6px; text-align: center; }
+QProgressBar::chunk { background: #22d3ee; }
+QStatusBar { color: #9fb6c7; }
+QTextBrowser { qproperty-openExternalLinks: true; }
+
+/* ---- Home page and header (0.6.0 shell) ---------------------------- */
+QFrame#header { background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                 stop:0 #06182a, stop:0.55 #0b2b47, stop:1 #10405f);
+                 border-bottom: 1px solid #14405f; }
+QLabel#headerTag { color: #8fc7e8; font-size: 10px; letter-spacing: 2px; }
+QLabel#pill { background: #22d3ee; color: #06202e; font-weight: bold;
+               border-radius: 13px; padding: 5px 15px; }
+QPushButton#headerBtn { background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.18);
+                         border-radius: 17px; color: #e6f3fb; font-size: 15px; padding: 0; }
+QPushButton#headerBtn:hover { background: rgba(255,255,255,0.20); }
+QWidget#sidebar { background: #081d2e; }
+QLabel#navHeader { color: #7b93a7; font-size: 10px; font-weight: bold; letter-spacing: 1px;
+                    padding: 10px 14px 4px 14px; }
+QListWidget#recent { background: #081d2e; border: none; outline: 0; font-size: 13px; }
+QListWidget#recent::item { padding: 5px 10px; color: #a8c3d6; }
+QListWidget#recent::item:hover { background: #0c2336; color: #22d3ee; }
+QLabel#hero { font-size: 23px; color: #e6f3fa; }
+QFrame#chip { background: #0e2538; border: 1px solid #1e3a52; border-radius: 10px; }
+QFrame#sep { color: #27506d; }
+QFrame#group { background: #0a2134; border: 1px solid #16324a; border-radius: 10px; }
+QLabel#groupTitle { font-size: 14px; font-weight: bold; color: #22d3ee; }
+QFrame#card:hover { border: 1px solid #22d3ee; background: #12304a; }
+QFrame#card[sel="1"] { border: 2px solid #22d3ee; background: #12304a; }
+QLabel#cardTitle { font-size: 12px; font-weight: bold; color: #d7e9f5; }
+QFrame#detail { background: #0a2134; border-left: 1px solid #16324a; }
+QLabel#detailTitle { font-size: 17px; font-weight: bold; color: #22d3ee; }
+QLabel#detailSection { font-size: 12px; font-weight: bold; color: #9fd8ef;
+                        border-top: 1px solid #1b3a52; padding-top: 8px; }
+
+QFrame#headerDiv { color: rgba(255,255,255,0.22); }
+QLabel#headerTag2 { color: #6fb8e0; font-size: 9px; letter-spacing: 2.6px; }
+QTreeWidget#nav { background: #081d2e; border: none; outline: 0; font-size: 13px; }
+QTreeWidget#nav::item { padding: 7px 8px; color: #c6dbe9; border-radius: 8px; }
+QTreeWidget#nav::item:hover { background: #0c2336; }
+QTreeWidget#nav::item:selected { background: #22d3ee; color: #06202e; font-weight: bold; }
+QFrame#detailStrip { background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                      stop:0 #10405f, stop:1 #1d79c4); border-radius: 9px; }
+QLabel#detailTitle { font-size: 15px; font-weight: bold; color: #ffffff; }
+QPushButton#infoBtn { background: rgba(255,255,255,0.18); border: none; border-radius: 13px; }
+QPushButton#infoBtn:hover { background: rgba(255,255,255,0.32); }
+QLabel#cardPic { background: #06182a; border-radius: 7px; }
+
+/* ---- Menus, popups and tooltips ------------------------------------
+   Qt draws these from the palette rather than from the surfaces styled
+   above, so without explicit rules they follow the operating system's own
+   light/dark setting instead of the app's. */
+QMenuBar { background: #0a2236; color: #dceaf4;
+           border-bottom: 1px solid #1e3a52; padding: 2px 4px; }
+QMenuBar::item { background: transparent; color: #dceaf4;
+                 padding: 5px 12px; border-radius: 6px; }
+QMenuBar::item:selected { background: #16364e; color: #5fe3ff; }
+QMenuBar::item:pressed { background: #1b4260; color: #ffffff; }
+QMenu { background: #0e2b42; color: #dceaf4;
+        border: 1px solid #27506d; border-radius: 8px; padding: 5px; }
+QMenu::item { padding: 6px 24px 6px 18px; border-radius: 5px; }
+QMenu::item:selected { background: #1b4260; color: #ffffff; }
+QMenu::item:disabled { color: #7d93a6; }
+QMenu::separator { height: 1px; background: #27506d; margin: 5px 8px; }
+QComboBox QAbstractItemView {
+    background: #0e2b42; color: #dceaf4;
+    border: 1px solid #27506d; border-radius: 8px;
+    selection-background-color: #19c6f0; selection-color: #071428;
+    outline: 0; padding: 3px; }
+QToolTip { background: #0e2b42; color: #dceaf4;
+           border: 1px solid #27506d; padding: 5px 8px; }
+QLabel#statusDetail { background: #0b2033; color: #dceaf4;
+                      border: 1px solid #27506d; border-radius: 8px; padding: 11px; }
+
+/* Same reasoning as the light sheet: explicit, not palette-derived. */
+QStackedWidget { background: #07192b; }
+/* QTextEdit and the scrollbars were styled in the light sheet only, so in
+   dark mode they fell back to the platform's. */
+QTextEdit {
+    border: 1px solid #1e3a52; border-radius: 8px; padding: 5px 8px;
+    background: #0b2033; color: #e6f3fa;
+    selection-background-color: #22d3ee; selection-color: #06202e;
+}
+QTextEdit:focus { border: 1px solid #22d3ee; }
+QScrollBar:vertical { background: transparent; width: 11px; margin: 2px; }
+QScrollBar::handle:vertical { background: #1f4766; border-radius: 5px; min-height: 28px; }
+QScrollBar::handle:vertical:hover { background: #2d6286; }
+QScrollBar:horizontal { background: transparent; height: 11px; margin: 2px; }
+QScrollBar::handle:horizontal { background: #1f4766; border-radius: 5px; min-width: 28px; }
+QScrollBar::handle:horizontal:hover { background: #2d6286; }
+QScrollBar::add-line, QScrollBar::sub-line { height: 0; width: 0; }
+QScrollBar::add-page, QScrollBar::sub-page { background: transparent; }
+QDialog { background: #07192b; color: #e6f3fa; }
+QDialog QLabel, QMessageBox QLabel, QWidget QLabel { color: #e6f3fa; }
+QLabel:disabled, QCheckBox:disabled, QRadioButton:disabled { color: #6d8396; }
+QGroupBox {
+    background: #0e2538; border: 1px solid #1e3a52; border-radius: 8px;
+    margin-top: 14px; padding: 10px 8px 8px 8px; color: #e6f3fa;
+}
+QGroupBox::title {
+    subcontrol-origin: margin; subcontrol-position: top left;
+    left: 10px; padding: 0 5px; color: #22d3ee; font-weight: bold;
+}
+QCheckBox, QRadioButton { color: #e6f3fa; spacing: 7px; }
+QCheckBox::indicator, QRadioButton::indicator { width: 15px; height: 15px; }
+QCheckBox::indicator:unchecked, QRadioButton::indicator:unchecked {
+    border: 1px solid #456a85; background: #0b2033;
+}
+QCheckBox::indicator:checked, QRadioButton::indicator:checked {
+    border: 1px solid #22d3ee; background: #22d3ee;
+}
+QRadioButton::indicator { border-radius: 8px; }
+QDialogButtonBox QPushButton { min-width: 88px; }
+QScrollArea, QScrollArea > QWidget > QWidget { background: transparent; }
+QSplitter::handle { background: #12314a; }
+QTabWidget::pane { border: 1px solid #1e3a52; background: #0e2538; }
+QTabBar::tab { background: #0b2033; color: #e6f3fa; padding: 6px 12px;
+                border: 1px solid #1e3a52; border-bottom: none; }
+QTabBar::tab:selected { background: #0e2538; color: #22d3ee; font-weight: bold; }

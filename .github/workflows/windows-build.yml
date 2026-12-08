@@ -1,0 +1,99 @@
+name: Windows build
+
+# PyInstaller does not cross-compile and Inno Setup is a Windows program, so
+# the application and its installer can only be built on Windows. This job is
+# how they get built.
+#
+# It is as strict as a local build: the suite runs before the build, and the
+# built application runs its own self-check -- which loads the catalogue and
+# opens all 34 pages -- before anything is uploaded. A workflow that packages
+# without testing, or uploads an executable it never started, can hand over a
+# build that dies on launch.
+#
+# Two things come out of it, under "Artifacts" on the run's page:
+#   BIOINTELLIGENCE-windows    the application folder, run the .exe inside it
+#   BIOINTELLIGENCE-installer  BIOINTELLIGENCE_Setup_1.0.0.exe
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 120
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # requirements.txt holds only what the application needs in order to
+      # start -- measured by tools/probe_startup_imports.py, not guessed.
+      - name: Install requirements
+        run: |
+          python -m pip install --upgrade pip wheel
+          python -m pip install -r requirements.txt
+          python -m pip install pyinstaller pytest
+
+      # Allowed to fail: several of these have no Windows wheel, pysam among
+      # them. The pages that use a missing one report themselves unavailable,
+      # which is the behaviour this job is meant to produce.
+      - name: Install the optional packages (failures allowed)
+        run: python tools/install_optional.py
+
+      # Not "pytest -q": all 155 files in one process abort at interpreter
+      # shutdown on memory held by the Qt windows, after every test has
+      # passed. The runner tells that apart from a failing test.
+      - name: Run the test suite
+        run: python tools/run_tests.py
+
+      - name: Build the application
+        run: python -m PyInstaller --noconfirm --clean packaging/BIOINTELLIGENCE.spec
+
+      # --self-check builds both windows, loads the catalogue, opens all 34
+      # pages and exits with its verdict. A build missing a data file gets
+      # no further than this.
+      - name: Check the built application starts
+        run: |
+          & "dist\BIOINTELLIGENCE\BIOINTELLIGENCE.exe" --self-check
+          if ($LASTEXITCODE -ne 0) {
+            Write-Error "The built application failed its self-check"
+            exit 1
+          }
+
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
+
+      - name: Build the installer
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { $iscc = "C:\Program Files\Inno Setup 6\ISCC.exe" }
+          if (-not (Test-Path $iscc)) {
+            Write-Error "Inno Setup did not install"
+            exit 1
+          }
+          & $iscc "packaging\BIOINTELLIGENCE.iss"
+          if ($LASTEXITCODE -ne 0) {
+            Write-Error "Inno Setup failed"
+            exit 1
+          }
+          Get-ChildItem installer
+
+      - name: Upload the installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: BIOINTELLIGENCE-installer
+          path: installer/BIOINTELLIGENCE_Setup_*.exe
+          if-no-files-found: error
+
+      - name: Upload the application folder
+        uses: actions/upload-artifact@v4
+        with:
+          name: BIOINTELLIGENCE-windows
+          path: dist/BIOINTELLIGENCE

@@ -1,0 +1,1066 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BIOINTELLIGENCE page: Experiment AI
+
+     Open this in Qt Designer, change it, save it, and restart the
+     application. Wording, tooltips, fonts, colours, per-widget
+     stylesheets, sizes, tab titles and layout spacing are read back.
+
+     Adding, deleting or moving widgets is not read back: the Python
+     code holds the controls and their connections, so a control
+     removed here would still exist in the running page, and a new
+     one dragged in would have nothing wired to it. The application
+     lists anything it could not apply under Help -> Interface files.
+
+     Delete this file to go back to the shipped layout.
+-->
+<ui version="4.0">
+ <class>moduleSurface</class>
+ <widget class="ModuleFrame" name="moduleSurface">
+  <property name="visible">
+   <bool>false</bool>
+  </property>
+  <property name="font">
+   <font>
+    <family>Sans Serif</family>
+    <pointsize>9</pointsize>
+    <bold>false</bold>
+    <italic>false</italic>
+   </font>
+  </property>
+  <layout class="QVBoxLayout" name="moduleSurface.QVBoxLayout1">
+   <property name="spacing">
+    <number>8</number>
+   </property>
+   <property name="leftMargin">
+    <number>18</number>
+   </property>
+   <property name="topMargin">
+    <number>12</number>
+   </property>
+   <property name="rightMargin">
+    <number>18</number>
+   </property>
+   <property name="bottomMargin">
+    <number>12</number>
+   </property>
+   <item>
+    <layout class="QHBoxLayout" name="moduleSurface.QVBoxLayout1.QHBoxLayout1">
+     <property name="spacing">
+      <number>12</number>
+     </property>
+     <property name="leftMargin">
+      <number>0</number>
+     </property>
+     <property name="topMargin">
+      <number>0</number>
+     </property>
+     <property name="rightMargin">
+      <number>0</number>
+     </property>
+     <property name="bottomMargin">
+      <number>0</number>
+     </property>
+     <item>
+      <widget class="QLabel" name="moduleSurface.crumb1">
+       <!-- style name: crumb -->
+       <property name="text">
+        <string>&lt;span style="color:#1f7ae0;"&gt;RESEARCH COMMAND CENTER&lt;/span&gt;&amp;nbsp;&amp;nbsp;/&amp;nbsp;&amp;nbsp;&lt;span style="color:#0a1230;"&gt;SIMULATION &amp; DISCOVERY&lt;/span&gt;&amp;nbsp;&amp;nbsp;/&amp;nbsp;&amp;nbsp;&lt;span style="color:#0a1230;"&gt;EXPERIMENT AI&lt;/span&gt;</string>
+       </property>
+       <property name="font">
+        <font>
+         <family>Sans Serif</family>
+         <pointsize>9</pointsize>
+         <bold>false</bold>
+         <italic>false</italic>
+        </font>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="moduleSurface.backChip1">
+       <!-- style name: backChip -->
+       <property name="text">
+        <string>‹  Simulation &amp;&amp; Discovery</string>
+       </property>
+       <property name="font">
+        <font>
+         <family>Sans Serif</family>
+         <pointsize>9</pointsize>
+         <bold>false</bold>
+         <italic>false</italic>
+        </font>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QFrame" name="moduleSurface.moduleCard1">
+     <!-- style name: moduleCard -->
+     <property name="font">
+      <font>
+       <family>Sans Serif</family>
+       <pointsize>9</pointsize>
+       <bold>false</bold>
+       <italic>false</italic>
+      </font>
+     </property>
+     <layout class="QVBoxLayout" name="moduleSurface.moduleCard1.QVBoxLayout1">
+      <property name="spacing">
+       <number>6</number>
+      </property>
+      <property name="leftMargin">
+       <number>10</number>
+      </property>
+      <property name="topMargin">
+       <number>10</number>
+      </property>
+      <property name="rightMargin">
+       <number>10</number>
+      </property>
+      <property name="bottomMargin">
+       <number>10</number>
+      </property>
+      <item>
+       <widget class="QScrollArea" name="moduleSurface.moduleCard1.moduleScrollArea1">
+        <!-- style name: moduleScrollArea -->
+        <property name="font">
+         <font>
+          <family>Sans Serif</family>
+          <pointsize>9</pointsize>
+          <bold>false</bold>
+          <italic>false</italic>
+         </font>
+        </property>
+        <widget class="ExperimentPanel" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1">
+         <property name="font">
+          <font>
+           <family>Segoe UI Variable Text</family>
+           <bold>false</bold>
+           <italic>false</italic>
+          </font>
+         </property>
+         <layout class="QVBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.QVBoxLayout1">
+          <property name="spacing">
+           <number>8</number>
+          </property>
+          <property name="leftMargin">
+           <number>10</number>
+          </property>
+          <property name="topMargin">
+           <number>10</number>
+          </property>
+          <property name="rightMargin">
+           <number>10</number>
+          </property>
+          <property name="bottomMargin">
+           <number>10</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.h11">
+            <!-- style name: h1 -->
+            <property name="text">
+             <string>&lt;b&gt;Experiment AI&lt;/b&gt;</string>
+            </property>
+            <property name="font">
+             <font>
+              <family>Segoe UI Variable Text</family>
+              <bold>true</bold>
+              <italic>false</italic>
+             </font>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.hint1">
+            <!-- style name: hint -->
+            <property name="text">
+             <string>Start with whatever you have. Anything missing is listed rather than filled in, and every method shown names the paper it comes from.</string>
+            </property>
+            <property name="minimumHeight">
+             <number>18</number>
+            </property>
+            <property name="font">
+             <font>
+              <family>Segoe UI Variable Text</family>
+              <bold>false</bold>
+              <italic>false</italic>
+             </font>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="ScrollTabWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1">
+            <property name="font">
+             <font>
+              <family>Segoe UI Variable Text</family>
+              <bold>false</bold>
+              <italic>false</italic>
+             </font>
+            </property>
+            <tab index="0">
+             <attribute name="title">
+              <string>Experiment idea</string>
+             </attribute>
+            </tab>
+            <tab index="1">
+             <attribute name="title">
+              <string>Discover methods</string>
+             </attribute>
+            </tab>
+            <tab index="2">
+             <attribute name="title">
+              <string>Best method comparison</string>
+             </attribute>
+            </tab>
+            <tab index="3">
+             <attribute name="title">
+              <string>Missing materials</string>
+             </attribute>
+            </tab>
+            <tab index="4">
+             <attribute name="title">
+              <string>Protocol builder</string>
+             </attribute>
+            </tab>
+            <tab index="5">
+             <attribute name="title">
+              <string>Safety review</string>
+             </attribute>
+            </tab>
+            <tab index="6">
+             <attribute name="title">
+              <string>Literature evidence</string>
+             </attribute>
+            </tab>
+            <tab index="7">
+             <attribute name="title">
+              <string>What this cannot do</string>
+             </attribute>
+            </tab>
+            <widget class="QScrollArea" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea1">
+             <property name="visible">
+              <bool>false</bool>
+             </property>
+             <property name="font">
+              <font>
+               <family>Segoe UI Variable Text</family>
+               <bold>false</bold>
+               <italic>false</italic>
+              </font>
+             </property>
+             <widget class="QWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea1.QWidget1">
+              <property name="font">
+               <font>
+                <family>Segoe UI Variable Text</family>
+                <bold>false</bold>
+                <italic>false</italic>
+               </font>
+              </property>
+              <layout class="QVBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea1.QWidget1.QVBoxLayout1">
+               <property name="spacing">
+                <number>8</number>
+               </property>
+               <property name="leftMargin">
+                <number>9</number>
+               </property>
+               <property name="topMargin">
+                <number>9</number>
+               </property>
+               <property name="rightMargin">
+                <number>9</number>
+               </property>
+               <property name="bottomMargin">
+                <number>9</number>
+               </property>
+               <item>
+                <widget class="QTextBrowser" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea1.QWidget1.QTextBrowser1">
+                 <property name="font">
+                  <font>
+                   <family>Segoe UI Variable Text</family>
+                   <bold>false</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </widget>
+            <widget class="QScrollArea" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea2">
+             <property name="visible">
+              <bool>false</bool>
+             </property>
+             <property name="font">
+              <font>
+               <family>Segoe UI Variable Text</family>
+               <bold>false</bold>
+               <italic>false</italic>
+              </font>
+             </property>
+             <widget class="QWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea2.QWidget1">
+              <property name="font">
+               <font>
+                <family>Segoe UI Variable Text</family>
+                <bold>false</bold>
+                <italic>false</italic>
+               </font>
+              </property>
+              <layout class="QVBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea2.QWidget1.QVBoxLayout1">
+               <property name="spacing">
+                <number>8</number>
+               </property>
+               <property name="leftMargin">
+                <number>9</number>
+               </property>
+               <property name="topMargin">
+                <number>9</number>
+               </property>
+               <property name="rightMargin">
+                <number>9</number>
+               </property>
+               <property name="bottomMargin">
+                <number>9</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea2.QWidget1.hint1">
+                 <!-- style name: hint -->
+                 <property name="text">
+                  <string>Every method in the library is listed here with its primary source. These references were checked against the publication record; the Literature module searches PubMed live for anything beyond them.</string>
+                 </property>
+                 <property name="minimumHeight">
+                  <number>18</number>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>Segoe UI Variable Text</family>
+                   <bold>false</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QTextBrowser" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea2.QWidget1.QTextBrowser1">
+                 <property name="font">
+                  <font>
+                   <family>Segoe UI Variable Text</family>
+                   <bold>false</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </widget>
+            <widget class="QScrollArea" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea3">
+             <property name="visible">
+              <bool>false</bool>
+             </property>
+             <property name="font">
+              <font>
+               <family>Segoe UI Variable Text</family>
+               <bold>false</bold>
+               <italic>false</italic>
+              </font>
+             </property>
+             <widget class="QWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea3.QWidget1">
+              <property name="font">
+               <font>
+                <family>Segoe UI Variable Text</family>
+                <bold>false</bold>
+                <italic>false</italic>
+               </font>
+              </property>
+              <layout class="QVBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea3.QWidget1.QVBoxLayout1">
+               <property name="spacing">
+                <number>8</number>
+               </property>
+               <property name="leftMargin">
+                <number>9</number>
+               </property>
+               <property name="topMargin">
+                <number>9</number>
+               </property>
+               <property name="rightMargin">
+                <number>9</number>
+               </property>
+               <property name="bottomMargin">
+                <number>9</number>
+               </property>
+               <item>
+                <widget class="QTextBrowser" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea3.QWidget1.QTextBrowser1">
+                 <property name="font">
+                  <font>
+                   <family>Segoe UI Variable Text</family>
+                   <bold>false</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </widget>
+            <widget class="QScrollArea" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea4">
+             <property name="visible">
+              <bool>false</bool>
+             </property>
+             <property name="font">
+              <font>
+               <family>Segoe UI Variable Text</family>
+               <bold>false</bold>
+               <italic>false</italic>
+              </font>
+             </property>
+             <widget class="QWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea4.QWidget1">
+              <property name="font">
+               <font>
+                <family>Segoe UI Variable Text</family>
+                <bold>false</bold>
+                <italic>false</italic>
+               </font>
+              </property>
+              <layout class="QVBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea4.QWidget1.QVBoxLayout1">
+               <property name="spacing">
+                <number>8</number>
+               </property>
+               <property name="leftMargin">
+                <number>9</number>
+               </property>
+               <property name="topMargin">
+                <number>9</number>
+               </property>
+               <property name="rightMargin">
+                <number>9</number>
+               </property>
+               <property name="bottomMargin">
+                <number>9</number>
+               </property>
+               <item>
+                <layout class="QHBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea4.QWidget1.QVBoxLayout1.QHBoxLayout1">
+                 <property name="spacing">
+                  <number>8</number>
+                 </property>
+                 <property name="leftMargin">
+                  <number>6</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>6</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>6</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>6</number>
+                 </property>
+                 <item>
+                  <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea4.QWidget1.QLabel1">
+                   <property name="text">
+                    <string>Method</string>
+                   </property>
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QComboBox" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea4.QWidget1.QComboBox1">
+                   <property name="minimumHeight">
+                    <number>40</number>
+                   </property>
+                   <property name="minimumWidth">
+                    <number>380</number>
+                   </property>
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea4.QWidget1.primary1">
+                   <!-- style name: primary -->
+                   <property name="text">
+                    <string>Build protocol</string>
+                   </property>
+                   <property name="minimumHeight">
+                    <number>52</number>
+                   </property>
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>true</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea4.QWidget1.QPushButton1">
+                   <property name="text">
+                    <string>Export markdown…</string>
+                   </property>
+                   <property name="minimumHeight">
+                    <number>48</number>
+                   </property>
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea4.QWidget1.QPushButton2">
+                   <property name="text">
+                    <string>Export JSON…</string>
+                   </property>
+                   <property name="minimumHeight">
+                    <number>48</number>
+                   </property>
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <widget class="QTextBrowser" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea4.QWidget1.QTextBrowser1">
+                 <property name="font">
+                  <font>
+                   <family>Segoe UI Variable Text</family>
+                   <bold>false</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </widget>
+            <widget class="QScrollArea" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea5">
+             <property name="visible">
+              <bool>false</bool>
+             </property>
+             <property name="font">
+              <font>
+               <family>Segoe UI Variable Text</family>
+               <bold>false</bold>
+               <italic>false</italic>
+              </font>
+             </property>
+             <widget class="QWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea5.QWidget1">
+              <property name="font">
+               <font>
+                <family>Segoe UI Variable Text</family>
+                <bold>false</bold>
+                <italic>false</italic>
+               </font>
+              </property>
+              <layout class="QVBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea5.QWidget1.QVBoxLayout1">
+               <property name="spacing">
+                <number>8</number>
+               </property>
+               <property name="leftMargin">
+                <number>9</number>
+               </property>
+               <property name="topMargin">
+                <number>9</number>
+               </property>
+               <property name="rightMargin">
+                <number>9</number>
+               </property>
+               <property name="bottomMargin">
+                <number>9</number>
+               </property>
+               <item>
+                <widget class="QTextBrowser" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea5.QWidget1.QTextBrowser1">
+                 <property name="font">
+                  <font>
+                   <family>Segoe UI Variable Text</family>
+                   <bold>false</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </widget>
+            <widget class="QScrollArea" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea6">
+             <property name="visible">
+              <bool>false</bool>
+             </property>
+             <property name="font">
+              <font>
+               <family>Segoe UI Variable Text</family>
+               <bold>false</bold>
+               <italic>false</italic>
+              </font>
+             </property>
+             <widget class="QWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea6.QWidget1">
+              <property name="font">
+               <font>
+                <family>Segoe UI Variable Text</family>
+                <bold>false</bold>
+                <italic>false</italic>
+               </font>
+              </property>
+              <layout class="QVBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea6.QWidget1.QVBoxLayout1">
+               <property name="spacing">
+                <number>8</number>
+               </property>
+               <property name="leftMargin">
+                <number>9</number>
+               </property>
+               <property name="topMargin">
+                <number>9</number>
+               </property>
+               <property name="rightMargin">
+                <number>9</number>
+               </property>
+               <property name="bottomMargin">
+                <number>9</number>
+               </property>
+               <item>
+                <widget class="QTextBrowser" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea6.QWidget1.QTextBrowser1">
+                 <property name="font">
+                  <font>
+                   <family>Segoe UI Variable Text</family>
+                   <bold>false</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </widget>
+            <widget class="QScrollArea" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea7">
+             <property name="visible">
+              <bool>false</bool>
+             </property>
+             <property name="font">
+              <font>
+               <family>Segoe UI Variable Text</family>
+               <bold>false</bold>
+               <italic>false</italic>
+              </font>
+             </property>
+             <widget class="QWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea7.QWidget1">
+              <property name="font">
+               <font>
+                <family>Segoe UI Variable Text</family>
+                <bold>false</bold>
+                <italic>false</italic>
+               </font>
+              </property>
+              <layout class="QVBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea7.QWidget1.QVBoxLayout1">
+               <property name="spacing">
+                <number>8</number>
+               </property>
+               <property name="leftMargin">
+                <number>9</number>
+               </property>
+               <property name="topMargin">
+                <number>9</number>
+               </property>
+               <property name="rightMargin">
+                <number>9</number>
+               </property>
+               <property name="bottomMargin">
+                <number>9</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea7.QWidget1.hint1">
+                 <!-- style name: hint -->
+                 <property name="text">
+                  <string>Nothing matched yet.</string>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>Segoe UI Variable Text</family>
+                   <bold>false</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QTableWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea7.QWidget1.QTableWidget1">
+                 <property name="font">
+                  <font>
+                   <family>Segoe UI Variable Text</family>
+                   <bold>false</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea7.QWidget1.hint2">
+                 <!-- style name: hint -->
+                 <property name="font">
+                  <font>
+                   <family>Segoe UI Variable Text</family>
+                   <bold>false</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </widget>
+            <widget class="QScrollArea" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea8">
+             <property name="font">
+              <font>
+               <family>Segoe UI Variable Text</family>
+               <bold>false</bold>
+               <italic>false</italic>
+              </font>
+             </property>
+             <widget class="QWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea8.QWidget1">
+              <property name="font">
+               <font>
+                <family>Segoe UI Variable Text</family>
+                <bold>false</bold>
+                <italic>false</italic>
+               </font>
+              </property>
+              <layout class="QVBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea8.QWidget1.QVBoxLayout1">
+               <property name="spacing">
+                <number>8</number>
+               </property>
+               <property name="leftMargin">
+                <number>9</number>
+               </property>
+               <property name="topMargin">
+                <number>9</number>
+               </property>
+               <property name="rightMargin">
+                <number>9</number>
+               </property>
+               <property name="bottomMargin">
+                <number>9</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea8.QWidget1.QLabel1">
+                 <property name="text">
+                  <string>&lt;b&gt;Scientific objective&lt;/b&gt; — what are you trying to make, measure or separate?</string>
+                 </property>
+                 <property name="minimumHeight">
+                  <number>18</number>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>Segoe UI Variable Text</family>
+                   <bold>false</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPlainTextEdit" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea8.QWidget1.QPlainTextEdit1">
+                 <property name="maximumHeight">
+                  <number>70</number>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>Segoe UI Variable Text</family>
+                   <bold>false</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea8.QWidget1.QVBoxLayout1.QHBoxLayout1">
+                 <property name="spacing">
+                  <number>8</number>
+                 </property>
+                 <property name="leftMargin">
+                  <number>6</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>6</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>6</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>6</number>
+                 </property>
+                 <item>
+                  <layout class="QVBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea8.QWidget1.QVBoxLayout1.QHBoxLayout1.QVBoxLayout1">
+                   <property name="spacing">
+                    <number>8</number>
+                   </property>
+                   <property name="leftMargin">
+                    <number>6</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>6</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>6</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>6</number>
+                   </property>
+                   <item>
+                    <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea8.QWidget1.QLabel2">
+                     <property name="text">
+                      <string>&lt;b&gt;Available materials&lt;/b&gt; — one per line</string>
+                     </property>
+                     <property name="minimumHeight">
+                      <number>18</number>
+                     </property>
+                     <property name="font">
+                      <font>
+                       <family>Segoe UI Variable Text</family>
+                       <bold>false</bold>
+                       <italic>false</italic>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QPlainTextEdit" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea8.QWidget1.QPlainTextEdit2">
+                     <property name="font">
+                      <font>
+                       <family>Segoe UI Variable Text</family>
+                       <bold>false</bold>
+                       <italic>false</italic>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
+                  <layout class="QVBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea8.QWidget1.QVBoxLayout1.QHBoxLayout1.QVBoxLayout2">
+                   <property name="spacing">
+                    <number>8</number>
+                   </property>
+                   <property name="leftMargin">
+                    <number>6</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>6</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>6</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>6</number>
+                   </property>
+                   <item>
+                    <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea8.QWidget1.QLabel3">
+                     <property name="text">
+                      <string>&lt;b&gt;Equipment&lt;/b&gt; — one per line</string>
+                     </property>
+                     <property name="font">
+                      <font>
+                       <family>Segoe UI Variable Text</family>
+                       <bold>false</bold>
+                       <italic>false</italic>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QPlainTextEdit" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea8.QWidget1.QPlainTextEdit3">
+                     <property name="font">
+                      <font>
+                       <family>Segoe UI Variable Text</family>
+                       <bold>false</bold>
+                       <italic>false</italic>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
+                  <layout class="QVBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea8.QWidget1.QVBoxLayout1.QHBoxLayout1.QVBoxLayout3">
+                   <property name="spacing">
+                    <number>8</number>
+                   </property>
+                   <property name="leftMargin">
+                    <number>6</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>6</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>6</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>6</number>
+                   </property>
+                   <item>
+                    <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea8.QWidget1.QLabel4">
+                     <property name="text">
+                      <string>&lt;b&gt;Sample / source organism&lt;/b&gt;</string>
+                     </property>
+                     <property name="font">
+                      <font>
+                       <family>Segoe UI Variable Text</family>
+                       <bold>false</bold>
+                       <italic>false</italic>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QPlainTextEdit" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea8.QWidget1.QPlainTextEdit4">
+                     <property name="maximumHeight">
+                      <number>60</number>
+                     </property>
+                     <property name="font">
+                      <font>
+                       <family>Segoe UI Variable Text</family>
+                       <bold>false</bold>
+                       <italic>false</italic>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea8.QWidget1.QLabel5">
+                     <property name="text">
+                      <string>&lt;b&gt;Constraints&lt;/b&gt; — budget, time, anything fixed</string>
+                     </property>
+                     <property name="minimumHeight">
+                      <number>18</number>
+                     </property>
+                     <property name="font">
+                      <font>
+                       <family>Segoe UI Variable Text</family>
+                       <bold>false</bold>
+                       <italic>false</italic>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QPlainTextEdit" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea8.QWidget1.QPlainTextEdit5">
+                     <property name="font">
+                      <font>
+                       <family>Segoe UI Variable Text</family>
+                       <bold>false</bold>
+                       <italic>false</italic>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea8.QWidget1.QVBoxLayout1.QHBoxLayout2">
+                 <property name="spacing">
+                  <number>8</number>
+                 </property>
+                 <property name="leftMargin">
+                  <number>6</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>6</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>6</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>6</number>
+                 </property>
+                 <item>
+                  <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea8.QWidget1.primary1">
+                   <!-- style name: primary -->
+                   <property name="text">
+                    <string>Read the request and find methods</string>
+                   </property>
+                   <property name="toolTip">
+                    <string>Read the request and find methods</string>
+                   </property>
+                   <property name="minimumHeight">
+                    <number>52</number>
+                   </property>
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>true</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <widget class="QTextBrowser" name="moduleSurface.moduleCard1.moduleScrollArea1.ExperimentPanel1.ScrollTabWidget1.QScrollArea8.QWidget1.QTextBrowser1">
+                 <property name="maximumHeight">
+                  <number>170</number>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>Segoe UI Variable Text</family>
+                   <bold>false</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </widget>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>ExperimentPanel</class>
+   <extends>QWidget</extends>
+   <header>biointel</header>
+  </customwidget>
+  <customwidget>
+   <class>ModuleFrame</class>
+   <extends>QWidget</extends>
+   <header>biointel</header>
+  </customwidget>
+  <customwidget>
+   <class>ScrollTabWidget</class>
+   <extends>QTabWidget</extends>
+   <header>biointel</header>
+  </customwidget>
+ </customwidgets>
+ <resources />
+ <connections />
+</ui>

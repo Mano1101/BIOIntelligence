@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BIOINTELLIGENCE page: Modules
+
+     Open this in Qt Designer, change it, save it, and restart the
+     application. Wording, tooltips, fonts, colours, per-widget
+     stylesheets, sizes, tab titles and layout spacing are read back.
+
+     Adding, deleting or moving widgets is not read back: the Python
+     code holds the controls and their connections, so a control
+     removed here would still exist in the running page, and a new
+     one dragged in would have nothing wired to it. The application
+     lists anything it could not apply under Help -> Interface files.
+
+     Delete this file to go back to the shipped layout.
+-->
+<ui version="4.0">
+ <class />
+ <widget class="GroupPage" name="GroupPage">
+  <property name="visible">
+   <bool>false</bool>
+  </property>
+  <property name="font">
+   <font>
+    <family>Sans Serif</family>
+    <pointsize>9</pointsize>
+    <bold>false</bold>
+    <italic>false</italic>
+   </font>
+  </property>
+  <layout class="QVBoxLayout" name="GroupPage.QVBoxLayout1">
+   <property name="spacing">
+    <number>0</number>
+   </property>
+   <property name="leftMargin">
+    <number>18</number>
+   </property>
+   <property name="topMargin">
+    <number>14</number>
+   </property>
+   <property name="rightMargin">
+    <number>16</number>
+   </property>
+   <property name="bottomMargin">
+    <number>10</number>
+   </property>
+   <item>
+    <widget class="QLabel" name="GroupPage.QLabel1">
+     <property name="styleSheet">
+      <string>background:transparent; font-size:13px; font-weight:600;</string>
+     </property>
+     <property name="font">
+      <font>
+       <family>Segoe UI</family>
+       <bold>true</bold>
+       <italic>false</italic>
+      </font>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="GroupPage.QLabel2">
+     <property name="styleSheet">
+      <string>color:#0a1230; background:transparent; font-size:28px; font-weight:700;</string>
+     </property>
+     <property name="font">
+      <font>
+       <family>Segoe UI</family>
+       <bold>true</bold>
+       <italic>false</italic>
+      </font>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="GroupPage.QLabel3">
+     <property name="styleSheet">
+      <string>color:#16213a; background:transparent; font-size:14px; font-weight:400;</string>
+     </property>
+     <property name="font">
+      <font>
+       <family>Segoe UI</family>
+       <bold>false</bold>
+       <italic>false</italic>
+      </font>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QScrollArea" name="GroupPage.QScrollArea1">
+     <property name="styleSheet">
+      <string>QScrollArea{background:transparent;}QScrollArea &gt; QWidget &gt; QWidget{background:transparent;}</string>
+     </property>
+     <property name="font">
+      <font>
+       <family>Sans Serif</family>
+       <pointsize>9</pointsize>
+       <bold>false</bold>
+       <italic>false</italic>
+      </font>
+     </property>
+     <widget class="QWidget" name="GroupPage.QScrollArea1.QWidget1">
+      <property name="font">
+       <font>
+        <family>Segoe UI Variable Text</family>
+        <bold>false</bold>
+        <italic>false</italic>
+       </font>
+      </property>
+      <layout class="QGridLayout" name="GroupPage.QScrollArea1.QWidget1.QGridLayout1">
+       <property name="spacing">
+        <number>16</number>
+       </property>
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>GroupPage</class>
+   <extends>QWidget</extends>
+   <header>biointel</header>
+  </customwidget>
+ </customwidgets>
+ <resources />
+ <connections />
+</ui>

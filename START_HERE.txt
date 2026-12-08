@@ -1,0 +1,234 @@
+BIOINTELLIGENCE 1.0.0
+
+Research platform for molecular biology, structure, omics and discovery.
+Universal search:    python -m biointel.research_cli search "RAW 264.7 + LPS"
+Technique catalogue: python -m biointel.research_cli technique "Golgi-Cox"
+
+================================================================================
+  BIOINTELLIGENCE 1.0.0
+================================================================================
+
+  34 pages across sequence, genome, protein, structure, docking, dynamics,
+  omics, imaging, flow cytometry, assays, pathways and discovery work, on one
+  project database.
+
+  Every result says what was computed and what it does not mean. A docking
+  score is a ranking number, never a measured affinity. A prediction is never
+  reported as experimental confirmation. Where a tool or a database is
+  missing, the application says so rather than substituting something that
+  looks plausible.
+
+  Read KNOWN_LIMITATIONS.md once before relying on any number. It is long on
+  purpose.
+
+
+--------------------------------------------------------------------------------
+  STARTING IT
+--------------------------------------------------------------------------------
+
+  Start menu -> BIOINTELLIGENCE, or the desktop shortcut.
+
+  The first start takes 10-20 seconds: it is loading a large scientific
+  stack. After that it opens quickly.
+
+
+--------------------------------------------------------------------------------
+  FINDING YOUR WAY AROUND
+--------------------------------------------------------------------------------
+
+  The left sidebar holds six groups. Click one to see the modules in it.
+
+  The menu bar at the top has:
+      Project   new project, open project
+      View      Workspace, Build Status, light/dark theme
+      Help      how to use, about
+
+  Build Status lists every module and says what it can and cannot do, with
+  the method and the limitations for each. It is worth reading once. The
+  line at the bottom of that page says which stylesheets and page files the
+  application read at startup, and what they changed.
+
+
+--------------------------------------------------------------------------------
+  CHANGING HOW IT LOOKS
+--------------------------------------------------------------------------------
+
+  You do not need Python or a rebuild.
+
+      biointel\theme\*.qss    colours, fonts, spacing. Plain text, open in
+                              Notepad or Qt Designer's stylesheet editor.
+      biointel\ui\*.ui       one Qt Designer file per page: wording,
+                              tooltips, sizes, tab titles, spacing.
+
+  Edit a file, restart, and the change is there. A file that will not parse
+  leaves the shipped version on screen and the Build Status page says so.
+  Delete a file to go back to the shipped look.
+
+  docs\EDITING_THE_INTERFACE.md has the detail, including which stylesheet
+  wins when two of them set the same thing.
+
+
+--------------------------------------------------------------------------------
+  PAGES THAT NEED SOMETHING EXTRA
+--------------------------------------------------------------------------------
+
+  A few pages depend on packages that cannot be installed automatically on
+  Windows. Those pages say so plainly when you open them, and name what to
+  install - they do not offer a button that cannot work.
+
+      Genome Variants     needs pysam, which has no Windows build.
+                          Use WSL, Linux or a Mac for BAM variant calling.
+      Dynamics            needs OpenMM and PDBFixer, which install through
+                          conda rather than pip.
+      mzML import         needs pyteomics and psims.
+
+  Molecular docking needs nothing extra: the engine is built in. AutoDock
+  Vina is offered separately for anyone who has it.
+
+  Pages that reach a public database - PubMed, UniProt, InterPro, BLAST,
+  Reactome - need an internet connection and will say so if they cannot
+  reach it.
+
+  To see the whole picture at once:   python tools\doctor.py
+
+
+--------------------------------------------------------------------------------
+  PATHWAY DATABASES: DOWNLOAD THEM ONCE
+--------------------------------------------------------------------------------
+
+  Pathways -> Gene to pathways answers "which pathways is my gene in?" from
+  databases kept on this computer, so it works with no internet. They are
+  not shipped inside the installer; download them once from inside the page:
+
+      Pathways -> Gene to pathways -> Download or update databases
+
+  What it fetches, and why each one:
+
+      Reactome        pathways, their parent/child hierarchy, and gene
+                      membership. The hierarchy is what lets the page tell
+                      a containing pathway from a separate one.
+      WikiPathways    community-curated pathways, one species at a time.
+      Gene Ontology   biological process terms with their evidence codes.
+      NCBI gene table lets a typed symbol reach Reactome, whose files are
+                      keyed on gene ids and UniProt accessions rather than
+                      symbols. Without it, typing TP53 finds nothing in
+                      Reactome even though gene 7157 is in its pathways.
+
+  The page reports each file's size as the server sends it, and how much
+  space is free where they are going. They land in
+
+      Documents\BIOINTELLIGENCE Data\pathways
+
+  How much space: a few hundred megabytes of downloads - Reactome's two
+  membership files are the bulk of it - and a database of roughly the same
+  size built from them. Allow about 1 GB and there is room to spare. The
+  downloaded text files can be deleted afterwards; the database is the part
+  that is used.
+
+  KEGG is not among them and cannot be. KEGG states it is not a public
+  database and its bulk distribution needs a licence arranged through
+  Pathway Solutions. The KEGG option on that page queries the public
+  service per gene instead and stores nothing - it is the only part of the
+  page that needs an internet connection.
+
+
+  NO INTERNET ON THIS PC, OR WANT TO KEEP A COPY
+
+  The same page has three more buttons, and none of them fetches anything.
+
+      Import from files I already have...
+
+          Point at a folder of files downloaded any way at all - a
+          browser on another machine, a colleague, a USB stick. Each file
+          is recognised by what is inside it, not by its name, so a
+          download your browser saved as "download.txt" still imports.
+
+      Save a copy I can keep...
+
+          Writes the finished databases into one zip with a manifest:
+          what is inside, which release, when it was built, under which
+          licence, and a checksum per file.
+
+      Restore a saved copy...
+
+          Puts that zip back. The checksums are verified first; if one
+          does not match, nothing is replaced.
+
+  So: build the databases once on any machine that has internet, save the
+  copy, and restore it wherever you need it, for as long as you like. The
+  publishers' servers are never needed again.
+
+
+--------------------------------------------------------------------------------
+  TWO THINGS THAT LOOK LIKE ERRORS AND ARE NOT
+--------------------------------------------------------------------------------
+
+  1. Windows SmartScreen may show a blue box the first time you run the
+     installer: "Windows protected your PC - unknown publisher".
+     Click  More info  ->  Run anyway.
+     This is because the file is not code-signed. Signing needs a paid
+     certificate. Nothing is wrong with the file.
+
+  2. If Windows refuses to extract the zip it came in - "Access to the
+     compressed (zipped) folder is denied" - right-click the zip,
+     Properties, tick "Unblock", OK, then extract. Windows blocks a
+     downloaded archive containing an .exe until you do.
+
+
+--------------------------------------------------------------------------------
+  IF SOMETHING GOES WRONG
+--------------------------------------------------------------------------------
+
+  An unexpected error now opens a dialog naming it, with a details box you
+  can copy from. Copy that text and send it. It identifies the fault
+  directly - far better than describing what you saw.
+
+
+--------------------------------------------------------------------------------
+  WHAT IS IN THE INSTALL FOLDER
+--------------------------------------------------------------------------------
+
+  biointel\                the application
+  py\                      its own private Python; nothing else on your PC
+                           is touched by it
+  run_biointelligence.py   the entry point the shortcuts run
+  CHANGELOG_1.18.0.md       every change in this version: what it fixed, and
+                           how it was verified
+  requirements.txt         the packages, including the optional ones
+  Uninstall.exe            removes everything above
+
+
+--------------------------------------------------------------------------------
+  RUNNING FROM SOURCE INSTEAD
+--------------------------------------------------------------------------------
+
+  The source ships with the application. From the install folder:
+
+      py\Scripts\python.exe -m biointel        run it
+      py\Scripts\python.exe -m pytest -q       run the test suite
+
+
+--------------------------------------------------------------------------------
+  UNINSTALLING
+--------------------------------------------------------------------------------
+
+  Settings -> Apps -> BIOINTELLIGENCE -> Uninstall, or Uninstall.exe in the
+  install folder. Projects you saved elsewhere are not touched.
+
+================================================================================
+
+
+--------------------------------------------------------------------------------
+  RESEARCH INTELLIGENCE 1.2.0
+--------------------------------------------------------------------------------
+
+  New Python research engines are available from the source tree:
+
+      python -m biointel.research_cli gene TP53 --taxon 9606
+      python -m biointel.research_cli formula C8H10N4O2
+      python -m biointel.research_cli rhea CHEBI:15377
+      python -m biointel.research_cli balance --reactants H2:2,O2:1 --products H2O:2
+
+  These are code-level research utilities in this increment. They are not yet
+  integrated as interactive desktop tabs. Read CHANGELOG_1.18.0.md and
+  docs/ADVANCED_RESEARCH_ARCHITECTURE_1.2.0.md before use.

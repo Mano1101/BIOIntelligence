@@ -1,0 +1,3146 @@
+{
+ "images": {
+  "prompt-088-research-copilot.jpg": {
+   "topic_id": "PROMPT-088",
+   "name": "Research Copilot",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Scientific literature answer with source citations and evidence links",
+   "sha256": "279c4e91080abe3d3d6e6e0122b2ca4c03bec40df5674946fdb28cb126814221"
+  },
+  "prompt-089-rag.jpg": {
+   "topic_id": "PROMPT-089",
+   "name": "RAG",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Document retrieval pipeline with passage-level citations",
+   "sha256": "6ade56af5b3e8fae644b50d2824a48a845906e2f5763cf481f84d365cc9e6157"
+  },
+  "prompt-090-ml-workbench.jpg": {
+   "topic_id": "PROMPT-090",
+   "name": "ML Workbench",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Model training workflow with dataset split, training and evaluation panels",
+   "sha256": "b9b5448b7cd31f2ceb2154102ec09cee0056271ee288804905acf9981c2c0b96"
+  },
+  "prompt-091-classification-regression.jpg": {
+   "topic_id": "PROMPT-091",
+   "name": "Classification/regression",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "Confusion matrix, ROC/PR curves and regression residual plot",
+   "sha256": "b10c1eccea89081a0f27a3b73112f91e5a5b52d3c7243a03d2fa974ef3c70938"
+  },
+  "prompt-092-clustering-dimensionality-reduction.jpg": {
+   "topic_id": "PROMPT-092",
+   "name": "Clustering/dimensionality reduction",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "PCA/UMAP/t-SNE embedding with class labels",
+   "sha256": "43a669aa9200f77d90e1c579525e4226c183ee269699e028377e7f70fc2b10aa"
+  },
+  "prompt-093-explainable-ai.jpg": {
+   "topic_id": "PROMPT-093",
+   "name": "Explainable AI",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "Feature importance / SHAP summary plot with uncertainty note",
+   "sha256": "1ed482ec8ee8bb2fbc14c1bfea9c5ad66390b7b5efef90f13ce6dd1ceaa1b9d1"
+  },
+  "prompt-094-model-calibration-ood.jpg": {
+   "topic_id": "PROMPT-094",
+   "name": "Model calibration/OOD",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "Calibration curve, prediction uncertainty and out-of-distribution map",
+   "sha256": "29a659bac3d805618d947542d01263a105c8cb62f92a5be01d9459d86d513468"
+  },
+  "prompt-095-model-registry.jpg": {
+   "topic_id": "PROMPT-095",
+   "name": "Model registry",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Model card and dataset card example with version/licence/validation fields",
+   "sha256": "00b1641433ce79a41f49ff1c21819f612ade6f908eb239c07b1bd40a7b904373"
+  },
+  "prompt-002-project-dashboard.jpg": {
+   "topic_id": "PROMPT-002",
+   "name": "Project dashboard",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Realistic research project dashboard screenshot-style visual showing projects, datasets and analyses",
+   "sha256": "d94c0e307bcb38e65f3d054c2b3659fdfa41d23eaf7328c83a1361f7075d0e76"
+  },
+  "prompt-003-gene-intelligence-engine.jpg": {
+   "topic_id": "PROMPT-003",
+   "name": "Gene Intelligence Engine",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Gene-to-evidence knowledge graph linking gene, transcript, protein, pathway, disease and publications",
+   "sha256": "e19c979405c1ec6881b8c6107934d7bd8e8dde1904ab86996d65957d00f3038e"
+  },
+  "prompt-004-unified-id-resolver.jpg": {
+   "topic_id": "PROMPT-004",
+   "name": "Unified ID resolver",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Entity resolution diagram showing NCBI Gene, Ensembl, UniProt, ChEBI, PDB and related identifiers",
+   "sha256": "a98a786daf6fdeefba3746be669156f912454ce657c9b23859da6e7d77ddae4f"
+  },
+  "prompt-005-biology-domain-atlas.jpg": {
+   "topic_id": "PROMPT-005",
+   "name": "Biology Domain Atlas",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Scientific domain map / biology knowledge atlas",
+   "sha256": "de7707f75e6d475cd6f96c55af5939ecec79deb518bda8db5b5aa8e3a43e51b9"
+  },
+  "prompt-006-learning-and-project-builder.jpg": {
+   "topic_id": "PROMPT-006",
+   "name": "Learning and Project Builder",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Research project template workflow with objectives, datasets, methods and outputs",
+   "sha256": "e657079042c1b000366709330a17d383f6fa5caf6e457f28c920cc1b00c7387e"
+  },
+  "ai-compute.jpg": {
+   "topic_id": "BASE-043",
+   "name": "Ai Compute",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "A compute node or a training run on screen. Avoid glowing-brain stock art.",
+   "sha256": "a9c8f18588ba549ac87261e13dcfde0f178305b7ae02bff9ea202b3d91b91aa5"
+  },
+  "archive.jpg": {
+   "topic_id": "BASE-009",
+   "name": "Archive",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "A storage/archive system, or a data repository interface on screen.",
+   "sha256": "0620d15111bb379d0b77e716ac22ed067c186317cc3ad4541addb9faf439b90d"
+  },
+  "datacentre.jpg": {
+   "topic_id": "BASE-016",
+   "name": "Datacentre",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "A data centre aisle with server racks.",
+   "sha256": "5a8d867de00c18b5f6557893ae38b6c5d42976f36ff2574a8d6fce7438d4b0ca"
+  },
+  "gpu-cluster.jpg": {
+   "topic_id": "BASE-036",
+   "name": "Gpu Cluster",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "GPU cards in a server, or a compute cluster rack.",
+   "sha256": "0e29aca1c3282b4e99271ddc8301cbfb4b4008b99e4b27d517cd3f8ab1827d4b"
+  },
+  "network.jpg": {
+   "topic_id": "BASE-037",
+   "name": "Network",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Network switches and patch cabling in a rack.",
+   "sha256": "cb451bdc0f169f93373a59b7b3fe66c9f02a60ecbd7fdad41eb8f81d414216af"
+  },
+  "security.jpg": {
+   "topic_id": "BASE-032",
+   "name": "Security",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "A hardware security module, a key/token, or an audit log on screen.",
+   "sha256": "01450e09616a69e9dc12984eac20af78e3ae04357ee2938435ba16e45b0543db"
+  },
+  "storage.jpg": {
+   "topic_id": "BASE-044",
+   "name": "Storage",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "A disk array or storage rack. Hardware, not a cloud icon.",
+   "sha256": "35bc42253ba4a602d6b3dcff85a183d046fa5ebd4c8784431b2f3cb8f89e9ed7"
+  },
+  "prompt-096-repository-discovery.jpg": {
+   "topic_id": "PROMPT-096",
+   "name": "Repository discovery",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Scientific repository search results with accession, organism and dataset metadata",
+   "sha256": "d9ac2613bbc3b22b8419562aa0d44aea2600e8af4cd7561b975b3ba304f2fa8c"
+  },
+  "prompt-097-data-transfer.jpg": {
+   "topic_id": "PROMPT-097",
+   "name": "Data transfer",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Local-to-cloud/institutional data transfer queue with checksums and provenance",
+   "sha256": "4a58df7bf988ab1a3feda192b1d6299be2ed1046ab604a2f2a051a591d77b5c4"
+  },
+  "prompt-098-knowledge-graph.jpg": {
+   "topic_id": "PROMPT-098",
+   "name": "Knowledge graph",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Gene-protein-compound-pathway-publication evidence graph",
+   "sha256": "6aa8588082f1ac9ed11f0c43e94f0b54a61e82c1e953d21ccc3944f76234249a"
+  },
+  "alignment.jpg": {
+   "topic_id": "BASE-017",
+   "name": "Alignment",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "A multiple sequence alignment on screen, coloured by residue, with conservation visible.",
+   "sha256": "5e484a5993758dab38aa5905a25d3120b745f9bd1459b18bcc80a027aa7e3d72"
+  },
+  "chromatogram.jpg": {
+   "topic_id": "BASE-049",
+   "name": "Chromatogram",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "A real Sanger sequencing trace: four coloured peaks along a baseline, with base calls.",
+   "sha256": "310eb8bc29fcd560dd91f5a1a29226fe863b647558f09b2041e36973183dcc7d"
+  },
+  "equations.jpg": {
+   "topic_id": "BASE-023",
+   "name": "Equations",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Differential equations written on a blackboard or whiteboard. Real equations, legible.",
+   "sha256": "dded6e55f230d589c57c9ff51771abf12cb5581de358aad883589c3b72172d54"
+  },
+  "journals.jpg": {
+   "topic_id": "BASE-003",
+   "name": "Journals",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Bound scientific journals on shelves, or an open journal page. Must read as scientific literature, not a general library.",
+   "sha256": "6a27ce3c96c0103d30ab41e83b12075ad6a4638a870d0a4a64ab5c157212666c"
+  },
+  "notebook.jpg": {
+   "topic_id": "BASE-024",
+   "name": "Notebook",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "A laboratory notebook being written in, with real handwritten entries.",
+   "sha256": "4aec9a9e3e5c10c233ca1d66e02988f298d021182e18ba61af20dac6b6279020"
+  },
+  "pathway.jpg": {
+   "topic_id": "BASE-002",
+   "name": "Pathway",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "A metabolic pathway map with metabolites and enzymes. Must be legible at thumbnail size.",
+   "sha256": "b638b5b4cd199e33fd7c1e4dd6df42067b47f556f3a18a963fc532e4574501cb"
+  },
+  "phylo-tree.jpg": {
+   "topic_id": "BASE-045",
+   "name": "Phylo Tree",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "A phylogenetic tree with labelled tips and branch lengths. A real published tree, not a clip-art diagram.",
+   "sha256": "e3d01186ccf90c91f209b069f7bad0340f7f6622231d8c7db686fab4d666cc0f"
+  },
+  "planning.jpg": {
+   "topic_id": "BASE-054",
+   "name": "Planning",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "An experimental design laid out: a plate map, a randomisation sheet, a protocol being planned.",
+   "sha256": "59f4d65231ab6ff439cd4df7e1eb74245aa44c251b74df00efa4d832c0814a13"
+  },
+  "popgen.jpg": {
+   "topic_id": "BASE-033",
+   "name": "Popgen",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "A population structure plot (PCA or admixture bars), or a haplotype map. Data, not a crowd photo.",
+   "sha256": "50b0a189a7f7bcb61fef3683c6975001d50a865722754a1771b521c84c206350"
+  },
+  "poster.jpg": {
+   "topic_id": "BASE-025",
+   "name": "Poster",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "A scientific poster or a figure panel. Text need not be readable; it must read as a research figure.",
+   "sha256": "df609ce078ae9b7ca71744af3477fdd1a0fd8110062d274283d46df7c5f10a9f"
+  },
+  "software.jpg": {
+   "topic_id": "BASE-026",
+   "name": "Software",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "A scientific application interface on screen \u2014 plots, tables, controls.",
+   "sha256": "686fa1468fe7e086656cd8a5940d3ec65724a4d2d976b1defa535dd45bdacaa1"
+  },
+  "stats.jpg": {
+   "topic_id": "BASE-006",
+   "name": "Stats",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "Statistical output or plots on paper or screen: a fit with residuals, a boxplot, a model summary.",
+   "sha256": "a30ef5ceb5ae6ff596c548a286b29d27d19a2ff2bfbfff48f538703b9a13be6f"
+  },
+  "workflow.jpg": {
+   "topic_id": "BASE-012",
+   "name": "Workflow",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "A workflow/pipeline diagram, or a screen showing a running pipeline with steps.",
+   "sha256": "98abbbbafab19f51ca134d9598e031b8dd73f026741ac7e2c4a419202f73dcba"
+  },
+  "prompt-070-fcs-analysis.jpg": {
+   "topic_id": "PROMPT-070",
+   "name": "FCS analysis",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "FSC/SSC dot plot with cell population gates",
+   "sha256": "4560c4e655582c33e8dfa287170a90a371efb3a3eebda6a05bf080a4827bb3f6"
+  },
+  "prompt-071-compensation.jpg": {
+   "topic_id": "PROMPT-071",
+   "name": "Compensation",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "Multicolour flow cytometry compensation matrix / spillover plot",
+   "sha256": "0427523dc5485fa2da427f8bc4635d082fd3ddcbd8afe6d6888856fb7468fbe5"
+  },
+  "prompt-072-gating-hierarchy.jpg": {
+   "topic_id": "PROMPT-072",
+   "name": "Gating hierarchy",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Sequential gating strategy with parent-child populations",
+   "sha256": "10f04a329b2f844ba267750ded452c1f1b3464417b6b1a4d5a0610a58f92dbe5"
+  },
+  "prompt-073-elisa.jpg": {
+   "topic_id": "PROMPT-073",
+   "name": "ELISA",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "96-well plate reader data and four-parameter logistic standard curve",
+   "sha256": "86ebea2c13e05b57ba96c1943e019e584f2834376835925a7d26dfb660364727"
+  },
+  "prompt-074-qpcr.jpg": {
+   "topic_id": "PROMPT-074",
+   "name": "qPCR",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "Amplification curves and melt curves with threshold line",
+   "sha256": "cef0be48e13241c7f614404e857719c7c09b1bed258e690b7203de0c79194127"
+  },
+  "prompt-075-western-blot-analysis.jpg": {
+   "topic_id": "PROMPT-075",
+   "name": "Western blot analysis",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "Western blot membrane with densitometry lane quantification",
+   "sha256": "8afe80777c42cdb66e8ea84b121fdcb63e78b914cfb3eebfe89a2d86712920d5"
+  },
+  "prompt-076-enzyme-kinetics.jpg": {
+   "topic_id": "PROMPT-076",
+   "name": "Enzyme kinetics",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "Michaelis-Menten curve with fitted Km and Vmax",
+   "sha256": "693c5975c06b63d677cbfdd87f86401322eb0fb5a160115100de4cdd0cb945bb"
+  },
+  "prompt-077-experimental-design.jpg": {
+   "topic_id": "PROMPT-077",
+   "name": "Experimental design",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "Randomisation, blocking and plate layout visual",
+   "sha256": "151381c59454f69c581d8eac08a371303a50a03f2e85dfcc66fc43feb83888f7"
+  },
+  "prompt-078-replicate-hierarchy.jpg": {
+   "topic_id": "PROMPT-078",
+   "name": "Replicate hierarchy",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Project-study-biological replicate-sample-technical replicate relationship diagram",
+   "sha256": "3909ea97220b27d53d4a563b2df6e1fc9903ad3a04406cdb2fd3fe2d47933789"
+  },
+  "prompt-079-statistics.jpg": {
+   "topic_id": "PROMPT-079",
+   "name": "Statistics",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "Individual data points with group summaries, confidence intervals and effect sizes",
+   "sha256": "d480d443394f140d99f257c35e302ba5e33f816cd188e9110bcff3de6cdae378"
+  },
+  "automation.jpg": {
+   "topic_id": "BASE-050",
+   "name": "Automation",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "A liquid-handling robot or an automated plate handler in a lab.",
+   "sha256": "f24bdfb0761a4c4cf6274755e3a63032e0bb6cd82edd721d53c102c24631484b"
+  },
+  "bioreactor.jpg": {
+   "topic_id": "BASE-038",
+   "name": "Bioreactor",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "A stirred-tank bioreactor or fermenter with its control unit.",
+   "sha256": "472cdc5b4feb7a627aeb58aee4cfaf9d083747a53b15c3591921db19f0c13820"
+  },
+  "cell-diagram.jpg": {
+   "topic_id": "BASE-027",
+   "name": "Cell Diagram",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "A eukaryotic cell with labelled organelles, or an electron micrograph where organelles are identifiable.",
+   "sha256": "8d1c03c4df4f45c80ed9a1c65f66bfaa80aa237c0df1b624460e0e985513672c"
+  },
+  "confocal.jpg": {
+   "topic_id": "BASE-039",
+   "name": "Confocal",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "A confocal or research fluorescence microscope, whole instrument with its optics visible.",
+   "sha256": "68f13cb9ecb0c22e6867e4603ebed7d5d81f9bdebc9c8c5187e45aa8c15dea0e"
+  },
+  "culture-flask.jpg": {
+   "topic_id": "BASE-028",
+   "name": "Culture Flask",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Culture flasks or plates with medium, in a hood or on a bench.",
+   "sha256": "6ce93819743000683a5037dd16b5d7d62aab9a55443403c4cb9eb7fec9c95027"
+  },
+  "cytometer.jpg": {
+   "topic_id": "BASE-018",
+   "name": "Cytometer",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "A flow cytometer or cell sorter, the instrument with its fluidics or sample loader visible.",
+   "sha256": "16216bb344d6df4dec8295718f0c298f366525e63b6c5d31e555771279af9065"
+  },
+  "ddpcr.jpg": {
+   "topic_id": "BASE-055",
+   "name": "Ddpcr",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "A droplet digital PCR instrument or a droplet generator.",
+   "sha256": "84f826c6e9fc3fc54a3df32803eccf4cb6f169377db7e73958ced6b8eeb70cc3"
+  },
+  "glassware.jpg": {
+   "topic_id": "BASE-034",
+   "name": "Glassware",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Chemistry glassware in use: flasks, condenser, stirrer. A real bench, not a stock arrangement.",
+   "sha256": "b2f6e867d052ffdc4e3e172d65004adc6be827c0e2383ac39faea09d35a220b1"
+  },
+  "hplc.jpg": {
+   "topic_id": "BASE-051",
+   "name": "Hplc",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "An HPLC/FPLC stack with columns and pumps.",
+   "sha256": "ec53a6953b386935ae8a64a6d23c52088926466db7af8f4928d227a70a5a36c4"
+  },
+  "lab-bench.jpg": {
+   "topic_id": "BASE-056",
+   "name": "Lab Bench",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "A working molecular biology bench: pipettes, racks, tubes, a centrifuge. People optional, faces not needed.",
+   "sha256": "5773d22e380f18ab557a6a62fe7457ec97f1a8b83439d89fd09d59c8fa177800"
+  },
+  "live-imaging.jpg": {
+   "topic_id": "BASE-040",
+   "name": "Live Imaging",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "A microscope with a stage-top incubator or an environmental chamber.",
+   "sha256": "67d4caea99a7081be38fff04cfd87ae0ace6fa73fdbea02f351e88c543c39aaf"
+  },
+  "mass-spec.jpg": {
+   "topic_id": "BASE-019",
+   "name": "Mass Spec",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "A mass spectrometer in a laboratory. The instrument, not a spectrum.",
+   "sha256": "7c135d23a9d9cc06010c6c466ea851702ae78a8f8bb362d8e16dd46feadaf248"
+  },
+  "microfluidics.jpg": {
+   "topic_id": "BASE-004",
+   "name": "Microfluidics",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "A microfluidic chip with channels and droplets, or a single-cell partitioning device.",
+   "sha256": "5d29966efe45b31ff887b88c1dad0e43a4e52a7fdc9257fcb50f21df363613a9"
+  },
+  "microplate.jpg": {
+   "topic_id": "BASE-013",
+   "name": "Microplate",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "A 96-well plate with a colour gradient across wells, or a plate reader with a plate loaded.",
+   "sha256": "f990c3f44b222f172768ac309ed55fb3308b13b98aae3cc9754211e8e6cea43c"
+  },
+  "nanopore.jpg": {
+   "topic_id": "BASE-057",
+   "name": "Nanopore",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "A portable nanopore sequencer, device in hand or on a bench with a flow cell.",
+   "sha256": "f80de93875914a6e7559f95ee13e94528502445be6f062aca7961e0b2c83742e"
+  },
+  "pharma.jpg": {
+   "topic_id": "BASE-046",
+   "name": "Pharma",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Tablets/capsules, or a pharmacology bench. Avoid branded packaging.",
+   "sha256": "8c548aeb808ac35ee20d4d27138351ab4a9154504b4653baabf15063afdf33b3"
+  },
+  "purification.jpg": {
+   "topic_id": "BASE-010",
+   "name": "Purification",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "A protein purification setup: FPLC, fraction collector, or columns on a bench.",
+   "sha256": "e372632209d58ee1bb768148a59ef7f9a6c422a40463a1f510512ef67beae7dc"
+  },
+  "sequencer.jpg": {
+   "topic_id": "BASE-001",
+   "name": "Sequencer",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "A benchtop next-generation sequencer, or a loaded flow cell. The instrument itself, not a marketing render.",
+   "sha256": "5fa9c35e5d82de045c56d46e54ad39261fc4242bfda261901affaeb1130d3911"
+  },
+  "workstation.jpg": {
+   "topic_id": "BASE-029",
+   "name": "Workstation",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "A desktop computer on a lab bench showing data or a analysis screen. Not a stock office desk.",
+   "sha256": "9d4f2a096f89629027d2b422a547ac8e9015379a734a180ccc847c6ef9f22865"
+  },
+  "prompt-056-image-metadata.jpg": {
+   "topic_id": "PROMPT-056",
+   "name": "Image metadata",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Microscopy image with channel/Z/T metadata and scale bar",
+   "sha256": "b1fc546aad102366d0661e90edeff1b2156a9a652e43f156a15046592fabd9b0"
+  },
+  "prompt-057-brightfield.jpg": {
+   "topic_id": "PROMPT-057",
+   "name": "Brightfield",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Brightfield cultured cells or tissue section micrograph",
+   "sha256": "7abade1202bd440f4004239897a3c789fd382b90054d9c57de23328de9fe57d0"
+  },
+  "prompt-058-fluorescence.jpg": {
+   "topic_id": "PROMPT-058",
+   "name": "Fluorescence",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Multi-channel immunofluorescence image with nuclei and marker channels",
+   "sha256": "4c5e480ae699e0d3b86b98b4145a3ab55e41f5a1dbcce81c2f0ea8229e6ae5cd"
+  },
+  "prompt-059-confocal.jpg": {
+   "topic_id": "PROMPT-059",
+   "name": "Confocal",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Confocal z-stack / optical section microscopy image",
+   "sha256": "d0a417547e1bb64ed84a651ced0fbfb472498df6a540df76298e47e17c109879"
+  },
+  "prompt-060-segmentation.jpg": {
+   "topic_id": "PROMPT-060",
+   "name": "Segmentation",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Original microscopy field beside cell/nucleus segmentation mask",
+   "sha256": "de9de9bfc109c261acd0f06c6d01bdd43705197837d9179359cbaa9fb7e54838"
+  },
+  "prompt-061-cellpose-stardist.jpg": {
+   "topic_id": "PROMPT-061",
+   "name": "Cellpose / StarDist",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Cell instance segmentation overlay with object boundaries and labels",
+   "sha256": "c6cec1a928612b644b43cc8729123ec0bd644b3977f5a1f8cbec07ae2408311e"
+  },
+  "prompt-062-qupath-fiji.jpg": {
+   "topic_id": "PROMPT-062",
+   "name": "QuPath / Fiji",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Whole-slide image with annotations, ROIs and measurement overlays",
+   "sha256": "0aca2e88c56b7d6fc9fd422bea8b1522fa46e6b3efaa54dd86190f1e9efacf7f"
+  },
+  "prompt-063-luxol-fast-blue.jpg": {
+   "topic_id": "PROMPT-063",
+   "name": "Luxol Fast Blue",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "LFB-stained brain section with white-matter region annotation",
+   "sha256": "ce9ddf30569e2e20bf4b9d5d28b440c0895852a579d62040fbb19aeaba5f292c"
+  },
+  "prompt-064-immunofluorescence-quantification.jpg": {
+   "topic_id": "PROMPT-064",
+   "name": "Immunofluorescence quantification",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "GFAP, MBP and cFos marker channels with quantification overlays",
+   "sha256": "76878f51cf22a8e3b438a2984048e65e19673490bbd8d9a0927848fe4528d9a5"
+  },
+  "prompt-065-neuronal-morphology.jpg": {
+   "topic_id": "PROMPT-065",
+   "name": "Neuronal morphology",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Golgi-Cox stained neuron with dendritic arbor",
+   "sha256": "19dbe68a0647b9058970ef80561b75aeac02f62b2d12633897ae068e269666b2"
+  },
+  "prompt-067-3d-scientific-studios.jpg": {
+   "topic_id": "PROMPT-067",
+   "name": "3D Scientific Studios",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Segmented cell/organelle 3D mesh and volumetric microscopy view",
+   "sha256": "8dd9a3fc8b69ab7614396dc5c021f61dcebdef6b39e54090303ba4ad3fd529a3"
+  },
+  "prompt-068-live-cell-dynamics.jpg": {
+   "topic_id": "PROMPT-068",
+   "name": "Live-cell dynamics",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Time-lapse cell images showing morphology or cell-death progression",
+   "sha256": "a22ab0d9cf1e45f4db6240b6a40631c64c2b963a3f390e6a308eef58912f010c"
+  },
+  "prompt-069-calcium-imaging.jpg": {
+   "topic_id": "PROMPT-069",
+   "name": "Calcium imaging",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Calcium fluorescence field and \u0394F/F time-series traces",
+   "sha256": "670bf1b84f3ba56a54de6737c5aec761f4309661502aa39f70206078261d2f43"
+  },
+  "prompt-007-genome-browser.jpg": {
+   "topic_id": "PROMPT-007",
+   "name": "Genome browser",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "Genome browser track screenshot with genes, transcripts, variants and coverage",
+   "sha256": "2c0d8dac91416b54876de0aa160045c46fbb9c687178c4db8399056bebd40357"
+  },
+  "prompt-008-variant-analysis.jpg": {
+   "topic_id": "PROMPT-008",
+   "name": "Variant analysis",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "Variant annotation table with SNV, indel, allele and consequence tracks",
+   "sha256": "633e5232a8b4e1d6c832a4ab949a4d8f686d33fe9b34148a88fe1e89810f0ef9"
+  },
+  "prompt-009-structural-variants.jpg": {
+   "topic_id": "PROMPT-009",
+   "name": "Structural variants",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "CNV and structural-variant genome plot / circos-style view",
+   "sha256": "cf7ca5329d23d51a65b1e6d281f603bbbe116654bcd0903c0ae12a49dc13ec4c"
+  },
+  "prompt-010-epigenomics.jpg": {
+   "topic_id": "PROMPT-010",
+   "name": "Epigenomics",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "ATAC-seq / ChIP-seq / CUT&Tag coverage tracks and peak calls",
+   "sha256": "e31dc8434529022a9ecc6c77a1e879532630bb88f88395d9cf8d65b48a28320c"
+  },
+  "prompt-011-metagenomics.jpg": {
+   "topic_id": "PROMPT-011",
+   "name": "Metagenomics",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "Microbiome taxonomic abundance and community composition visualization",
+   "sha256": "7c27238fab1e8149e06468930dfb6f891ab1cf718e4279a46ccdaca14ede77e5"
+  },
+  "prompt-012-crispr-guide-design.jpg": {
+   "topic_id": "PROMPT-012",
+   "name": "CRISPR guide design",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Guide RNA target alignment with PAM, mismatches and off-target loci",
+   "sha256": "fe4c9565eb9d48e496c91f99226f3b302f25bb6f75bc5ad1a09ca69879eddf33"
+  },
+  "prompt-013-primer-design.jpg": {
+   "topic_id": "PROMPT-013",
+   "name": "Primer design",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Primer pair map showing amplicon, forward/reverse primers and melting-temperature output",
+   "sha256": "fdad6c43888c1bf0a6672f34c8ef763f501391ac864a5ab9c277dc3915cf7639"
+  },
+  "prompt-014-synthetic-biology.jpg": {
+   "topic_id": "PROMPT-014",
+   "name": "Synthetic biology",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Promoter-RBS-gene-terminator genetic circuit / SBOL plasmid map",
+   "sha256": "742d9324c582b84ae345f642350e4c6d7dc5fa017f0a013134fe5f7e2b8df6b6"
+  },
+  "prompt-016-codon-optimisation.jpg": {
+   "topic_id": "PROMPT-016",
+   "name": "Codon optimisation",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "Codon usage and sequence optimisation comparison with protein identity preserved",
+   "sha256": "e265dbab34725a889f524d8c20bf21b754fd8a2a11aea06f380e920dc229022a"
+  },
+  "prompt-017-population-genetics.jpg": {
+   "topic_id": "PROMPT-017",
+   "name": "Population genetics",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "Pedigree chart, haplotype blocks, linkage disequilibrium and allele-frequency plots",
+   "sha256": "14c2be035e0c379e8dcfdf17d983ffd9fddcc47b3e7e6ac18de621392e44669a"
+  },
+  "prompt-018-pharmacogenomics.jpg": {
+   "topic_id": "PROMPT-018",
+   "name": "Pharmacogenomics",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Drug-gene variant association visual with genotype-to-evidence mapping; no dosing graphics",
+   "sha256": "0935d24854a2e606c1d7d9508c92799b9890d6a72daf6dfa868248996102e2ba"
+  },
+  "active-site.jpg": {
+   "topic_id": "BASE-014",
+   "name": "Active Site",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "A ligand bound in a binding pocket, surface or stick representation, interactions visible.",
+   "sha256": "19a840bbb8d728c2b94f77eced9b72d3e0dab8766122a69f74747016c210a580"
+  },
+  "antibody.jpg": {
+   "topic_id": "BASE-015",
+   "name": "Antibody",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "An IgG structure or a clear antibody schematic with the Y shape, heavy and light chains visible.",
+   "sha256": "ea085cd0ab2a352e21f8a92585619808829d3ad8b98c478afcbbe2bb23646ad9"
+  },
+  "chromatin.jpg": {
+   "topic_id": "BASE-020",
+   "name": "Chromatin",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "A nucleosome structure, or chromatin fibre. DNA wrapped around a histone core must be readable.",
+   "sha256": "5b34b97533107414f9fcc923a8aedc8b20fb740efa3e4fee8d0ccd3177f00365"
+  },
+  "crispr.jpg": {
+   "topic_id": "BASE-041",
+   "name": "Crispr",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Cas9 bound to guide RNA and DNA, as a structure or a clear mechanism figure.",
+   "sha256": "cafee0787612ccd42051cc6e0524a6a93d862ab02ca2b4e0413b9f19b4ff85d1"
+  },
+  "dna-helix.jpg": {
+   "topic_id": "BASE-021",
+   "name": "Dna Helix",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "A physical or rendered DNA double helix. Prefer a real ball-and-stick model photographed on a bench.",
+   "sha256": "5110a601688ab13b5a4974dc054bb1803746fc455ba1a14c54a6431dbd1a6855"
+  },
+  "domains.jpg": {
+   "topic_id": "BASE-047",
+   "name": "Domains",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "A domain architecture diagram, or a structure coloured by domain.",
+   "sha256": "613bd577e0dd472fadcd64eed8056cca48806a5e4fc0d06b448799c1d667d431"
+  },
+  "md-sim.jpg": {
+   "topic_id": "BASE-005",
+   "name": "Md Sim",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "A solvated simulation box, or an MD trajectory snapshot with water and ions.",
+   "sha256": "372ab262d598e84476bd98169a722a1110ee03990736ba9e40799f8898d439c2"
+  },
+  "membrane.jpg": {
+   "topic_id": "BASE-035",
+   "name": "Membrane",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "A lipid bilayer with an embedded membrane protein, as a structure or a clear figure.",
+   "sha256": "899dd29bd66c9cd757d34295cc54ee151dcbbc8f4f2d5f6baae2b51e91c2d74e"
+  },
+  "protein-fold.jpg": {
+   "topic_id": "BASE-007",
+   "name": "Protein Fold",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "A protein cartoon/ribbon rendering: helices and sheets clearly distinguishable.",
+   "sha256": "ace36208be12360de9dcb8d214f947ee77abdf8f405bf104c7d94139ab2c46a8"
+  },
+  "rna.jpg": {
+   "topic_id": "BASE-048",
+   "name": "Rna",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "An RNA secondary or tertiary structure: stems, loops, or a folded ribozyme.",
+   "sha256": "f4f7ae8c9c6bbb481c35834fc536451998ed38880091544a7eeded2ba9bdf497"
+  },
+  "prompt-042-bulk-rna-seq.jpg": {
+   "topic_id": "PROMPT-042",
+   "name": "Bulk RNA-seq",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "RNA-seq QC, read distribution, PCA and sample correlation plots",
+   "sha256": "56a2a79f8376891d10a54cd4ef616fe67b0b51e2871850c77337d1bdc85e0610"
+  },
+  "prompt-043-differential-expression.jpg": {
+   "topic_id": "PROMPT-043",
+   "name": "Differential expression",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "Volcano plot and MA plot with labelled genes",
+   "sha256": "c67d6dec4778a7bcbe8659e8919ff715a1efc93c9b125a86e35c40577dec5926"
+  },
+  "prompt-044-single-cell-rna-seq.jpg": {
+   "topic_id": "PROMPT-044",
+   "name": "Single-cell RNA-seq",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "UMAP/t-SNE cell clusters with cell-type labels",
+   "sha256": "c1cfc2d9f5a585683573ff9abb16155230480895d29ebd59aba7f8ad56425655"
+  },
+  "prompt-046-trajectory-analysis.jpg": {
+   "topic_id": "PROMPT-046",
+   "name": "Trajectory analysis",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "Pseudotime trajectory overlaid on single-cell embedding",
+   "sha256": "de7e7374b6067135549f79f756e6bfcc1eed6903cf7f3c87ac377bc2360554e7"
+  },
+  "prompt-047-cell-cell-communication.jpg": {
+   "topic_id": "PROMPT-047",
+   "name": "Cell-cell communication",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Ligand-receptor interaction chord/circle plot or network",
+   "sha256": "e77bb494742faee22594fac18e064fa8046f4a502227fba9201c9da3bce4dc65"
+  },
+  "prompt-048-spatial-transcriptomics.jpg": {
+   "topic_id": "PROMPT-048",
+   "name": "Spatial transcriptomics",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Tissue image with spatial gene-expression spots / spatial feature map",
+   "sha256": "e11aad63df5bf9d9f1d196fdcf2845a109b217fc08ff64b88cc9d01b2924b411"
+  },
+  "prompt-049-multiome.jpg": {
+   "topic_id": "PROMPT-049",
+   "name": "Multiome",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "Paired RNA and ATAC embedding / gene activity visualization",
+   "sha256": "5c5d7fe906c2afaf9be46a1349e39f11189739b7dd767004fd10c76fab090ec1"
+  },
+  "prompt-050-long-read-transcriptomics.jpg": {
+   "topic_id": "PROMPT-050",
+   "name": "Long-read transcriptomics",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "Isoform structure and read alignment visualization",
+   "sha256": "2097f453109e1185141c3d0e819884bd0bf455a3b4047c3852239477ef5a9fb8"
+  },
+  "prompt-051-proteomics-dda-dia.jpg": {
+   "topic_id": "PROMPT-051",
+   "name": "Proteomics DDA/DIA",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "MS/MS spectrum with peptide fragment-ion annotation",
+   "sha256": "f7261c1cfc76e9a06f0d0feee32b7449cc0d421336818f62e860577052f355ca"
+  },
+  "prompt-052-peptide-identification.jpg": {
+   "topic_id": "PROMPT-052",
+   "name": "Peptide identification",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "Peptide-spectrum match with b/y ion series",
+   "sha256": "9400c5708957e64e695e8c39c01a82e53c8df1620e81c5eebaec0ff6eb3020ea"
+  },
+  "prompt-053-ptm-localisation.jpg": {
+   "topic_id": "PROMPT-053",
+   "name": "PTM localisation",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Fragment-ion spectrum with PTM site localisation probabilities",
+   "sha256": "e484b186c2dfd6b1ad7f22681ba40902caf7fd70a2c377485eab8abe0524b84f"
+  },
+  "prompt-054-metabolomics-lipidomics.jpg": {
+   "topic_id": "PROMPT-054",
+   "name": "Metabolomics/lipidomics",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "LC-MS chromatogram and metabolite feature table",
+   "sha256": "482cac181af8d6375ff2935ac702e4677d29a6772acc7a8e877d181e8d8f5834"
+  },
+  "prompt-055-multi-omics-integration.jpg": {
+   "topic_id": "PROMPT-055",
+   "name": "Multi-omics integration",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Integrated gene-protein-metabolite network and matched sample heatmap",
+   "sha256": "218d0bb6d5c455f970aec412d74d1144dd2b0cba28cbfcbb4d81e00b83c2736b"
+  },
+  "prompt-019-protein-sequence-and-domains.jpg": {
+   "topic_id": "PROMPT-019",
+   "name": "Protein sequence and domains",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "Protein domain architecture with residue ranges and conserved motifs",
+   "sha256": "533ac4b8c3d71f2175ee54a294cc03211f9cd51de0ee4b737a7effdc8aad055b"
+  },
+  "prompt-020-ptm-analysis.jpg": {
+   "topic_id": "PROMPT-020",
+   "name": "PTM analysis",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "Protein sequence map with phosphorylation, glycosylation, acetylation and other PTM sites",
+   "sha256": "63083bb43b6b4a0a230b13424995e652a06a8c9b7ef5b212cf7b1f7c8928d8f8"
+  },
+  "prompt-022-antibody-sequence.jpg": {
+   "topic_id": "PROMPT-022",
+   "name": "Antibody sequence",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "Antibody heavy/light chains with framework and CDR1/CDR2/CDR3 regions highlighted",
+   "sha256": "06993b6c0ec979ac7cb6dbed8507ff12e3d24b05c0ffa26d4ef2bce2837c2f06"
+  },
+  "prompt-023-antibody-developability.jpg": {
+   "topic_id": "PROMPT-023",
+   "name": "Antibody developability",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "Antibody developability dashboard: aggregation, charge, hydrophobicity and liability plots",
+   "sha256": "5e3dabef09ea3190ceada3d0cb25f2a83cdca8c217bb4983ddd138b646f3a01e"
+  },
+  "prompt-024-epitope-paratope.jpg": {
+   "topic_id": "PROMPT-024",
+   "name": "Epitope / paratope",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Antibody-antigen complex with epitope and paratope residues highlighted",
+   "sha256": "af907aa601bdf9db5b652fe34898198e809766af1ebe095a535f9864e64e16be"
+  },
+  "prompt-025-bcr-tcr-repertoire.jpg": {
+   "topic_id": "PROMPT-025",
+   "name": "BCR/TCR repertoire",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "BCR/TCR V(D)J segment and clonotype distribution visualization",
+   "sha256": "b0fe438b351dd991ff70a145a523af3a5686ade167fc6bfa308d521e65c98a01"
+  },
+  "prompt-026-clonotype-lineage.jpg": {
+   "topic_id": "PROMPT-026",
+   "name": "Clonotype lineage",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Clonal lineage tree with somatic hypermutation branches",
+   "sha256": "9a755ab6ba741571dd5ea3932307c9e9e8c190a2091ecc12c9dccb78e84dfaf7"
+  },
+  "prompt-027-peptide-mhc.jpg": {
+   "topic_id": "PROMPT-027",
+   "name": "Peptide-MHC",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Peptide bound in MHC groove, with anchor residues indicated",
+   "sha256": "db98b41e5d03777ac303a26b87bfc9a2e6e2d0105956cb7492a6d1560345d03b"
+  },
+  "prompt-028-affinity-maturation.jpg": {
+   "topic_id": "PROMPT-028",
+   "name": "Affinity maturation",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Antibody affinity maturation sequence/lineage comparison schematic",
+   "sha256": "f282ab2e8824b9ae9e483818d079a61ab353d1da4abcfa013bac20d31c688087"
+  },
+  "prompt-080-pathway-simulation.jpg": {
+   "topic_id": "PROMPT-080",
+   "name": "Pathway simulation",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Signalling pathway with nodes, reactions, compartments and directionality",
+   "sha256": "9b3c6b81d1b4218bcac19b14e9612f6e203061346aa56b6e492e701687f5f21a"
+  },
+  "prompt-081-ode-stochastic-models.jpg": {
+   "topic_id": "PROMPT-081",
+   "name": "ODE/stochastic models",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "ODE model diagram and time-course simulation curves",
+   "sha256": "23ff3548d586845522d9bcd705175dcefc3ef4f9ee0b40693e92f28c58623e92"
+  },
+  "prompt-082-fba.jpg": {
+   "topic_id": "PROMPT-082",
+   "name": "FBA",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Metabolic flux map with reaction flux values",
+   "sha256": "d1b2ccfe61a052f9dee57bd84ecb9f9a963ef5cab849094056f121a6bbe7d98d"
+  },
+  "prompt-083-dynamic-fba.jpg": {
+   "topic_id": "PROMPT-083",
+   "name": "Dynamic FBA",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "Time-resolved substrate/product concentration and flux curves",
+   "sha256": "db457c6029bf4b2968a3a667dfaa618bd392fd5adfddcdd0dff66b0d5d6a4eae"
+  },
+  "prompt-084-metabolic-engineering.jpg": {
+   "topic_id": "PROMPT-084",
+   "name": "Metabolic engineering",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Engineered strain metabolic network with pathway bottlenecks",
+   "sha256": "6c27d3803b944bd32738cfc685d683e936bff0982b8fb9d8da67bec96026d196"
+  },
+  "prompt-085-biosynthetic-pathway-catalogue.jpg": {
+   "topic_id": "PROMPT-085",
+   "name": "Biosynthetic pathway catalogue",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Literature-backed biosynthetic pathway with enzymes, cofactors and genes",
+   "sha256": "4a29082871fb8c58f2ad65245ee57868016b4196e27f9ab05c0224399ca28183"
+  },
+  "prompt-086-live-cell-blueprint.jpg": {
+   "topic_id": "PROMPT-086",
+   "name": "Live Cell Blueprint",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Cell cross-section with organelles, signalling and metabolic compartments",
+   "sha256": "cf8ff635330bd47b5ab51dfa34467944c9077e7743a6199b79e1dff013ba72f3"
+  },
+  "prompt-087-sensitivity-analysis.jpg": {
+   "topic_id": "PROMPT-087",
+   "name": "Sensitivity analysis",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "Parameter sensitivity tornado plot / uncertainty bands",
+   "sha256": "fcc3517a1244431154dd2279f7b817ec9f5228a7dcd3e60a6284abbc80c9f64f"
+  },
+  "agar-plate.jpg": {
+   "topic_id": "BASE-011",
+   "name": "Agar Plate",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Discrete bacterial colonies on an agar plate, photographed from above.",
+   "sha256": "4bcd65775bb532c7225ae87f9dfc5860c40eb9b7abfd7ed0e6f8617656ca98cf"
+  },
+  "agarose-gel.jpg": {
+   "topic_id": "BASE-059",
+   "name": "Agarose Gel",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "An agarose gel under UV/blue light with DNA bands and a ladder.",
+   "sha256": "4d52e186cbe56c2ad1f3c5b6e86e76afb5576cca0281a423b597e931234fb64a"
+  },
+  "crystal.jpg": {
+   "topic_id": "BASE-060",
+   "name": "Crystal",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Protein crystals under a microscope, or a diffraction pattern.",
+   "sha256": "b3f58d19ddc006f19a531679e0f66474611db137ae476b6ef7658061c8b979fe"
+  },
+  "fluor-cells.jpg": {
+   "topic_id": "BASE-008",
+   "name": "Fluor Cells",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "A fluorescence micrograph of cultured cells: stained nuclei plus one or two other channels.",
+   "sha256": "4354c57ae6461ca1f527d24609153d41b46138e4237bbdfbaac8e878e309706e"
+  },
+  "histology.jpg": {
+   "topic_id": "BASE-030",
+   "name": "Histology",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "An H&E or IHC tissue section at a magnification where cells and structure are both visible.",
+   "sha256": "40ad02104a564dbbae96b1257f9cd5b3804729d2da5f9ea5f60677273753790c"
+  },
+  "lymphocyte.jpg": {
+   "topic_id": "BASE-042",
+   "name": "Lymphocyte",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "A stained blood smear or a micrograph of lymphocytes/macrophages. A real micrograph.",
+   "sha256": "0a2b4fa9ed6c4f48c6a110115ed7df7154b97cd52b991f5baca2b52ea1bef629"
+  },
+  "neuron.jpg": {
+   "topic_id": "BASE-022",
+   "name": "Neuron",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "A stained neuron with visible dendrites \u2014 Golgi, or fluorescent labelling.",
+   "sha256": "9b2de6ff5778644bb41ba7276878234b44db7bc78b16e40de7aecb3105ef15bb"
+  },
+  "sds-page.jpg": {
+   "topic_id": "BASE-031",
+   "name": "Sds Page",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "A stained SDS-PAGE gel: lanes, a ladder, discrete bands.",
+   "sha256": "f0460c45e6be08c9ef9fde720a2ea2efca83e1155caff8288ab850fb7cc240a7"
+  },
+  "prompt-029-structure-validation.jpg": {
+   "topic_id": "PROMPT-029",
+   "name": "Structure validation",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "Protein structure validation plot / Ramachandran plot",
+   "sha256": "b90f826b9eb4ead4a9cd04d1c01146347acf84c41b57e2328b106598618f0b1c"
+  },
+  "prompt-030-structure-alignment.jpg": {
+   "topic_id": "PROMPT-030",
+   "name": "Structure alignment",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Superposed protein structures with aligned regions and RMSD visual",
+   "sha256": "8f6f7c7390f81f58883c2df7caaa179a80833c639c4f30377a5f85eb95e9c421"
+  },
+  "prompt-031-molecular-docking.jpg": {
+   "topic_id": "PROMPT-031",
+   "name": "Molecular docking",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Protein-ligand docking pose in binding pocket with ligand sticks and residue labels",
+   "sha256": "be7763f107ac9fc23943fe2325d1b29ab5f4eaed434653ec0d5cc16731b6671e"
+  },
+  "prompt-032-interaction-analysis.jpg": {
+   "topic_id": "PROMPT-032",
+   "name": "Interaction analysis",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "2D ligand interaction diagram showing hydrogen bonds, hydrophobic contacts and residues",
+   "sha256": "d1afd1b42bbeed8572d9c05e361733f418b852e79934ad962f737ac79c78afc0"
+  },
+  "prompt-033-molecular-dynamics.jpg": {
+   "topic_id": "PROMPT-033",
+   "name": "Molecular dynamics",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Molecular dynamics trajectory snapshot showing solvated protein, water and ions",
+   "sha256": "235169a0bd949ff5df7b2f4beba27fb5c779d7741935b6c5fcda3d4279df7a4f"
+  },
+  "prompt-034-trajectory-analysis.jpg": {
+   "topic_id": "PROMPT-034",
+   "name": "Trajectory analysis",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "RMSD, RMSF, radius of gyration and hydrogen-bond time series panels",
+   "sha256": "c61b8f71f4bfbc9651d4175ecf8727f474ba792dc0d0b7a356d58516a35cc3bf"
+  },
+  "prompt-035-cheminformatics.jpg": {
+   "topic_id": "PROMPT-035",
+   "name": "Cheminformatics",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "2D chemical structure, molecular fingerprint and conformer view",
+   "sha256": "00175b3cd30601bb7a2f3a3a2bedd823fb819fe2f531c68adbc6309d578b7924"
+  },
+  "prompt-036-admet-dmpk.jpg": {
+   "topic_id": "PROMPT-036",
+   "name": "ADMET/DMPK",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "ADMET endpoint radar/heatmap with applicability-domain and uncertainty labels",
+   "sha256": "61581c5b38f629e0d1150fc82f25714b7d9b2610a75a26c5fe5976abb5a04a5d"
+  },
+  "prompt-037-structural-alerts.jpg": {
+   "topic_id": "PROMPT-037",
+   "name": "Structural alerts",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "PAINS/reactive metabolite structural alert examples on molecular structures",
+   "sha256": "a0fd85742ac63ec89c1b32108bc588db67fdca8267616049ff30b7c07d3524af"
+  },
+  "prompt-038-cyp-transporter.jpg": {
+   "topic_id": "PROMPT-038",
+   "name": "CYP/transporter",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "CYP metabolism and transporter interaction pathway diagram",
+   "sha256": "ba26a5a11cac9cf047301a44235a21c3098ea705df01eca486a4b6220a952f21"
+  },
+  "prompt-039-pk-pd.jpg": {
+   "topic_id": "PROMPT-039",
+   "name": "PK/PD",
+   "kind": "example plot",
+   "label": "Example plot \u2014 invented numbers, not results",
+   "description": "Concentration-time curve, clearance curve and PBPK compartment model",
+   "sha256": "af3cdc29340a3f35742d14742d996de1d5f881b33daeb1f1bc91485968f4c3fa"
+  },
+  "prompt-040-retrosynthesis.jpg": {
+   "topic_id": "PROMPT-040",
+   "name": "Retrosynthesis",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Retrosynthetic route tree with reaction disconnections",
+   "sha256": "01d0a768817f321ed45437ef32c2c48d5023953353906a8dbafb2ee42dda52a0"
+  },
+  "prompt-041-molecule-cell-interaction.jpg": {
+   "topic_id": "PROMPT-041",
+   "name": "Molecule-cell interaction",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Molecule-to-cell target engagement and phenotype workflow visual",
+   "sha256": "d324e7cbe217d12c44459bd8a0f95eb7ded1d7944a2d2130c0a0fd035b0ffbe7"
+  },
+  "prompt-102-external-tool-registry.jpg": {
+   "topic_id": "PROMPT-102",
+   "name": "External tool registry",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Installed/missing/blocked scientific tools registry interface",
+   "sha256": "1f89d6a81ace19f7c689fe84f76acb9c0bbc11715a02747e028fa3d3456f2b29"
+  },
+  "prompt-103-resource-monitor.jpg": {
+   "topic_id": "PROMPT-103",
+   "name": "Resource monitor",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "CPU, RAM, disk and job resource monitor screenshot",
+   "sha256": "b2af5fa0ca5245ac2e1f3aeccb7735e3513a2b315a8b9fa6fa16e19d854a9a35"
+  },
+  "prompt-104-security-and-credentials.jpg": {
+   "topic_id": "PROMPT-104",
+   "name": "Security and credentials",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Credential vault / API key status view without showing secrets",
+   "sha256": "19e90e1e97a69235ac604ab9794301aeb6bc83675d439e7b16e1373a0ffc0f65"
+  },
+  "prompt-105-diagnostics.jpg": {
+   "topic_id": "PROMPT-105",
+   "name": "Diagnostics",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "System diagnostics and support bundle interface",
+   "sha256": "66a032f81a931f6a1cc4fa6dba737d9a5f6e6a40d56563a0b8043bd8d4cc3db6"
+  },
+  "prompt-099-workflow-dag.jpg": {
+   "topic_id": "PROMPT-099",
+   "name": "Workflow DAG",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Scientific workflow DAG with typed inputs, outputs and validation gates",
+   "sha256": "676117a07efdaefe3194f382189196a8c247d9a7eae8ed7321f2c8625ac90623"
+  },
+  "prompt-100-provenance-graph.jpg": {
+   "topic_id": "PROMPT-100",
+   "name": "Provenance graph",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Dataset-to-analysis-to-result lineage graph",
+   "sha256": "a489f6f3ecf82da61e766a644ee8089f5c5a43681c62446a7b86de3217ab64a3"
+  },
+  "prompt-101-analysis-manifest.jpg": {
+   "topic_id": "PROMPT-101",
+   "name": "Analysis manifest",
+   "kind": "illustration",
+   "label": "Illustration \u2014 not a photograph",
+   "description": "Analysis manifest / reproducibility bundle view with hashes and software versions",
+   "sha256": "cd75b2433c649b878371fb9931a0fa7073ed71853fdf3bee57b2b2a77dd60167"
+  }
+ },
+ "items": {
+  "01 Research Command Center": {
+   "image": "lab-bench.jpg",
+   "source": "subject"
+  },
+  "02 Molecular & Genomic Intelligence": {
+   "image": "sequencer.jpg",
+   "source": "subject"
+  },
+  "03 Protein & Antibody Engineering": {
+   "image": "hplc.jpg",
+   "source": "subject"
+  },
+  "04 Structural Biology & Dynamics": {
+   "image": "crystal.jpg",
+   "source": "subject"
+  },
+  "05 Omics Intelligence": {
+   "image": "sequencer.jpg",
+   "source": "subject"
+  },
+  "06 Microscopy & Image Intelligence": {
+   "image": "confocal.jpg",
+   "source": "subject"
+  },
+  "07 Flow Cytometry & Experimental Science": {
+   "image": "cytometer.jpg",
+   "source": "subject"
+  },
+  "08 Simulation & Systems Biology": {
+   "image": "workstation.jpg",
+   "source": "subject"
+  },
+  "09 AI Research & Discovery": {
+   "image": "network.jpg",
+   "source": "subject"
+  },
+  "10 Data Integration Hub": {
+   "image": "datacentre.jpg",
+   "source": "subject"
+  },
+  "11 Workflow & Reproducibility Center": {
+   "image": "notebook.jpg",
+   "source": "subject"
+  },
+  "12 System & Tool Management": {
+   "image": "workstation.jpg",
+   "source": "subject"
+  },
+  "1.1 Dashboard & Workspace": {
+   "image": "workstation.jpg",
+   "source": "subject"
+  },
+  "1.2 Research Intelligence": {
+   "image": "journals.jpg",
+   "source": "subject"
+  },
+  "1.3 Data Packs & Reference Databases": {
+   "image": "storage.jpg",
+   "source": "subject"
+  },
+  "1.4 Gene Intelligence Engine": {
+   "image": "prompt-003-gene-intelligence-engine.jpg",
+   "source": "specific"
+  },
+  "1.5 Learning & Project Builder": {
+   "image": "prompt-006-learning-and-project-builder.jpg",
+   "source": "specific"
+  },
+  "2.1 Sequence Analysis": {
+   "image": "chromatogram.jpg",
+   "source": "subject"
+  },
+  "2.2 Alignment & Phylogeny": {
+   "image": "phylo-tree.jpg",
+   "source": "subject"
+  },
+  "2.3 Variants & Domains": {
+   "image": "domains.jpg",
+   "source": "subject"
+  },
+  "2.4 Genome Variants (NGS)": {
+   "image": "sequencer.jpg",
+   "source": "subject"
+  },
+  "2.5 Advanced Genomics & Epigenomics": {
+   "image": "prompt-010-epigenomics.jpg",
+   "source": "specific"
+  },
+  "2.6 Molecular Biology & CRISPR": {
+   "image": "crispr.jpg",
+   "source": "subject"
+  },
+  "2.7 Synthetic Biology & Strain Engineering": {
+   "image": "prompt-014-synthetic-biology.jpg",
+   "source": "specific"
+  },
+  "2.8 Population & Pharmaco-genetics": {
+   "image": "prompt-017-population-genetics.jpg",
+   "source": "specific"
+  },
+  "3.1 Protein Analysis": {
+   "image": "prompt-019-protein-sequence-and-domains.jpg",
+   "source": "specific"
+  },
+  "3.2 Antibody Engineering": {
+   "image": "prompt-022-antibody-sequence.jpg",
+   "source": "specific"
+  },
+  "3.3 Protein Design & AI Models": {
+   "image": "protein-fold.jpg",
+   "source": "subject"
+  },
+  "3.4 Immunology Intelligence": {
+   "image": "lymphocyte.jpg",
+   "source": "subject"
+  },
+  "4.1 Structure Viewer & Lab": {
+   "image": "protein-fold.jpg",
+   "source": "subject"
+  },
+  "4.2 Molecular Docking": {
+   "image": "prompt-031-molecular-docking.jpg",
+   "source": "specific"
+  },
+  "4.3 Molecular Dynamics": {
+   "image": "prompt-033-molecular-dynamics.jpg",
+   "source": "specific"
+  },
+  "4.4 Chemistry & Cheminformatics": {
+   "image": "prompt-035-cheminformatics.jpg",
+   "source": "specific"
+  },
+  "4.5 ADMET & DMPK Intelligence": {
+   "image": "prompt-036-admet-dmpk.jpg",
+   "source": "specific"
+  },
+  "4.6 Molecule-Cell Interaction Simulator": {
+   "image": "prompt-041-molecule-cell-interaction.jpg",
+   "source": "specific"
+  },
+  "5.1 Bulk RNA-seq": {
+   "image": "prompt-042-bulk-rna-seq.jpg",
+   "source": "specific"
+  },
+  "5.2 Single-cell & Spatial": {
+   "image": "microfluidics.jpg",
+   "source": "subject"
+  },
+  "5.3 Proteomics": {
+   "image": "prompt-051-proteomics-dda-dia.jpg",
+   "source": "specific"
+  },
+  "5.4 Metabolomics & Lipidomics": {
+   "image": "prompt-054-metabolomics-lipidomics.jpg",
+   "source": "specific"
+  },
+  "5.5 Multi-omics & Pathways": {
+   "image": "pathway.jpg",
+   "source": "subject"
+  },
+  "6.1 Cell Imaging": {
+   "image": "prompt-058-fluorescence.jpg",
+   "source": "specific"
+  },
+  "6.2 Neuronal & Histology": {
+   "image": "prompt-065-neuronal-morphology.jpg",
+   "source": "specific"
+  },
+  "6.3 3D Scientific Studios": {
+   "image": "prompt-067-3d-scientific-studios.jpg",
+   "source": "specific"
+  },
+  "6.3 Interoperability & Repositories": {
+   "image": "archive.jpg",
+   "source": "subject"
+  },
+  "6.4 Live-cell Dynamics & Signals": {
+   "image": "prompt-068-live-cell-dynamics.jpg",
+   "source": "specific"
+  },
+  "7.1 Flow Cytometry": {
+   "image": "cytometer.jpg",
+   "source": "subject"
+  },
+  "7.2 Lab Assays": {
+   "image": "microplate.jpg",
+   "source": "subject"
+  },
+  "7.3 Experimental Design & Statistics": {
+   "image": "prompt-077-experimental-design.jpg",
+   "source": "specific"
+  },
+  "7.4 Research Notebook (ELN)": {
+   "image": "notebook.jpg",
+   "source": "subject"
+  },
+  "7.5 Experiment Platform": {
+   "image": "automation.jpg",
+   "source": "subject"
+  },
+  "8.1 Mathematical Modelling": {
+   "image": "equations.jpg",
+   "source": "subject"
+  },
+  "8.2 Cell Models & Networks": {
+   "image": "culture-flask.jpg",
+   "source": "subject"
+  },
+  "8.3 Live Cell View / Blueprint": {
+   "image": "prompt-086-live-cell-blueprint.jpg",
+   "source": "specific"
+  },
+  "8.4 Metabolic Engineering Engine": {
+   "image": "prompt-084-metabolic-engineering.jpg",
+   "source": "specific"
+  },
+  "8.5 Biosynthetic Pathway Catalogue": {
+   "image": "prompt-085-biosynthetic-pathway-catalogue.jpg",
+   "source": "specific"
+  },
+  "9.1 Experiment AI & Discovery": {
+   "image": "ai-compute.jpg",
+   "source": "subject"
+  },
+  "9.2 Literature & Copilot": {
+   "image": "prompt-088-research-copilot.jpg",
+   "source": "specific"
+  },
+  "9.3 ML & Model Workbench": {
+   "image": "prompt-090-ml-workbench.jpg",
+   "source": "specific"
+  },
+  "9.4 LLM & API Connectors": {
+   "image": "network.jpg",
+   "source": "subject"
+  },
+  "10.1 NCBI Resources": {
+   "image": "archive.jpg",
+   "source": "subject"
+  },
+  "10.1 Public Repositories": {
+   "image": "archive.jpg",
+   "source": "subject"
+  },
+  "10.2 Cloud, Compute & Acquisition": {
+   "image": "datacentre.jpg",
+   "source": "subject"
+  },
+  "10.2 EMBL-EBI Resources": {
+   "image": "workstation.jpg",
+   "source": "subject"
+  },
+  "10.3 Other Scientific Databases": {
+   "image": "storage.jpg",
+   "source": "subject"
+  },
+  "10.4 Cloud Storage": {
+   "image": "datacentre.jpg",
+   "source": "subject"
+  },
+  "10.5 Institutional Compute": {
+   "image": "datacentre.jpg",
+   "source": "subject"
+  },
+  "10.6 Data Acquisition Engine": {
+   "image": "network.jpg",
+   "source": "subject"
+  },
+  "10.7 Universal Import Centre": {
+   "image": "software.jpg",
+   "source": "subject"
+  },
+  "11.1 Workflows & Provenance": {
+   "image": "workflow.jpg",
+   "source": "subject"
+  },
+  "11.2 Reports & Figures": {
+   "image": "poster.jpg",
+   "source": "subject"
+  },
+  "12.1 External Tool Registry": {
+   "image": "software.jpg",
+   "source": "subject"
+  },
+  "12.1 Tools, Compute & Security": {
+   "image": "prompt-105-diagnostics.jpg",
+   "source": "specific"
+  },
+  "12.2 Compute Manager & Large Data Engine": {
+   "image": "gpu-cluster.jpg",
+   "source": "subject"
+  },
+  "12.2 UI, Testing & Release": {
+   "image": "software.jpg",
+   "source": "subject"
+  },
+  "12.3 Security & Settings": {
+   "image": "security.jpg",
+   "source": "subject"
+  },
+  "12.4 UI Design System": {
+   "image": "software.jpg",
+   "source": "subject"
+  },
+  "12.6 AI Governance (platform-wide)": {
+   "image": "notebook.jpg",
+   "source": "subject"
+  },
+  "BI-01-1.1-001": {
+   "image": "prompt-002-project-dashboard.jpg",
+   "source": "specific"
+  },
+  "BI-01-1.1-002": {
+   "image": "archive.jpg",
+   "source": "subject"
+  },
+  "BI-01-1.1-003": {
+   "image": "workstation.jpg",
+   "source": "subject"
+  },
+  "BI-01-1.1-004": {
+   "image": "workstation.jpg",
+   "source": "subject"
+  },
+  "BI-01-1.2-001": {
+   "image": "journals.jpg",
+   "source": "subject"
+  },
+  "BI-01-1.2-002": {
+   "image": "journals.jpg",
+   "source": "subject"
+  },
+  "BI-01-1.2-003": {
+   "image": "journals.jpg",
+   "source": "subject"
+  },
+  "BI-01-1.2-004": {
+   "image": "journals.jpg",
+   "source": "subject"
+  },
+  "BI-01-1.3-001": {
+   "image": "archive.jpg",
+   "source": "subject"
+  },
+  "BI-01-1.3-002": {
+   "image": "workflow.jpg",
+   "source": "subject"
+  },
+  "BI-01-1.4-001": {
+   "image": "poster.jpg",
+   "source": "subject"
+  },
+  "BI-01-1.4-002": {
+   "image": "prompt-004-unified-id-resolver.jpg",
+   "source": "specific"
+  },
+  "BI-01-1.4-003": {
+   "image": "dna-helix.jpg",
+   "source": "subject"
+  },
+  "BI-01-1.4-004": {
+   "image": "crispr.jpg",
+   "source": "subject"
+  },
+  "BI-01-1.5-001": {
+   "image": "prompt-005-biology-domain-atlas.jpg",
+   "source": "specific"
+  },
+  "BI-02-2.1-001": {
+   "image": "chromatogram.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.1-002": {
+   "image": "dna-helix.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.1-003": {
+   "image": "dna-helix.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.1-004": {
+   "image": "rna.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.1-005": {
+   "image": "dna-helix.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.2-001": {
+   "image": "alignment.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.2-002": {
+   "image": "alignment.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.2-003": {
+   "image": "alignment.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.2-004": {
+   "image": "phylo-tree.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.2-005": {
+   "image": "phylo-tree.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.3-001": {
+   "image": "domains.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.3-002": {
+   "image": "popgen.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.3-003": {
+   "image": "domains.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.3-004": {
+   "image": "purification.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.3-005": {
+   "image": "purification.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.4-001": {
+   "image": "alignment.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.4-002": {
+   "image": "sequencer.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.4-003": {
+   "image": "prompt-008-variant-analysis.jpg",
+   "source": "specific"
+  },
+  "BI-02-2.4-004": {
+   "image": "sequencer.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.4-005": {
+   "image": "sequencer.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.4-006": {
+   "image": "sequencer.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.4-007": {
+   "image": "prompt-007-genome-browser.jpg",
+   "source": "specific"
+  },
+  "BI-02-2.4-008": {
+   "image": "prompt-009-structural-variants.jpg",
+   "source": "specific"
+  },
+  "BI-02-2.4-009": {
+   "image": "sequencer.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.5-001": {
+   "image": "nanopore.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.5-002": {
+   "image": "chromatin.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.5-003": {
+   "image": "chromatin.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.5-004": {
+   "image": "prompt-049-multiome.jpg",
+   "source": "specific"
+  },
+  "BI-02-2.5-005": {
+   "image": "prompt-011-metagenomics.jpg",
+   "source": "specific"
+  },
+  "BI-02-2.5-006": {
+   "image": "chromatin.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.5-007": {
+   "image": "chromatin.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.5-008": {
+   "image": "chromatin.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.6-001": {
+   "image": "prompt-013-primer-design.jpg",
+   "source": "specific"
+  },
+  "BI-02-2.6-002": {
+   "image": "prompt-074-qpcr.jpg",
+   "source": "specific"
+  },
+  "BI-02-2.6-003": {
+   "image": "ddpcr.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.6-004": {
+   "image": "dna-helix.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.6-005": {
+   "image": "agar-plate.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.6-006": {
+   "image": "prompt-012-crispr-guide-design.jpg",
+   "source": "specific"
+  },
+  "BI-02-2.6-007": {
+   "image": "agarose-gel.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.7-001": {
+   "image": "agar-plate.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.7-002": {
+   "image": "agar-plate.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.7-003": {
+   "image": "prompt-016-codon-optimisation.jpg",
+   "source": "specific"
+  },
+  "BI-02-2.7-004": {
+   "image": "agar-plate.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.7-005": {
+   "image": "agar-plate.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.8-001": {
+   "image": "popgen.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.8-002": {
+   "image": "popgen.jpg",
+   "source": "subject"
+  },
+  "BI-02-2.8-003": {
+   "image": "prompt-018-pharmacogenomics.jpg",
+   "source": "specific"
+  },
+  "BI-03-3.1-001": {
+   "image": "sds-page.jpg",
+   "source": "subject"
+  },
+  "BI-03-3.1-002": {
+   "image": "sds-page.jpg",
+   "source": "subject"
+  },
+  "BI-03-3.1-003": {
+   "image": "purification.jpg",
+   "source": "subject"
+  },
+  "BI-03-3.1-004": {
+   "image": "sds-page.jpg",
+   "source": "subject"
+  },
+  "BI-03-3.1-005": {
+   "image": "sds-page.jpg",
+   "source": "subject"
+  },
+  "BI-03-3.1-006": {
+   "image": "prompt-020-ptm-analysis.jpg",
+   "source": "specific"
+  },
+  "BI-03-3.1-007": {
+   "image": "purification.jpg",
+   "source": "subject"
+  },
+  "BI-03-3.2-001": {
+   "image": "antibody.jpg",
+   "source": "subject"
+  },
+  "BI-03-3.2-002": {
+   "image": "antibody.jpg",
+   "source": "subject"
+  },
+  "BI-03-3.2-003": {
+   "image": "antibody.jpg",
+   "source": "subject"
+  },
+  "BI-03-3.2-004": {
+   "image": "antibody.jpg",
+   "source": "subject"
+  },
+  "BI-03-3.2-005": {
+   "image": "antibody.jpg",
+   "source": "subject"
+  },
+  "BI-03-3.2-006": {
+   "image": "prompt-024-epitope-paratope.jpg",
+   "source": "specific"
+  },
+  "BI-03-3.2-007": {
+   "image": "prompt-023-antibody-developability.jpg",
+   "source": "specific"
+  },
+  "BI-03-3.3-001": {
+   "image": "gpu-cluster.jpg",
+   "source": "subject"
+  },
+  "BI-03-3.3-002": {
+   "image": "protein-fold.jpg",
+   "source": "subject"
+  },
+  "BI-03-3.3-003": {
+   "image": "protein-fold.jpg",
+   "source": "subject"
+  },
+  "BI-03-3.3-004": {
+   "image": "protein-fold.jpg",
+   "source": "subject"
+  },
+  "BI-03-3.3-005": {
+   "image": "purification.jpg",
+   "source": "subject"
+  },
+  "BI-03-3.3-006": {
+   "image": "protein-fold.jpg",
+   "source": "subject"
+  },
+  "BI-03-3.3-007": {
+   "image": "purification.jpg",
+   "source": "subject"
+  },
+  "BI-03-3.4-001": {
+   "image": "prompt-025-bcr-tcr-repertoire.jpg",
+   "source": "specific"
+  },
+  "BI-03-3.4-002": {
+   "image": "prompt-026-clonotype-lineage.jpg",
+   "source": "specific"
+  },
+  "BI-03-3.4-003": {
+   "image": "prompt-027-peptide-mhc.jpg",
+   "source": "specific"
+  },
+  "BI-03-3.4-004": {
+   "image": "prompt-028-affinity-maturation.jpg",
+   "source": "specific"
+  },
+  "BI-04-4.1-001": {
+   "image": "protein-fold.jpg",
+   "source": "subject"
+  },
+  "BI-04-4.1-002": {
+   "image": "protein-fold.jpg",
+   "source": "subject"
+  },
+  "BI-04-4.1-003": {
+   "image": "protein-fold.jpg",
+   "source": "subject"
+  },
+  "BI-04-4.1-004": {
+   "image": "alignment.jpg",
+   "source": "subject"
+  },
+  "BI-04-4.1-005": {
+   "image": "rna.jpg",
+   "source": "subject"
+  },
+  "BI-04-4.1-006": {
+   "image": "active-site.jpg",
+   "source": "subject"
+  },
+  "BI-04-4.1-007": {
+   "image": "prompt-032-interaction-analysis.jpg",
+   "source": "specific"
+  },
+  "BI-04-4.1-008": {
+   "image": "prompt-030-structure-alignment.jpg",
+   "source": "specific"
+  },
+  "BI-04-4.2-001": {
+   "image": "membrane.jpg",
+   "source": "subject"
+  },
+  "BI-04-4.2-002": {
+   "image": "active-site.jpg",
+   "source": "subject"
+  },
+  "BI-04-4.2-003": {
+   "image": "active-site.jpg",
+   "source": "subject"
+  },
+  "BI-04-4.2-004": {
+   "image": "active-site.jpg",
+   "source": "subject"
+  },
+  "BI-04-4.2-005": {
+   "image": "active-site.jpg",
+   "source": "subject"
+  },
+  "BI-04-4.2-006": {
+   "image": "active-site.jpg",
+   "source": "subject"
+  },
+  "BI-04-4.2-007": {
+   "image": "prompt-029-structure-validation.jpg",
+   "source": "specific"
+  },
+  "BI-04-4.3-001": {
+   "image": "md-sim.jpg",
+   "source": "subject"
+  },
+  "BI-04-4.3-002": {
+   "image": "md-sim.jpg",
+   "source": "subject"
+  },
+  "BI-04-4.3-003": {
+   "image": "md-sim.jpg",
+   "source": "subject"
+  },
+  "BI-04-4.3-004": {
+   "image": "prompt-034-trajectory-analysis.jpg",
+   "source": "specific"
+  },
+  "BI-04-4.3-005": {
+   "image": "md-sim.jpg",
+   "source": "subject"
+  },
+  "BI-04-4.3-006": {
+   "image": "md-sim.jpg",
+   "source": "subject"
+  },
+  "BI-04-4.3-007": {
+   "image": "md-sim.jpg",
+   "source": "subject"
+  },
+  "BI-04-4.3-008": {
+   "image": "md-sim.jpg",
+   "source": "subject"
+  },
+  "BI-04-4.3-009": {
+   "image": "md-sim.jpg",
+   "source": "subject"
+  },
+  "BI-04-4.3-010": {
+   "image": "md-sim.jpg",
+   "source": "subject"
+  },
+  "BI-04-4.4-001": {
+   "image": "pharma.jpg",
+   "source": "subject"
+  },
+  "BI-04-4.4-002": {
+   "image": "glassware.jpg",
+   "source": "subject"
+  },
+  "BI-04-4.4-003": {
+   "image": "glassware.jpg",
+   "source": "subject"
+  },
+  "BI-04-4.4-004": {
+   "image": "glassware.jpg",
+   "source": "subject"
+  },
+  "BI-04-4.5-001": {
+   "image": "microplate.jpg",
+   "source": "subject"
+  },
+  "BI-04-4.5-002": {
+   "image": "pharma.jpg",
+   "source": "subject"
+  },
+  "BI-04-4.5-003": {
+   "image": "prompt-037-structural-alerts.jpg",
+   "source": "specific"
+  },
+  "BI-04-4.5-004": {
+   "image": "prompt-038-cyp-transporter.jpg",
+   "source": "specific"
+  },
+  "BI-04-4.5-005": {
+   "image": "pharma.jpg",
+   "source": "subject"
+  },
+  "BI-04-4.5-006": {
+   "image": "prompt-039-pk-pd.jpg",
+   "source": "specific"
+  },
+  "BI-04-4.5-007": {
+   "image": "glassware.jpg",
+   "source": "subject"
+  },
+  "BI-04-4.5-008": {
+   "image": "prompt-040-retrosynthesis.jpg",
+   "source": "specific"
+  },
+  "BI-04-4.6-001": {
+   "image": "workflow.jpg",
+   "source": "subject"
+  },
+  "BI-04-4.6-002": {
+   "image": "membrane.jpg",
+   "source": "subject"
+  },
+  "BI-05-5.1-001": {
+   "image": "sequencer.jpg",
+   "source": "subject"
+  },
+  "BI-05-5.1-002": {
+   "image": "prompt-050-long-read-transcriptomics.jpg",
+   "source": "specific"
+  },
+  "BI-05-5.1-003": {
+   "image": "sequencer.jpg",
+   "source": "subject"
+  },
+  "BI-05-5.1-004": {
+   "image": "prompt-043-differential-expression.jpg",
+   "source": "specific"
+  },
+  "BI-05-5.1-005": {
+   "image": "sequencer.jpg",
+   "source": "subject"
+  },
+  "BI-05-5.1-006": {
+   "image": "sequencer.jpg",
+   "source": "subject"
+  },
+  "BI-05-5.1-007": {
+   "image": "sequencer.jpg",
+   "source": "subject"
+  },
+  "BI-05-5.1-008": {
+   "image": "archive.jpg",
+   "source": "subject"
+  },
+  "BI-05-5.2-001": {
+   "image": "microfluidics.jpg",
+   "source": "subject"
+  },
+  "BI-05-5.2-002": {
+   "image": "microfluidics.jpg",
+   "source": "subject"
+  },
+  "BI-05-5.2-003": {
+   "image": "microfluidics.jpg",
+   "source": "subject"
+  },
+  "BI-05-5.2-004": {
+   "image": "microfluidics.jpg",
+   "source": "subject"
+  },
+  "BI-05-5.2-005": {
+   "image": "prompt-092-clustering-dimensionality-reduction.jpg",
+   "source": "specific"
+  },
+  "BI-05-5.2-006": {
+   "image": "microfluidics.jpg",
+   "source": "subject"
+  },
+  "BI-05-5.2-007": {
+   "image": "microfluidics.jpg",
+   "source": "subject"
+  },
+  "BI-05-5.2-008": {
+   "image": "prompt-046-trajectory-analysis.jpg",
+   "source": "specific"
+  },
+  "BI-05-5.2-009": {
+   "image": "prompt-047-cell-cell-communication.jpg",
+   "source": "specific"
+  },
+  "BI-05-5.2-010": {
+   "image": "prompt-048-spatial-transcriptomics.jpg",
+   "source": "specific"
+  },
+  "BI-05-5.2-011": {
+   "image": "prompt-044-single-cell-rna-seq.jpg",
+   "source": "specific"
+  },
+  "BI-05-5.2-012": {
+   "image": "microfluidics.jpg",
+   "source": "subject"
+  },
+  "BI-05-5.2-013": {
+   "image": "microfluidics.jpg",
+   "source": "subject"
+  },
+  "BI-05-5.2-014": {
+   "image": "rna.jpg",
+   "source": "subject"
+  },
+  "BI-05-5.2-015": {
+   "image": "histology.jpg",
+   "source": "subject"
+  },
+  "BI-05-5.2-016": {
+   "image": "microfluidics.jpg",
+   "source": "subject"
+  },
+  "BI-05-5.2-017": {
+   "image": "crispr.jpg",
+   "source": "subject"
+  },
+  "BI-05-5.3-001": {
+   "image": "mass-spec.jpg",
+   "source": "subject"
+  },
+  "BI-05-5.3-002": {
+   "image": "prompt-052-peptide-identification.jpg",
+   "source": "specific"
+  },
+  "BI-05-5.3-003": {
+   "image": "mass-spec.jpg",
+   "source": "subject"
+  },
+  "BI-05-5.3-004": {
+   "image": "purification.jpg",
+   "source": "subject"
+  },
+  "BI-05-5.3-005": {
+   "image": "mass-spec.jpg",
+   "source": "subject"
+  },
+  "BI-05-5.3-006": {
+   "image": "prompt-053-ptm-localisation.jpg",
+   "source": "specific"
+  },
+  "BI-05-5.3-007": {
+   "image": "mass-spec.jpg",
+   "source": "subject"
+  },
+  "BI-05-5.3-008": {
+   "image": "purification.jpg",
+   "source": "subject"
+  },
+  "BI-05-5.3-009": {
+   "image": "purification.jpg",
+   "source": "subject"
+  },
+  "BI-05-5.3-010": {
+   "image": "mass-spec.jpg",
+   "source": "subject"
+  },
+  "BI-05-5.4-001": {
+   "image": "alignment.jpg",
+   "source": "subject"
+  },
+  "BI-05-5.4-002": {
+   "image": "membrane.jpg",
+   "source": "subject"
+  },
+  "BI-05-5.4-003": {
+   "image": "pathway.jpg",
+   "source": "subject"
+  },
+  "BI-05-5.4-004": {
+   "image": "pathway.jpg",
+   "source": "subject"
+  },
+  "BI-05-5.5-001": {
+   "image": "pathway.jpg",
+   "source": "subject"
+  },
+  "BI-05-5.5-002": {
+   "image": "pathway.jpg",
+   "source": "subject"
+  },
+  "BI-05-5.5-003": {
+   "image": "pathway.jpg",
+   "source": "subject"
+  },
+  "BI-05-5.5-004": {
+   "image": "pathway.jpg",
+   "source": "subject"
+  },
+  "BI-05-5.5-005": {
+   "image": "pathway.jpg",
+   "source": "subject"
+  },
+  "BI-05-5.5-006": {
+   "image": "prompt-055-multi-omics-integration.jpg",
+   "source": "specific"
+  },
+  "BI-06-6.1-001": {
+   "image": "prompt-056-image-metadata.jpg",
+   "source": "specific"
+  },
+  "BI-06-6.1-002": {
+   "image": "fluor-cells.jpg",
+   "source": "subject"
+  },
+  "BI-06-6.1-003": {
+   "image": "fluor-cells.jpg",
+   "source": "subject"
+  },
+  "BI-06-6.1-004": {
+   "image": "prompt-060-segmentation.jpg",
+   "source": "specific"
+  },
+  "BI-06-6.1-005": {
+   "image": "prompt-057-brightfield.jpg",
+   "source": "specific"
+  },
+  "BI-06-6.1-006": {
+   "image": "prompt-064-immunofluorescence-quantification.jpg",
+   "source": "specific"
+  },
+  "BI-06-6.1-007": {
+   "image": "fluor-cells.jpg",
+   "source": "subject"
+  },
+  "BI-06-6.1-008": {
+   "image": "prompt-059-confocal.jpg",
+   "source": "specific"
+  },
+  "BI-06-6.1-009": {
+   "image": "prompt-061-cellpose-stardist.jpg",
+   "source": "specific"
+  },
+  "BI-06-6.1-010": {
+   "image": "confocal.jpg",
+   "source": "subject"
+  },
+  "BI-06-6.1-011": {
+   "image": "fluor-cells.jpg",
+   "source": "subject"
+  },
+  "BI-06-6.2-001": {
+   "image": "neuron.jpg",
+   "source": "subject"
+  },
+  "BI-06-6.2-002": {
+   "image": "prompt-063-luxol-fast-blue.jpg",
+   "source": "specific"
+  },
+  "BI-06-6.2-003": {
+   "image": "neuron.jpg",
+   "source": "subject"
+  },
+  "BI-06-6.2-004": {
+   "image": "histology.jpg",
+   "source": "subject"
+  },
+  "BI-06-6.2-005": {
+   "image": "histology.jpg",
+   "source": "subject"
+  },
+  "BI-06-6.2-006": {
+   "image": "prompt-062-qupath-fiji.jpg",
+   "source": "specific"
+  },
+  "BI-06-6.2-007": {
+   "image": "neuron.jpg",
+   "source": "subject"
+  },
+  "BI-06-6.2-008": {
+   "image": "neuron.jpg",
+   "source": "subject"
+  },
+  "BI-06-6.2-009": {
+   "image": "histology.jpg",
+   "source": "subject"
+  },
+  "BI-06-6.3-001": {
+   "image": "histology.jpg",
+   "source": "subject"
+  },
+  "BI-06-6.3-002": {
+   "image": "confocal.jpg",
+   "source": "subject"
+  },
+  "BI-06-6.4-001": {
+   "image": "live-imaging.jpg",
+   "source": "subject"
+  },
+  "BI-06-6.4-002": {
+   "image": "prompt-069-calcium-imaging.jpg",
+   "source": "specific"
+  },
+  "BI-06-6.4-003": {
+   "image": "live-imaging.jpg",
+   "source": "subject"
+  },
+  "BI-07-7.1-001": {
+   "image": "cytometer.jpg",
+   "source": "subject"
+  },
+  "BI-07-7.1-002": {
+   "image": "prompt-071-compensation.jpg",
+   "source": "specific"
+  },
+  "BI-07-7.1-003": {
+   "image": "cytometer.jpg",
+   "source": "subject"
+  },
+  "BI-07-7.1-004": {
+   "image": "prompt-072-gating-hierarchy.jpg",
+   "source": "specific"
+  },
+  "BI-07-7.1-005": {
+   "image": "prompt-079-statistics.jpg",
+   "source": "specific"
+  },
+  "BI-07-7.1-006": {
+   "image": "datacentre.jpg",
+   "source": "subject"
+  },
+  "BI-07-7.1-007": {
+   "image": "cytometer.jpg",
+   "source": "subject"
+  },
+  "BI-07-7.1-008": {
+   "image": "poster.jpg",
+   "source": "subject"
+  },
+  "BI-07-7.1-009": {
+   "image": "mass-spec.jpg",
+   "source": "subject"
+  },
+  "BI-07-7.1-010": {
+   "image": "cytometer.jpg",
+   "source": "subject"
+  },
+  "BI-07-7.2-001": {
+   "image": "prompt-073-elisa.jpg",
+   "source": "specific"
+  },
+  "BI-07-7.2-002": {
+   "image": "microplate.jpg",
+   "source": "subject"
+  },
+  "BI-07-7.2-003": {
+   "image": "microplate.jpg",
+   "source": "subject"
+  },
+  "BI-07-7.2-004": {
+   "image": "prompt-076-enzyme-kinetics.jpg",
+   "source": "specific"
+  },
+  "BI-07-7.2-005": {
+   "image": "prompt-075-western-blot-analysis.jpg",
+   "source": "specific"
+  },
+  "BI-07-7.2-006": {
+   "image": "microplate.jpg",
+   "source": "subject"
+  },
+  "BI-07-7.3-001": {
+   "image": "planning.jpg",
+   "source": "subject"
+  },
+  "BI-07-7.3-002": {
+   "image": "stats.jpg",
+   "source": "subject"
+  },
+  "BI-07-7.3-003": {
+   "image": "stats.jpg",
+   "source": "subject"
+  },
+  "BI-07-7.3-004": {
+   "image": "stats.jpg",
+   "source": "subject"
+  },
+  "BI-07-7.3-005": {
+   "image": "stats.jpg",
+   "source": "subject"
+  },
+  "BI-07-7.3-006": {
+   "image": "stats.jpg",
+   "source": "subject"
+  },
+  "BI-07-7.3-007": {
+   "image": "stats.jpg",
+   "source": "subject"
+  },
+  "BI-07-7.3-008": {
+   "image": "stats.jpg",
+   "source": "subject"
+  },
+  "BI-07-7.3-009": {
+   "image": "stats.jpg",
+   "source": "subject"
+  },
+  "BI-07-7.4-001": {
+   "image": "notebook.jpg",
+   "source": "subject"
+  },
+  "BI-07-7.4-002": {
+   "image": "notebook.jpg",
+   "source": "subject"
+  },
+  "BI-07-7.4-003": {
+   "image": "notebook.jpg",
+   "source": "subject"
+  },
+  "BI-07-7.5-001": {
+   "image": "prompt-078-replicate-hierarchy.jpg",
+   "source": "specific"
+  },
+  "BI-08-8.1-001": {
+   "image": "prompt-081-ode-stochastic-models.jpg",
+   "source": "specific"
+  },
+  "BI-08-8.1-002": {
+   "image": "equations.jpg",
+   "source": "subject"
+  },
+  "BI-08-8.1-003": {
+   "image": "equations.jpg",
+   "source": "subject"
+  },
+  "BI-08-8.1-004": {
+   "image": "prompt-087-sensitivity-analysis.jpg",
+   "source": "specific"
+  },
+  "BI-08-8.1-005": {
+   "image": "prompt-080-pathway-simulation.jpg",
+   "source": "specific"
+  },
+  "BI-08-8.1-006": {
+   "image": "prompt-082-fba.jpg",
+   "source": "specific"
+  },
+  "BI-08-8.1-007": {
+   "image": "archive.jpg",
+   "source": "subject"
+  },
+  "BI-08-8.1-008": {
+   "image": "agar-plate.jpg",
+   "source": "subject"
+  },
+  "BI-08-8.1-009": {
+   "image": "pathway.jpg",
+   "source": "subject"
+  },
+  "BI-08-8.2-001": {
+   "image": "culture-flask.jpg",
+   "source": "subject"
+  },
+  "BI-08-8.2-002": {
+   "image": "culture-flask.jpg",
+   "source": "subject"
+  },
+  "BI-08-8.2-003": {
+   "image": "culture-flask.jpg",
+   "source": "subject"
+  },
+  "BI-08-8.2-004": {
+   "image": "culture-flask.jpg",
+   "source": "subject"
+  },
+  "BI-08-8.2-005": {
+   "image": "culture-flask.jpg",
+   "source": "subject"
+  },
+  "BI-08-8.2-006": {
+   "image": "pathway.jpg",
+   "source": "subject"
+  },
+  "BI-08-8.3-001": {
+   "image": "cell-diagram.jpg",
+   "source": "subject"
+  },
+  "BI-08-8.3-002": {
+   "image": "cell-diagram.jpg",
+   "source": "subject"
+  },
+  "BI-08-8.3-003": {
+   "image": "cell-diagram.jpg",
+   "source": "subject"
+  },
+  "BI-08-8.3-004": {
+   "image": "cell-diagram.jpg",
+   "source": "subject"
+  },
+  "BI-08-8.3-005": {
+   "image": "cell-diagram.jpg",
+   "source": "subject"
+  },
+  "BI-08-8.4-001": {
+   "image": "bioreactor.jpg",
+   "source": "subject"
+  },
+  "BI-08-8.4-002": {
+   "image": "prompt-083-dynamic-fba.jpg",
+   "source": "specific"
+  },
+  "BI-08-8.4-003": {
+   "image": "agar-plate.jpg",
+   "source": "subject"
+  },
+  "BI-08-8.4-004": {
+   "image": "agar-plate.jpg",
+   "source": "subject"
+  },
+  "BI-08-8.4-005": {
+   "image": "pathway.jpg",
+   "source": "subject"
+  },
+  "BI-08-8.4-006": {
+   "image": "bioreactor.jpg",
+   "source": "subject"
+  },
+  "BI-08-8.5-001": {
+   "image": "pathway.jpg",
+   "source": "subject"
+  },
+  "BI-09-9.1-001": {
+   "image": "notebook.jpg",
+   "source": "subject"
+  },
+  "BI-09-9.1-002": {
+   "image": "ai-compute.jpg",
+   "source": "subject"
+  },
+  "BI-09-9.1-003": {
+   "image": "active-site.jpg",
+   "source": "subject"
+  },
+  "BI-09-9.1-004": {
+   "image": "ai-compute.jpg",
+   "source": "subject"
+  },
+  "BI-09-9.2-001": {
+   "image": "journals.jpg",
+   "source": "subject"
+  },
+  "BI-09-9.2-002": {
+   "image": "journals.jpg",
+   "source": "subject"
+  },
+  "BI-09-9.2-003": {
+   "image": "journals.jpg",
+   "source": "subject"
+  },
+  "BI-09-9.2-004": {
+   "image": "prompt-089-rag.jpg",
+   "source": "specific"
+  },
+  "BI-09-9.2-005": {
+   "image": "prompt-093-explainable-ai.jpg",
+   "source": "specific"
+  },
+  "BI-09-9.2-006": {
+   "image": "alignment.jpg",
+   "source": "subject"
+  },
+  "BI-09-9.2-007": {
+   "image": "journals.jpg",
+   "source": "subject"
+  },
+  "BI-09-9.2-008": {
+   "image": "prompt-098-knowledge-graph.jpg",
+   "source": "specific"
+  },
+  "BI-09-9.3-001": {
+   "image": "prompt-091-classification-regression.jpg",
+   "source": "specific"
+  },
+  "BI-09-9.3-002": {
+   "image": "prompt-094-model-calibration-ood.jpg",
+   "source": "specific"
+  },
+  "BI-09-9.3-003": {
+   "image": "prompt-095-model-registry.jpg",
+   "source": "specific"
+  },
+  "BI-09-9.4-001": {
+   "image": "network.jpg",
+   "source": "subject"
+  },
+  "BI-10-10.1-001": {
+   "image": "archive.jpg",
+   "source": "subject"
+  },
+  "BI-10-10.1-002": {
+   "image": "archive.jpg",
+   "source": "subject"
+  },
+  "BI-10-10.1-003": {
+   "image": "storage.jpg",
+   "source": "subject"
+  },
+  "BI-10-10.1-004": {
+   "image": "archive.jpg",
+   "source": "subject"
+  },
+  "BI-10-10.1-005": {
+   "image": "prompt-096-repository-discovery.jpg",
+   "source": "specific"
+  },
+  "BI-10-10.2-001": {
+   "image": "network.jpg",
+   "source": "subject"
+  },
+  "BI-10-10.2-002": {
+   "image": "datacentre.jpg",
+   "source": "subject"
+  },
+  "BI-10-10.2-003": {
+   "image": "archive.jpg",
+   "source": "subject"
+  },
+  "BI-10-10.2-004": {
+   "image": "datacentre.jpg",
+   "source": "subject"
+  },
+  "BI-10-10.2-005": {
+   "image": "datacentre.jpg",
+   "source": "subject"
+  },
+  "BI-10-10.2-006": {
+   "image": "prompt-097-data-transfer.jpg",
+   "source": "specific"
+  },
+  "BI-11-11.1-001": {
+   "image": "prompt-099-workflow-dag.jpg",
+   "source": "specific"
+  },
+  "BI-11-11.1-002": {
+   "image": "prompt-101-analysis-manifest.jpg",
+   "source": "specific"
+  },
+  "BI-11-11.1-003": {
+   "image": "prompt-100-provenance-graph.jpg",
+   "source": "specific"
+  },
+  "BI-11-11.1-004": {
+   "image": "workflow.jpg",
+   "source": "subject"
+  },
+  "BI-11-11.1-005": {
+   "image": "workflow.jpg",
+   "source": "subject"
+  },
+  "BI-11-11.1-006": {
+   "image": "software.jpg",
+   "source": "subject"
+  },
+  "BI-11-11.2-001": {
+   "image": "poster.jpg",
+   "source": "subject"
+  },
+  "BI-11-11.2-002": {
+   "image": "poster.jpg",
+   "source": "subject"
+  },
+  "BI-11-11.2-003": {
+   "image": "poster.jpg",
+   "source": "subject"
+  },
+  "BI-12-12.1-001": {
+   "image": "prompt-102-external-tool-registry.jpg",
+   "source": "specific"
+  },
+  "BI-12-12.1-002": {
+   "image": "security.jpg",
+   "source": "subject"
+  },
+  "BI-12-12.1-003": {
+   "image": "datacentre.jpg",
+   "source": "subject"
+  },
+  "BI-12-12.1-004": {
+   "image": "security.jpg",
+   "source": "subject"
+  },
+  "BI-12-12.1-005": {
+   "image": "security.jpg",
+   "source": "subject"
+  },
+  "BI-12-12.2-001": {
+   "image": "software.jpg",
+   "source": "subject"
+  },
+  "BI-12-12.2-002": {
+   "image": "software.jpg",
+   "source": "subject"
+  },
+  "BI-12-12.2-003": {
+   "image": "software.jpg",
+   "source": "subject"
+  },
+  "BI-12-12.2-004": {
+   "image": "software.jpg",
+   "source": "subject"
+  },
+  "BI-12-12.2-005": {
+   "image": "stats.jpg",
+   "source": "subject"
+  },
+  "BI-01-NEW-001": {
+   "image": "workstation.jpg",
+   "source": "subject"
+  },
+  "BI-01-NEW-002": {
+   "image": "workstation.jpg",
+   "source": "subject"
+  },
+  "BI-01-NEW-003": {
+   "image": "workstation.jpg",
+   "source": "subject"
+  },
+  "BI-01-NEW-004": {
+   "image": "journals.jpg",
+   "source": "subject"
+  },
+  "BI-01-NEW-005": {
+   "image": "storage.jpg",
+   "source": "subject"
+  },
+  "BI-02-NEW-001": {
+   "image": "chromatogram.jpg",
+   "source": "subject"
+  },
+  "BI-02-NEW-002": {
+   "image": "rna.jpg",
+   "source": "subject"
+  },
+  "BI-02-NEW-003": {
+   "image": "chromatogram.jpg",
+   "source": "subject"
+  },
+  "BI-02-NEW-004": {
+   "image": "alignment.jpg",
+   "source": "subject"
+  },
+  "BI-02-NEW-005": {
+   "image": "phylo-tree.jpg",
+   "source": "subject"
+  },
+  "BI-04-NEW-001": {
+   "image": "active-site.jpg",
+   "source": "subject"
+  },
+  "BI-04-NEW-002": {
+   "image": "protein-fold.jpg",
+   "source": "subject"
+  },
+  "BI-04-NEW-003": {
+   "image": "active-site.jpg",
+   "source": "subject"
+  },
+  "BI-04-NEW-004": {
+   "image": "pharma.jpg",
+   "source": "subject"
+  },
+  "BI-05-NEW-001": {
+   "image": "alignment.jpg",
+   "source": "subject"
+  },
+  "BI-05-NEW-002": {
+   "image": "datacentre.jpg",
+   "source": "subject"
+  },
+  "BI-05-NEW-003": {
+   "image": "sequencer.jpg",
+   "source": "subject"
+  },
+  "BI-05-NEW-004": {
+   "image": "workflow.jpg",
+   "source": "subject"
+  },
+  "BI-05-NEW-005": {
+   "image": "archive.jpg",
+   "source": "subject"
+  },
+  "BI-05-NEW-006": {
+   "image": "microfluidics.jpg",
+   "source": "subject"
+  },
+  "BI-05-NEW-007": {
+   "image": "purification.jpg",
+   "source": "subject"
+  },
+  "BI-05-NEW-008": {
+   "image": "pathway.jpg",
+   "source": "subject"
+  },
+  "BI-05-NEW-009": {
+   "image": "pathway.jpg",
+   "source": "subject"
+  },
+  "BI-06-NEW-001": {
+   "image": "fluor-cells.jpg",
+   "source": "subject"
+  },
+  "BI-06-NEW-002": {
+   "image": "archive.jpg",
+   "source": "subject"
+  },
+  "BI-06-NEW-003": {
+   "image": "archive.jpg",
+   "source": "subject"
+  },
+  "BI-06-NEW-004": {
+   "image": "archive.jpg",
+   "source": "subject"
+  },
+  "BI-07-NEW-001": {
+   "image": "prompt-070-fcs-analysis.jpg",
+   "source": "specific"
+  },
+  "BI-07-NEW-002": {
+   "image": "cytometer.jpg",
+   "source": "subject"
+  },
+  "BI-07-NEW-003": {
+   "image": "datacentre.jpg",
+   "source": "subject"
+  },
+  "BI-07-NEW-004": {
+   "image": "archive.jpg",
+   "source": "subject"
+  },
+  "BI-07-NEW-005": {
+   "image": "notebook.jpg",
+   "source": "subject"
+  },
+  "BI-08-NEW-001": {
+   "image": "culture-flask.jpg",
+   "source": "subject"
+  },
+  "BI-08-NEW-002": {
+   "image": "culture-flask.jpg",
+   "source": "subject"
+  },
+  "BI-08-NEW-003": {
+   "image": "glassware.jpg",
+   "source": "subject"
+  },
+  "BI-08-NEW-004": {
+   "image": "cell-diagram.jpg",
+   "source": "subject"
+  },
+  "BI-09-NEW-001": {
+   "image": "ai-compute.jpg",
+   "source": "subject"
+  },
+  "BI-09-NEW-002": {
+   "image": "notebook.jpg",
+   "source": "subject"
+  },
+  "BI-09-NEW-003": {
+   "image": "ai-compute.jpg",
+   "source": "subject"
+  },
+  "BI-09-NEW-004": {
+   "image": "journals.jpg",
+   "source": "subject"
+  },
+  "BI-09-NEW-005": {
+   "image": "journals.jpg",
+   "source": "subject"
+  },
+  "BI-09-NEW-006": {
+   "image": "journals.jpg",
+   "source": "subject"
+  },
+  "BI-09-NEW-007": {
+   "image": "journals.jpg",
+   "source": "subject"
+  },
+  "BI-09-NEW-008": {
+   "image": "journals.jpg",
+   "source": "subject"
+  },
+  "BI-09-NEW-009": {
+   "image": "workflow.jpg",
+   "source": "subject"
+  },
+  "BI-09-NEW-010": {
+   "image": "journals.jpg",
+   "source": "subject"
+  },
+  "BI-10-NEW-001": {
+   "image": "journals.jpg",
+   "source": "subject"
+  },
+  "BI-10-NEW-002": {
+   "image": "dna-helix.jpg",
+   "source": "subject"
+  },
+  "BI-10-NEW-003": {
+   "image": "archive.jpg",
+   "source": "subject"
+  },
+  "BI-10-NEW-004": {
+   "image": "alignment.jpg",
+   "source": "subject"
+  },
+  "BI-10-NEW-005": {
+   "image": "archive.jpg",
+   "source": "subject"
+  },
+  "BI-10-NEW-006": {
+   "image": "workstation.jpg",
+   "source": "subject"
+  },
+  "BI-10-NEW-007": {
+   "image": "pathway.jpg",
+   "source": "subject"
+  },
+  "BI-10-NEW-008": {
+   "image": "purification.jpg",
+   "source": "subject"
+  },
+  "BI-10-NEW-009": {
+   "image": "protein-fold.jpg",
+   "source": "subject"
+  },
+  "BI-10-NEW-010": {
+   "image": "storage.jpg",
+   "source": "subject"
+  },
+  "BI-10-NEW-011": {
+   "image": "popgen.jpg",
+   "source": "subject"
+  },
+  "BI-10-NEW-012": {
+   "image": "pathway.jpg",
+   "source": "subject"
+  },
+  "BI-10-NEW-013": {
+   "image": "storage.jpg",
+   "source": "subject"
+  },
+  "BI-10-NEW-014": {
+   "image": "archive.jpg",
+   "source": "subject"
+  },
+  "BI-10-NEW-015": {
+   "image": "storage.jpg",
+   "source": "subject"
+  },
+  "BI-10-NEW-016": {
+   "image": "datacentre.jpg",
+   "source": "subject"
+  },
+  "BI-10-NEW-017": {
+   "image": "datacentre.jpg",
+   "source": "subject"
+  },
+  "BI-10-NEW-018": {
+   "image": "datacentre.jpg",
+   "source": "subject"
+  },
+  "BI-10-NEW-019": {
+   "image": "datacentre.jpg",
+   "source": "subject"
+  },
+  "BI-10-NEW-020": {
+   "image": "workflow.jpg",
+   "source": "subject"
+  },
+  "BI-10-NEW-021": {
+   "image": "datacentre.jpg",
+   "source": "subject"
+  },
+  "BI-10-NEW-022": {
+   "image": "journals.jpg",
+   "source": "subject"
+  },
+  "BI-10-NEW-023": {
+   "image": "archive.jpg",
+   "source": "subject"
+  },
+  "BI-10-NEW-024": {
+   "image": "storage.jpg",
+   "source": "subject"
+  },
+  "BI-10-NEW-025": {
+   "image": "software.jpg",
+   "source": "subject"
+  },
+  "BI-10-NEW-026": {
+   "image": "software.jpg",
+   "source": "subject"
+  },
+  "BI-11-NEW-001": {
+   "image": "workflow.jpg",
+   "source": "subject"
+  },
+  "BI-11-NEW-002": {
+   "image": "workflow.jpg",
+   "source": "subject"
+  },
+  "BI-11-NEW-003": {
+   "image": "workflow.jpg",
+   "source": "subject"
+  },
+  "BI-11-NEW-004": {
+   "image": "workflow.jpg",
+   "source": "subject"
+  },
+  "BI-11-NEW-005": {
+   "image": "workflow.jpg",
+   "source": "subject"
+  },
+  "BI-11-NEW-006": {
+   "image": "poster.jpg",
+   "source": "subject"
+  },
+  "BI-11-NEW-007": {
+   "image": "poster.jpg",
+   "source": "subject"
+  },
+  "BI-11-NEW-008": {
+   "image": "journals.jpg",
+   "source": "subject"
+  },
+  "BI-12-NEW-001": {
+   "image": "software.jpg",
+   "source": "subject"
+  },
+  "BI-12-NEW-002": {
+   "image": "software.jpg",
+   "source": "subject"
+  },
+  "BI-12-NEW-003": {
+   "image": "prompt-103-resource-monitor.jpg",
+   "source": "specific"
+  },
+  "BI-12-NEW-004": {
+   "image": "gpu-cluster.jpg",
+   "source": "subject"
+  },
+  "BI-12-NEW-005": {
+   "image": "datacentre.jpg",
+   "source": "subject"
+  },
+  "BI-12-NEW-006": {
+   "image": "prompt-104-security-and-credentials.jpg",
+   "source": "specific"
+  },
+  "BI-12-NEW-007": {
+   "image": "security.jpg",
+   "source": "subject"
+  },
+  "BI-12-NEW-008": {
+   "image": "software.jpg",
+   "source": "subject"
+  },
+  "BI-12-NEW-009": {
+   "image": "network.jpg",
+   "source": "subject"
+  },
+  "BI-12-NEW-010": {
+   "image": "software.jpg",
+   "source": "subject"
+  },
+  "BI-12-NEW-011": {
+   "image": "journals.jpg",
+   "source": "subject"
+  },
+  "BI-12-NEW-012": {
+   "image": "stats.jpg",
+   "source": "subject"
+  },
+  "BI-12-NEW-013": {
+   "image": "security.jpg",
+   "source": "subject"
+  },
+  "BI-12-NEW-014": {
+   "image": "software.jpg",
+   "source": "subject"
+  },
+  "BI-12-NEW-015": {
+   "image": "notebook.jpg",
+   "source": "subject"
+  },
+  "BI-12-NEW-016": {
+   "image": "notebook.jpg",
+   "source": "subject"
+  }
+ }
+}

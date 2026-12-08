@@ -1,0 +1,49 @@
+# Packages BIOINTELLIGENCE uses when you reach the feature that needs them.
+#
+# None of these is needed to start the application. Each is imported inside
+# the function that uses it, and the page says plainly when it is missing
+# rather than failing. Install what you need:
+#
+#     pip install -r requirements-optional.txt
+#
+# BUILD_WINDOWS.bat installs them one at a time and keeps going when one
+# fails, then lists what did not install. That is deliberate: several of
+# these have no Windows wheel, and a build must not stop because a feature
+# you may never open could not be installed.
+
+# -- sequence, structure, dynamics ---------------------------------------
+biotite                 # structure file handling on some pages
+mdtraj                  # trajectory analysis
+ViennaRNA               # import RNA -- RNA secondary structure
+
+# -- omics ----------------------------------------------------------------
+anndata
+scanpy
+pydeseq2
+h5py
+cellxgene-census        # import cellxgene_census
+tiledbsoma
+
+# -- mass spectrometry -----------------------------------------------------
+pyteomics
+psims                   # pyteomics imports without it, then cannot read mzML
+
+# -- imaging ---------------------------------------------------------------
+tifffile
+opencv-python           # import cv2
+
+# -- flow cytometry, systems biology ---------------------------------------
+flowkit
+python-libsbml          # import libsbml
+
+# -- files and services ------------------------------------------------------
+openpyxl                # reading and writing .xlsx
+openai                  # only for the optional assistant; no key, no call
+
+# -- install these from conda-forge, not with pip ----------------------------
+# openmm        molecular dynamics
+# openbabel     chemistry file-format conversion
+# pysam         BAM/CRAM reading; no Windows wheel on PyPI
+# pdbfixer      structure repair; conda-forge or the OpenMM GitHub release
+#
+# conda env create -f environment.yml   installs those four and the rest.
