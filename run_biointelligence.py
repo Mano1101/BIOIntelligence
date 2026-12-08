@@ -8,67 +8,139 @@ serves it; the rest say plainly that nothing implements them yet.
     python run_biointelligence.py --shell      straight to the working pages
     python run_biointelligence.py --self-check build both windows and exit
 """
+import os
 import sys
+from pathlib import Path
+
+
+def _writer():
+    """Somewhere to write the self-check report that survives a GUI build.
+
+    The packaged application is built with ``console=False``, so Windows
+    gives it no console: ``sys.stdout`` is ``None`` and the first ``print``
+    raises before anything is reported. The build then failed with no
+    message at all, which is the opposite of what a self-check is for.
+
+    So the report goes to a file beside the executable as well as to the
+    console when there is one, and the caller is told where it went.
+    """
+    lines = []
+    if getattr(sys, "frozen", False):
+        folder = Path(sys.executable).resolve().parent
+    else:
+        folder = Path(__file__).resolve().parent
+    try:
+        target = folder / "self_check.txt"
+        target.touch(exist_ok=True)
+    except OSError:
+        # A read-only install folder is not a reason to fail the check.
+        import tempfile
+        target = Path(tempfile.gettempdir()) / "biointelligence_self_check.txt"
+
+    def say(text=""):
+        lines.append(str(text))
+        stream = sys.stdout if sys.stdout is not None else sys.stderr
+        if stream is not None:
+            try:
+                stream.write(str(text) + "\n")
+                stream.flush()
+            except Exception:                    # noqa: BLE001
+                pass
+
+    def finish():
+        lines.append(f"  report written to {target}")
+        try:
+            target.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        except OSError:
+            pass
+        return target
+
+    return say, finish
+
+
+def _attach_console():
+    """Show the report in the terminal that launched a windowed build.
+
+    Cosmetic. Windows gives a GUI subsystem process no console of its own,
+    but it can borrow its parent's. If that does not work, the file written
+    by _writer still has everything.
+    """
+    if os.name != "nt" or sys.stdout is not None:
+        return
+    try:
+        import ctypes
+        if ctypes.windll.kernel32.AttachConsole(-1):
+            sys.stdout = open("CONOUT$", "w", encoding="utf-8", buffering=1)
+            sys.stderr = sys.stdout
+    except Exception:                            # noqa: BLE001
+        pass
 
 
 def self_check():
-    """Build both windows, print what was found, and exit.
+    """Build both windows, report what was found, and exit.
 
     This is what the build scripts run against the frozen application. A
     packaged build can be missing a data file that the source tree has, and
     the failure shows up as a window that never appears -- so the check has
     to go further than "the process is still alive", which is all the
     Windows workflow could do before this existed.
-
-    Prints a line per thing checked and returns non-zero on the first one
-    that fails, so the build log says which.
     """
-    from PySide6.QtWidgets import QApplication
-
-    app = QApplication.instance() or QApplication(sys.argv)
+    _attach_console()
+    say, finish = _writer()
     problems = []
 
-    from biointel.catalogue_ui import MainWindow
-    window = MainWindow()
-    catalogue = window.catalogue
-    if catalogue.error:
-        problems.append(f"catalogue did not load: {catalogue.error}")
-    methods = sum(len(sub["methods"])
-                  for category in catalogue.categories
-                  for sub in category["subs"])
-    print(f"  catalogue: {len(catalogue.categories)} categories, "
-          f"{methods} methods")
-    if methods == 0:
-        problems.append("the catalogue is empty; its data file is missing "
-                        "from this build")
+    try:
+        from PySide6.QtWidgets import QApplication
+        app = QApplication.instance() or QApplication(sys.argv)
 
-    from biointel.shell import Shell, PAGE_INDEX
-    shell = Shell()
-    print(f"  pages: {len(PAGE_INDEX)}")
-    for name, index in sorted(PAGE_INDEX.items(), key=lambda kv: kv[1]):
-        try:
-            shell.go(index)
-        except Exception as error:               # noqa: BLE001
-            problems.append(f"page {name!r} raised "
-                            f"{type(error).__name__}: {error}")
+        from biointel.catalogue_ui import MainWindow
+        window = MainWindow()
+        catalogue = window.catalogue
+        if catalogue.error:
+            problems.append(f"catalogue did not load: {catalogue.error}")
+        methods = sum(len(sub["methods"])
+                      for category in catalogue.categories
+                      for sub in category["subs"])
+        say(f"  catalogue: {len(catalogue.categories)} categories, "
+            f"{methods} methods")
+        if methods == 0:
+            problems.append("the catalogue is empty; its data file is "
+                            "missing from this build")
 
-    from pathlib import Path
-    import biointel
-    assets = Path(biointel.__file__).resolve().parent / "assets"
-    for needed in ("3Dmol-min.js", "viewer.html", "biointel.ico"):
-        if not (assets / needed).is_file():
-            problems.append(f"{needed} is missing from this build")
-    print(f"  assets: {assets}")
+        from biointel.shell import Shell, PAGE_INDEX
+        shell = Shell()
+        say(f"  pages: {len(PAGE_INDEX)}")
+        for name, index in sorted(PAGE_INDEX.items(), key=lambda kv: kv[1]):
+            try:
+                shell.go(index)
+            except Exception as error:           # noqa: BLE001
+                problems.append(f"page {name!r} raised "
+                                f"{type(error).__name__}: {error}")
 
-    app.processEvents()
-    del shell, window
+        import biointel
+        assets = Path(biointel.__file__).resolve().parent / "assets"
+        for needed in ("3Dmol-min.js", "viewer.html", "biointel.ico"):
+            if not (assets / needed).is_file():
+                problems.append(f"{needed} is missing from this build")
+        say(f"  assets: {assets}")
+
+        app.processEvents()
+        del shell, window
+    except Exception as error:                   # noqa: BLE001
+        import traceback
+        say("  the self-check could not finish:")
+        for line in traceback.format_exc().splitlines():
+            say(f"    {line}")
+        problems.append(f"{type(error).__name__}: {error}")
 
     if problems:
-        print()
+        say()
         for problem in problems:
-            print(f"  FAILED: {problem}")
+            say(f"  FAILED: {problem}")
+        finish()
         return 1
-    print("  self-check passed")
+    say("  self-check passed")
+    finish()
     return 0
 
 

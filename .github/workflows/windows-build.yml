@@ -58,10 +58,22 @@ jobs:
       # file and so never opens a window; --self-check builds both windows,
       # loads the catalogue, opens all 34 pages and checks the assets are
       # there, inside the frozen application.
+      # The application is built windowed (console=False), so Windows gives
+      # it no console and nothing it prints reaches this log. It writes the
+      # report beside the executable as well, which is what gets shown here
+      # -- without that, this step once failed with no message at all.
       - name: Check the built application starts
         run: |
           & "dist\BIOINTELLIGENCE\BIOINTELLIGENCE.exe" --self-check
-          if ($LASTEXITCODE -ne 0) {
+          $code = $LASTEXITCODE
+          $report = "dist\BIOINTELLIGENCE\self_check.txt"
+          if (Test-Path $report) {
+            Write-Host "--- self-check report ---"
+            Get-Content $report
+          } else {
+            Write-Host "The self-check wrote no report at $report."
+          }
+          if ($code -ne 0) {
             Write-Error "The built application failed its self-check"
             exit 1
           }

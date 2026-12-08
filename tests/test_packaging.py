@@ -468,3 +468,26 @@ def test_the_runner_tells_a_shutdown_crash_from_a_failing_test():
     # It must still fail on a real failure.
     assert "bad.append" in source
     assert "FAILED" in source
+
+
+def test_the_self_check_reports_even_with_no_console(qapp, tmp_path, monkeypatch):
+    """The packaged application is windowed, so Windows gives it no console.
+
+    sys.stdout is None there, and the first print raised before anything was
+    reported: the Windows build failed its self-check with no message at
+    all. The report has to reach a file as well.
+    """
+    import io
+    import run_biointelligence
+
+    monkeypatch.setattr("sys.stdout", None)
+    monkeypatch.setattr("sys.stderr", None)
+    code = run_biointelligence.self_check()
+    # Restore before asserting, or a failure cannot be printed either.
+    monkeypatch.undo()
+    assert code == 0
+    report = ROOT / "self_check.txt"
+    assert report.is_file(), "the self-check wrote no report"
+    text = report.read_text(encoding="utf-8")
+    assert "pages: 34" in text
+    assert "self-check passed" in text

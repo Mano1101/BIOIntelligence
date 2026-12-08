@@ -15,3 +15,4 @@ __pycache__/
 # Installers are built by CI, not committed
 installer/*.exe
 packaging/retired/stale-artifacts/
+self_check.txt
