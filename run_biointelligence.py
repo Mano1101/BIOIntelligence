@@ -13,6 +13,25 @@ import sys
 from pathlib import Path
 
 
+def _report_path():
+    """Where the self-check writes, decided before anything can go wrong.
+
+    ``--self-check-log PATH`` overrides it. Otherwise it sits beside the
+    executable, which for a frozen build is the folder the build script
+    looks in.
+    """
+    if "--self-check-log" in sys.argv:
+        try:
+            return Path(sys.argv[sys.argv.index("--self-check-log") + 1])
+        except IndexError:
+            pass
+    if getattr(sys, "frozen", False):
+        folder = Path(sys.executable).resolve().parent
+    else:
+        folder = Path(__file__).resolve().parent
+    return folder / "self_check.txt"
+
+
 def _writer():
     """Somewhere to write the self-check report that survives a GUI build.
 
@@ -25,17 +44,18 @@ def _writer():
     console when there is one, and the caller is told where it went.
     """
     lines = []
-    if getattr(sys, "frozen", False):
-        folder = Path(sys.executable).resolve().parent
-    else:
-        folder = Path(__file__).resolve().parent
+    target = _report_path()
     try:
-        target = folder / "self_check.txt"
+        target.parent.mkdir(parents=True, exist_ok=True)
         target.touch(exist_ok=True)
     except OSError:
         # A read-only install folder is not a reason to fail the check.
         import tempfile
         target = Path(tempfile.gettempdir()) / "biointelligence_self_check.txt"
+        try:
+            target.touch(exist_ok=True)
+        except OSError:
+            pass
 
     def say(text=""):
         # Written out on every line, not at the end. A frozen build can die
@@ -98,6 +118,22 @@ def self_check():
     say, finish = _writer()
     problems = []
 
+    # Qt's web engine can abort the process rather than raise, and then
+    # there is no traceback and no exit message -- which is exactly how
+    # this check failed on a Windows runner twice. faulthandler writes the
+    # C-level stack into the same report, so a hard crash says where.
+    import faulthandler
+    try:
+        crash_log = open(str(_report_path()) + ".crash", "w",
+                         encoding="utf-8", buffering=1)
+        faulthandler.enable(file=crash_log)
+    except OSError:
+        faulthandler.enable()
+
+    say(f"  report: {_report_path()}")
+    say(f"  python: {sys.version.split()[0]}  frozen: "
+        f"{bool(getattr(sys, 'frozen', False))}")
+
     try:
         from PySide6.QtWidgets import QApplication
         app = QApplication.instance() or QApplication(sys.argv)
@@ -116,8 +152,20 @@ def self_check():
             problems.append("the catalogue is empty; its data file is "
                             "missing from this build")
 
-        say("  building the working pages (Qt web engine starts here)...")
+        say("  importing the working pages...")
         from biointel.shell import Shell, PAGE_INDEX
+        say(f"  importing Qt web engine ({len(PAGE_INDEX)} pages to build)...")
+        try:
+            from PySide6 import QtWebEngineWidgets
+            say(f"    web engine module: {QtWebEngineWidgets.__name__}")
+            view = QtWebEngineWidgets.QWebEngineView()
+            say("    a web engine view was created")
+            view.deleteLater()
+        except Exception as error:               # noqa: BLE001
+            say(f"    the web engine would not start: "
+                f"{type(error).__name__}: {error}")
+            problems.append(f"Qt web engine: {type(error).__name__}: {error}")
+        say("  building the window...")
         shell = Shell()
         say(f"  pages: {len(PAGE_INDEX)}")
         for name, index in sorted(PAGE_INDEX.items(), key=lambda kv: kv[1]):
