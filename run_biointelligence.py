@@ -38,6 +38,11 @@ def _writer():
         target = Path(tempfile.gettempdir()) / "biointelligence_self_check.txt"
 
     def say(text=""):
+        # Written out on every line, not at the end. A frozen build can die
+        # hard -- Qt's web engine taking the process down with it leaves no
+        # traceback and runs no cleanup -- and a report assembled in memory
+        # dies with it. Rewriting a handful of lines costs nothing and turns
+        # "it failed, no message" into "it failed after this line".
         lines.append(str(text))
         stream = sys.stdout if sys.stdout is not None else sys.stderr
         if stream is not None:
@@ -46,6 +51,10 @@ def _writer():
                 stream.flush()
             except Exception:                    # noqa: BLE001
                 pass
+        try:
+            target.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        except OSError:
+            pass
 
     def finish():
         lines.append(f"  report written to {target}")
@@ -107,6 +116,7 @@ def self_check():
             problems.append("the catalogue is empty; its data file is "
                             "missing from this build")
 
+        say("  building the working pages (Qt web engine starts here)...")
         from biointel.shell import Shell, PAGE_INDEX
         shell = Shell()
         say(f"  pages: {len(PAGE_INDEX)}")
@@ -116,6 +126,7 @@ def self_check():
             except Exception as error:           # noqa: BLE001
                 problems.append(f"page {name!r} raised "
                                 f"{type(error).__name__}: {error}")
+        say(f"  opened all {len(PAGE_INDEX)} pages")
 
         import biointel
         assets = Path(biointel.__file__).resolve().parent / "assets"

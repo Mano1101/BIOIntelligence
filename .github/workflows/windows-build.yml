@@ -63,6 +63,12 @@ jobs:
       # report beside the executable as well, which is what gets shown here
       # -- without that, this step once failed with no message at all.
       - name: Check the built application starts
+        env:
+          # A GitHub runner has no GPU, and Qt's web engine takes the
+          # process down rather than falling back. A real machine does not
+          # need these; setting them here only removes a difference between
+          # this runner and a desktop.
+          QTWEBENGINE_CHROMIUM_FLAGS: "--no-sandbox --disable-gpu --disable-gpu-compositing --disable-software-rasterizer"
         run: |
           & "dist\BIOINTELLIGENCE\BIOINTELLIGENCE.exe" --self-check
           $code = $LASTEXITCODE
