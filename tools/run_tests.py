@@ -41,6 +41,9 @@ def chunks(items, count):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--chunks", type=int, default=6)
+    parser.add_argument(
+        "--timeout", type=int, default=2400,
+        help="seconds a single chunk may take before it is given up on")
     args = parser.parse_args()
 
     files = sorted(str(p.relative_to(ROOT))
@@ -62,9 +65,25 @@ def main():
     groups = list(chunks(files, args.chunks))
     for number, group in enumerate(groups, 1):
         print(f"  [{number}/{len(groups)}] {len(group)} files...", flush=True)
-        run = subprocess.run(
-            [sys.executable, "-m", "pytest", *group, "-q", "-p", "no:randomly"],
-            cwd=ROOT, env=env, capture_output=True, text=True)
+        try:
+            run = subprocess.run(
+                [sys.executable, "-m", "pytest", *group, "-q",
+                 "-p", "no:randomly", "-p", "no:cacheprovider"],
+                cwd=ROOT, env=env, capture_output=True, text=True,
+                timeout=args.timeout)
+        except subprocess.TimeoutExpired as expired:
+            # A chunk that never returns is worse than one that fails: on a
+            # CI runner it burns the job's whole time budget and nothing is
+            # built. Give up on it, say which files were in it, and carry on
+            # with the rest so the run still reports something useful.
+            out = (expired.stdout or b"")
+            if isinstance(out, bytes):
+                out = out.decode(errors="replace")
+            print(f"        gave up after {args.timeout}s", flush=True)
+            bad.append((number, group,
+                        f"TIMEOUT after {args.timeout}s in one of:\n  "
+                        + "\n  ".join(group) + "\n" + out[-4000:]))
+            continue
         tail = (run.stdout or "") + (run.stderr or "")
         line = ""
         for candidate in reversed(tail.strip().splitlines()):
@@ -111,6 +130,11 @@ def main():
     print()
     for number, group, tail in bad:
         print(f"  --- chunk {number} did not pass ---")
+        if tail.startswith("TIMEOUT"):
+            print("   ", tail.splitlines()[0])
+            for line in group:
+                print("     ", line)
+            continue
         for line in tail.splitlines():
             if line.startswith("FAILED") or line.startswith("ERROR"):
                 print("   ", line)

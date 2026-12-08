@@ -331,24 +331,50 @@ def test_requirements_do_not_list_a_package_with_no_windows_build():
 
 # ------------------------------------------------------- the cloud build
 
-def test_the_github_workflow_builds_and_checks_the_application():
+def test_the_github_workflow_builds_checks_and_packages():
+    """The cloud build is where the Windows installer actually comes from.
+
+    It is two jobs rather than one. They were chained, suite first, and the
+    suite is slow enough on a Windows runner that the job hit its limit
+    before anything was built -- so nothing was ever produced. The artifact
+    is now gated on the frozen application's own self-check, which catches
+    the packaging faults a test run cannot see, and the suite runs beside
+    it with a result on the same page.
+    """
     candidates = sorted((ROOT / ".github" / "workflows").glob("*windows*.yml"))
     assert len(candidates) == 1, [p.name for p in candidates]
-    workflow = candidates[0]
     yaml = pytest.importorskip("yaml")
-    spec = yaml.safe_load(workflow.read_text())
-    job = spec["jobs"]["build"]
-    assert job["runs-on"].startswith("windows"), "PyInstaller does not cross-compile"
-    names = [step.get("name", step.get("uses", "")) for step in job["steps"]]
+    spec = yaml.safe_load(candidates[0].read_text())
+    jobs = spec["jobs"]
+    assert set(jobs) == {"build", "test"}, list(jobs)
+
+    build = jobs["build"]
+    assert build["runs-on"].startswith("windows"), \
+        "PyInstaller does not cross-compile"
+    names = [step.get("name", step.get("uses", "")) for step in build["steps"]]
     joined = " | ".join(names).lower()
-    assert "test suite" in joined
-    assert "starts" in joined, "the workflow does not check the built app starts"
-    tests_at = next(i for i, n in enumerate(names) if "test suite" in n.lower())
-    build_at = next(i for i, n in enumerate(names)
-                    if "build the application" in n.lower())
-    assert tests_at < build_at
-    body = workflow.read_text()
-    assert "upload-artifact" in body
+    for needed in ("build the application", "starts", "installer"):
+        assert needed in joined, f"the build job does not {needed}"
+    # The self-check has to come after the build and before the upload, or
+    # it is gating nothing.
+    at = lambda text: next(i for i, n in enumerate(names)
+                           if text in n.lower())                 # noqa: E731
+    assert at("build the application") < at("starts") < at("upload the installer")
+
+    test = jobs["test"]
+    assert test["runs-on"].startswith("windows")
+    assert "run_tests.py" in candidates[0].read_text()
+    assert test["timeout-minutes"] >= build["timeout-minutes"], \
+        "the suite is the slow job; it needs at least as long as the build"
+
+
+def test_the_workflow_gives_each_test_chunk_a_time_limit():
+    """A chunk that never returns used to burn the whole job."""
+    body = (ROOT / ".github" / "workflows" / "windows-build.yml").read_text()
+    assert "--timeout" in body
+    runner = (ROOT / "tools" / "run_tests.py").read_text(encoding="utf-8")
+    assert "TimeoutExpired" in runner
+    assert "gave up" in runner
 
 
 def test_the_cloud_build_uses_the_same_chain_as_the_local_one():
@@ -358,6 +384,7 @@ def test_the_cloud_build_uses_the_same_chain_as_the_local_one():
     assert "packaging/BIOINTELLIGENCE.spec" in body
     assert "tools/run_tests.py" in body
     assert "install_optional.py" in body
+    assert "--self-check" in body
     runs = "\n".join(line for line in body.splitlines()
                      if not line.lstrip().startswith("#"))
     assert not re.search(r"pytest\s+-q", runs), \

@@ -1,18 +1,22 @@
 name: Windows build
 
 # PyInstaller does not cross-compile and Inno Setup is a Windows program, so
-# the application and its installer can only be built on Windows. This job is
-# how they get built.
+# the application and its installer can only be built on Windows. This is
+# where they get built.
 #
-# It is as strict as a local build: the suite runs before the build, and the
-# built application runs its own self-check -- which loads the catalogue and
-# opens all 34 pages -- before anything is uploaded. A workflow that packages
-# without testing, or uploads an executable it never started, can hand over a
-# build that dies on launch.
+# Two jobs, deliberately not chained:
 #
-# Two things come out of it, under "Artifacts" on the run's page:
-#   BIOINTELLIGENCE-windows    the application folder, run the .exe inside it
-#   BIOINTELLIGENCE-installer  BIOINTELLIGENCE_Setup_1.0.0.exe
+#   build  installs, builds, makes the frozen application prove itself with
+#          --self-check, compiles the installer, uploads both.
+#   test   runs the whole suite.
+#
+# They used to be one job in that order, and the suite took so long on a
+# Windows runner that the job hit its limit before anything was built. The
+# gate on the artifact is now the self-check -- which loads the catalogue
+# and opens all 34 pages inside the built executable, and so catches the
+# packaging faults a test run cannot see. The suite still runs, and its
+# result is on the same page; an artifact from a run whose test job is red
+# should not be shipped.
 
 on:
   push:
@@ -22,8 +26,9 @@ on:
 
 jobs:
   build:
+    name: Build the application and installer
     runs-on: windows-latest
-    timeout-minutes: 120
+    timeout-minutes: 90
 
     steps:
       - uses: actions/checkout@v4
@@ -39,26 +44,20 @@ jobs:
         run: |
           python -m pip install --upgrade pip wheel
           python -m pip install -r requirements.txt
-          python -m pip install pyinstaller pytest
+          python -m pip install pyinstaller
 
-      # Allowed to fail: several of these have no Windows wheel, pysam among
-      # them. The pages that use a missing one report themselves unavailable,
-      # which is the behaviour this job is meant to produce.
+      # Allowed to fail: several have no Windows wheel, pysam among them.
+      # The pages that use a missing one report themselves unavailable.
       - name: Install the optional packages (failures allowed)
         run: python tools/install_optional.py
-
-      # Not "pytest -q": all 155 files in one process abort at interpreter
-      # shutdown on memory held by the Qt windows, after every test has
-      # passed. The runner tells that apart from a failing test.
-      - name: Run the test suite
-        run: python tools/run_tests.py
 
       - name: Build the application
         run: python -m PyInstaller --noconfirm --clean packaging/BIOINTELLIGENCE.spec
 
-      # --self-check builds both windows, loads the catalogue, opens all 34
-      # pages and exits with its verdict. A build missing a data file gets
-      # no further than this.
+      # The real gate. A build can produce an .exe that is missing a data
+      # file and so never opens a window; --self-check builds both windows,
+      # loads the catalogue, opens all 34 pages and checks the assets are
+      # there, inside the frozen application.
       - name: Check the built application starts
         run: |
           & "dist\BIOINTELLIGENCE\BIOINTELLIGENCE.exe" --self-check
@@ -97,3 +96,36 @@ jobs:
         with:
           name: BIOINTELLIGENCE-windows
           path: dist/BIOINTELLIGENCE
+
+  test:
+    name: Run the test suite
+    runs-on: windows-latest
+    timeout-minutes: 240
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install requirements
+        run: |
+          python -m pip install --upgrade pip wheel
+          python -m pip install -r requirements.txt
+          python -m pip install pytest
+
+      - name: Install the optional packages (failures allowed)
+        run: python tools/install_optional.py
+
+      # Not "pytest -q": all 155 files in one process abort at interpreter
+      # shutdown on memory held by the Qt windows, after every test has
+      # passed, and the runner tells that apart from a failing test.
+      #
+      # More chunks than the local six, and a timeout on each: a Windows
+      # runner is several times slower, and a chunk that never returns used
+      # to burn the whole job. A chunk that is given up on is named, with
+      # the files it held, so the next run can narrow it down.
+      - name: Run the test suite
+        run: python tools/run_tests.py --chunks 12 --timeout 1500
