@@ -154,22 +154,78 @@ def test_opening_a_category_shows_it(qapp):
     assert window.stack.currentWidget() is window.overview
 
 
-def test_opening_a_method_shows_its_workspace(qapp):
+def test_opening_a_method_with_no_page_shows_its_record(qapp):
+    """A method with nothing to run is the only one that lands here now."""
+    from biointel.catalogue_ui import MainWindow
+    window = MainWindow()
+    for index in range(12):
+        for sub in window.catalogue.category(index)["subs"]:
+            for method in sub["methods"]:
+                if not method["page"]:
+                    window.open_category(index)
+                    window.open_method(method)
+                    assert window.stack.currentWidget() is window.workspace
+                    assert window.workspace.method["id"] == method["id"]
+                    return
+    pytest.skip("every method in this catalogue has a page")
+
+
+def test_opening_a_method_goes_straight_to_the_page_that_runs_it(qapp):
+    """Choosing a method is choosing to run it.
+
+    It used to open the catalogue record -- seven tabs of specification --
+    with the page that does the work behind a further button. 340 of the
+    394 methods name a page, and for those the record was never what was
+    being asked for.
+    """
     from biointel.catalogue_ui import MainWindow
     window = MainWindow()
     window.open_category(6)
-    first = window.catalogue.category(6)["subs"][0]["methods"][0]
-    window.open_method(first)
-    assert window.stack.currentWidget() is window.workspace
-    assert window.workspace.method["id"] == first["id"]
+    method = next(m for s in window.catalogue.category(6)["subs"]
+                  for m in s["methods"] if m["page"])
+    window.open_method(method)
+    assert window.stack.currentWidget() is not window.workspace
+    assert window._page_open == method["page"]
 
 
-def test_every_workspace_tab_renders_for_a_method_with_a_page(qapp):
+def test_a_working_page_opens_in_this_window_and_not_a_second_one(qapp):
+    """The fault this replaced: a whole second application appeared.
+
+    The shell is still built -- every panel calls back into it -- but it is
+    never shown, and its pages are moved into this window's stack.
+    """
+    from biointel.catalogue_ui import MainWindow
+    window = MainWindow()
+    window.open_category(6)
+    method = next(m for s in window.catalogue.category(6)["subs"]
+                  for m in s["methods"] if m["page"])
+    window.open_method(method)
+    assert window._shell.isVisible() is False, "a second window was shown"
+    assert window.stack.currentWidget() in window._page_frames
+    # ...and the big header belongs to the overview, not to a working page.
+    assert window.header.isHidden() is True
+
+
+def test_back_from_a_working_page_returns_to_the_methods(qapp):
+    from biointel.catalogue_ui import MainWindow
+    window = MainWindow()
+    window.open_category(6)
+    method = next(m for s in window.catalogue.category(6)["subs"]
+                  for m in s["methods"] if m["page"])
+    window.open_method(method)
+    window.back_from_page()
+    assert window.stack.currentWidget() is window.category_page
+    assert window.header.isHidden() is False
+
+
+def test_every_record_tab_renders(qapp):
     from biointel.catalogue_ui import MainWindow
     window = MainWindow()
     window.open_category(6)
     method = window.catalogue.category(6)["subs"][0]["methods"][0]
-    window.open_method(method)
+    window.workspace.show_method(method, ["Category", "Subcategory"])
+    assert len(window.workspace.TABS) == 3, (
+        "seven tabs of specification was the thing that was too much")
     for index in range(len(window.workspace.TABS)):
         window.workspace._switch(index)
         assert window.workspace.body is not None
@@ -196,50 +252,69 @@ def test_a_method_with_no_page_renders_too(qapp):
 # -- the hand-off ----------------------------------------------------------
 
 @pytest.mark.slow
-def test_opening_a_method_opens_the_right_page(qapp):
-    """The join itself: catalogue -> the shell, on the page that serves it.
+def test_the_page_shown_is_the_one_the_method_names(qapp):
+    """The join itself: the method's page, drawn in this window.
 
     Builds the whole shell (34 panels, about 15 seconds), which is why this
     is marked slow and why it checks one page rather than all thirty.
     """
     from biointel.catalogue_ui import MainWindow
+    from biointel.shell import PAGE_INDEX
     window = MainWindow()
     window.open_category(6)
     method = next(m for s in window.catalogue.category(6)["subs"]
                   for m in s["methods"] if m["page"])
     window.open_method(method)
-    window.open_application_page(method["page"], method)
-    shell = getattr(window, "_shell", None)
-    assert shell is not None, "the shell did not open"
-    assert NAV_ITEMS[shell.pages.currentIndex()] == method["page"]
+    shown = window.stack.currentWidget()
+    assert window._page_frames[shown] == method["page"]
+    assert shown is window._shell.module_frames[PAGE_INDEX[method["page"]]]
 
 
 def test_a_page_the_shell_does_not_have_is_reported_not_opened(qapp,
                                                                monkeypatch):
-    """A wrong page name must not open the shell on whatever page it likes."""
+    """A wrong page name must say so, not draw whatever page it likes."""
     from biointel import catalogue_ui
     said = []
     monkeypatch.setattr(catalogue_ui.MainWindow, "_say",
                         staticmethod(said.append))
     window = catalogue_ui.MainWindow()
+    before = window.stack.currentWidget()
     window.open_application_page("No Such Page", {"id": "x"})
     assert said and "No Such Page" in said[0]
-    assert getattr(window, "_shell", None) is None
+    assert window.stack.currentWidget() is before, "it moved anyway"
+    assert window._page_open is None
+    # The shell gets built looking the name up, but is never shown.
+    assert window._shell.isVisible() is False
 
 
 # -- the header and sidebar rework ---------------------------------------
 
-def test_the_dashboard_header_is_full_height_and_the_method_header_is_not(qapp):
+def test_the_dashboard_header_is_full_height_and_shrinks_then_goes(qapp):
     from biointel.catalogue_ui import MainWindow, Header
     window = MainWindow()
     window.show_overview()
     assert window.header.height() == Header.FULL
-    first = window.catalogue.categories[0]["subs"][0]["methods"][0]
     window.open_category(0)
     assert window.header.height() == Header.COMPACT
-    window.open_method(first)
-    assert window.header.height() == Header.COMPACT
+    # A method with no page keeps the compact bar. Not every category has
+    # one, so take the first that does rather than assuming category 0.
+    found = next(((index, m)
+                  for index, c in enumerate(window.catalogue.categories)
+                  for s in c["subs"] for m in s["methods"] if not m["page"]),
+                 None)
+    if found is not None:
+        index, record = found
+        window.open_category(index)
+        window.open_method(record)
+        assert window.header.height() == Header.COMPACT
+    window.open_category(0)
+    # ...and a working page has no banner at all; the page needs the room.
+    page = next(m for s in window.catalogue.categories[0]["subs"]
+                for m in s["methods"] if m["page"])
+    window.open_method(page)
+    assert window.header.isHidden() is True
     window.show_overview()
+    assert window.header.isHidden() is False
     assert window.header.height() == Header.FULL
 
 

@@ -54,6 +54,11 @@ def sweep_catalogue(app):
                 if not step(f"method {mid}",
                             lambda m=method: window.open_method(m)):
                     continue
+                # open_method now goes straight to the page that runs the
+                # method, so the record is reached directly to be sure both
+                # paths still draw.
+                window.workspace.show_method(
+                    method, [category["name"], sub["name"]])
                 for tab in range(len(window.workspace.TABS)):
                     COUNTS["tabs"] += 1
                     step(f"method {mid} tab {window.workspace.TABS[tab]}",

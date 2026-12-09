@@ -7906,7 +7906,7 @@ class ModuleTile(QWidget):
         super().__init__(parent)
         self.img, self.text = img, text
         self.hover = False
-        self.setFixedSize(127, 150)
+        self.setFixedSize(112, 142)
         self.setCursor(Qt.PointingHandCursor)
 
     def enterEvent(self, e):
@@ -7930,7 +7930,10 @@ class ModuleTile(QWidget):
         p.setPen(QPen(border, 1.4 if self.hover else 1))
         p.drawRoundedRect(r, 12, 12)
         # thumbnail
-        tr = QRectF(r.x(), r.y(), r.width(), 93)
+        # Proportional, not a fixed 93 pixels: the tile is sized by the
+        # card now, and a fixed picture height left the caption sitting on
+        # top of the image at one size and floating at another.
+        tr = QRectF(r.x(), r.y(), r.width(), r.height() * 0.62)
         p.save()
         p.setClipPath(rounded_path(tr, 11))
         pm = pix(self.img)
@@ -7938,14 +7941,30 @@ class ModuleTile(QWidget):
         p.restore()
         # label
         p.setPen(QColor("#0a1230"))
-        p.setFont(font(16, QFont.Bold))
-        p.drawText(QRectF(r.x() + 2, 95, r.width() - 4, r.height() - 97), Qt.AlignCenter | Qt.TextWordWrap, self.text)
+        p.setFont(font(13, QFont.Bold))
+        # The caption sits under the picture, and some of them are two
+        # lines ("Sequence / Analysis"). Measuring the text rather than
+        # assuming one line is what stops the second line being cut off.
+        top = r.height() * 0.64
+        p.drawText(QRectF(r.x() + 3, top, r.width() - 6, r.height() - top - 4),
+                   Qt.AlignHCenter | Qt.AlignTop | Qt.TextWordWrap, self.text)
 
 
 class CategoryCard(QWidget):
-    def __init__(self, icon, title, count, tiles, wide_tiles=False, parent=None):
+    """One category on the overview.
+
+    It used to be a picture: five hardcoded names, a typed module count and
+    nothing behind a click. It carries a real category now and opens it.
+    """
+
+    chose = Signal(int)
+
+    def __init__(self, icon, title, tiles, wide_tiles=False, parent=None,
+                 index=-1):
         super().__init__(parent)
         self.icon = icon
+        self.index = index
+        self.setCursor(Qt.PointingHandCursor)
         self.setAttribute(Qt.WA_StyledBackground, False)
         lay = QVBoxLayout(self)
         lay.setContentsMargins(17, 14, 17, 14)
@@ -7954,12 +7973,13 @@ class CategoryCard(QWidget):
         head = QHBoxLayout()
         head.setContentsMargins(0, 0, 0, 0)
         head.setSpacing(10)
-        head.addWidget(Icon(icon, 30, "#0d1a33", 2.0))
-        head.addWidget(label(title, 22, QFont.Bold, "#0a1230"))
+        head.addWidget(Icon(icon, 24, "#0d1a33", 2.0))
+        head.addWidget(label(title, 19, QFont.Bold, "#0a1230"))
         head.addStretch(1)
-        head.addWidget(label(count, 14, QFont.DemiBold, "#0a1230"))
+        self._count = label("", 13, QFont.DemiBold, "#0a1230")
+        head.addWidget(self._count)
         head.addSpacing(4)
-        head.addWidget(Icon("chevron", 14, "#0a1230", 2.2))
+        head.addWidget(Icon("chevron", 13, "#0a1230", 2.2))
         lay.addLayout(head)
         lay.addSpacing(12)
 
@@ -7975,12 +7995,23 @@ class CategoryCard(QWidget):
         for img, txt in tiles:
             t = ModuleTile(img, txt)
             if wide_tiles:
-                t.setFixedSize(172, 150)
+                t.setFixedSize(150, 142)
             row.addWidget(t)
         row.addStretch(1)
         lay.addLayout(row)
         lay.addStretch(1)
         shadow(self, 34, 8, 55)
+
+    def set_count(self, subcategories):
+        if subcategories:
+            self._count.setText(f"{subcategories} SUBCATEGORIES"
+                                if subcategories != 1 else "1 SUBCATEGORY")
+        else:
+            self._count.setText("")
+
+    def mouseReleaseEvent(self, event):
+        if self.index >= 0 and self.rect().contains(event.position().toPoint()):
+            self.chose.emit(self.index)
 
     def paintEvent(self, _):
         p = QPainter(self)
@@ -8170,8 +8201,27 @@ class TipBar(QWidget):
 
 
 class Content(QWidget):
-    def __init__(self, parent=None):
+    """The overview.
+
+    The layout is MM's v0.48.3 design. Two things about it have changed.
+
+    The figures in the three chips at the top used to read 25 Modules,
+    1,842 Samples and 81% Compute. None of those was measured: they were
+    typed into the design and never replaced, and 1,842 samples in
+    particular reads as a count of this installation's data when there is
+    none. They are counted from the catalogue now.
+
+    The cards used to be decorative -- five fixed names, no click. They
+    carry the first five real categories now and open them.
+    """
+
+    #: Emitted with a category index when one of the cards is clicked.
+    opened = Signal(int)
+
+    def __init__(self, parent=None, counts=None, categories=None):
         super().__init__(parent)
+        self._counts = counts or {}
+        self._categories = list(categories or [])
         outer = QVBoxLayout(self)
         outer.setContentsMargins(0, 0, 0, 0)
         outer.setSpacing(0)
@@ -8203,9 +8253,17 @@ class Content(QWidget):
         top.addStretch(1)
         stats = QHBoxLayout()
         stats.setSpacing(22)
-        stats.addWidget(StatChip("dna_diag", "25", "Modules", 154))
-        stats.addWidget(StatChip("db", "1,842", "Samples", 158))
-        stats.addWidget(StatChip("chip", "81%", "Compute", 160))
+        # Counted, not typed. A figure nobody can check does not belong on
+        # the first screen of a research tool.
+        stats.addWidget(StatChip("dna_diag",
+                                 f"{self._counts.get('categories', 0)}",
+                                 "Categories", 150))
+        stats.addWidget(StatChip("db",
+                                 f"{self._counts.get('subcategories', 0)}",
+                                 "Subcategories", 196))
+        stats.addWidget(StatChip("chip",
+                                 f"{self._counts.get('methods', 0):,}",
+                                 "Methods", 150))
         top.addLayout(stats)
         top.setAlignment(stats, Qt.AlignTop)
         sw = QWidget()
@@ -8220,44 +8278,59 @@ class Content(QWidget):
         grid.setHorizontalSpacing(20)
         grid.setVerticalSpacing(24)
 
-        c1 = CategoryCard("dna", "Molecular Analysis", "03 MODULES", [
-            ("seq", "Sequence\nAnalysis"), ("var", "Variants &\nDomains"), ("chem", "Chemistry")])
-        c2 = CategoryCard("layers", "Structure & Dynamics", "03 MODULES", [
-            ("prot", "Protein\nFold"), ("slab", "Structure\nLab"), ("dyn", "Dynamics")])
-        c3 = CategoryCard("db", "Omics Analysis", "02 MODULES", [
-            ("trans", "Transcriptomics"), ("multi", "Multi-omics")], wide_tiles=True)
-        c4 = CategoryCard("microscope", "Imaging & Experimental", "03 MODULES", [
-            ("img", "Cell\nImaging"), ("expr", "Expression\nAnalysis"), ("cyto", "Cytometry")])
-        c5 = CategoryCard("atom", "Simulation & Discovery", "03 MODULES", [
-            ("path", "Pathways\nAnalysis"), ("sim", "Simulations"), ("cell", "Cell\nModels")])
-        qs = QuickstartCard()
+        names = [rail_name(c["name"]) for c in self._categories]
 
-        for c in (c1, c2, c3):
-            c.setFixedHeight(232)
-        for c in (c4, c5):
-            c.setFixedHeight(258)
-        qs.setFixedHeight(292)
-        for c in (c1, c2, c4, c5):
-            c.setMinimumWidth(443)
-        for c in (c3, qs):
-            c.setMinimumWidth(420)
+        def card_name(position, fallback):
+            return names[position] if position < len(names) else fallback
+
+        c1 = CategoryCard("dna", card_name(1, "Molecular Analysis"), [
+            ("seq", "Sequence\nAnalysis"), ("var", "Variants &\nDomains"),
+            ("chem", "Chemistry")], index=1)
+        c2 = CategoryCard("layers", card_name(3, "Structure & Dynamics"), [
+            ("prot", "Protein\nFold"), ("slab", "Structure\nLab"),
+            ("dyn", "Dynamics")], index=3)
+        c3 = CategoryCard("db", card_name(4, "Omics Analysis"), [
+            ("trans", "Transcriptomics"), ("multi", "Multi-omics")],
+            wide_tiles=True, index=4)
+        c4 = CategoryCard("microscope", card_name(5, "Imaging & Experimental"), [
+            ("img", "Cell\nImaging"), ("expr", "Expression\nAnalysis"),
+            ("cyto", "Cytometry")], index=5)
+        c5 = CategoryCard("atom", card_name(7, "Simulation & Discovery"), [
+            ("path", "Pathways\nAnalysis"), ("sim", "Simulations"),
+            ("cell", "Cell\nModels")], index=7)
+
+        self._cards = (c1, c2, c3, c4, c5)
+        for card in self._cards:
+            card.chose.connect(self.opened)
+            card.set_count(self._subcount(card.index))
+
+        # No fixed widths. Three cards at a 443-pixel minimum need 1,369
+        # pixels plus spacing, and the content area is narrower than that
+        # once the navigation is on the left -- so they were drawn on top of
+        # one another. The grid shares whatever width there is instead.
+        for card in self._cards:
+            card.setMinimumWidth(320)
+            card.setMinimumHeight(238)
+            card.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Preferred)
 
         grid.addWidget(c1, 0, 0)
         grid.addWidget(c2, 0, 1)
         grid.addWidget(c3, 0, 2)
         grid.addWidget(c4, 1, 0, Qt.AlignTop)
         grid.addWidget(c5, 1, 1, Qt.AlignTop)
-        grid.addWidget(qs, 1, 2, Qt.AlignTop)
-        grid.setColumnStretch(0, 443)
-        grid.setColumnStretch(1, 445)
-        grid.setColumnStretch(2, 420)
-        # move quickstart up slightly so it lines up like the reference
+        for column in (0, 1, 2):
+            grid.setColumnStretch(column, 1)
         grid.setContentsMargins(0, 0, 0, 0)
         bl.addLayout(grid)
         bl.addStretch(1)
 
         outer.addWidget(body, 1)
         outer.addWidget(TipBar())
+
+    def _subcount(self, index):
+        if 0 <= index < len(self._categories):
+            return len(self._categories[index].get("subs", []))
+        return 0
 
     def paintEvent(self, _):
         p = QPainter(self)
@@ -8309,7 +8382,8 @@ import json
 import os
 import re
 
-from PySide6.QtWidgets import QScrollArea, QStackedWidget, QFrame
+from PySide6.QtWidgets import (QScrollArea, QStackedWidget, QFrame,
+                               QPushButton)
 
 CATALOGUE_DIR = os.environ.get(
     "BIOINTELLIGENCE_CATALOGUE",
@@ -8743,8 +8817,16 @@ class Workspace(PageBase):
     back = Signal()
     open_page = Signal(str, object)
 
-    TABS = ["Overview", "Input", "Protocol", "Results",
-            "Quality control", "Provenance", "Skills"]
+    #: Three tabs, not seven.
+    #:
+    #: Seven tabs of specification is what the catalogue record holds, and
+    #: it was shown because it was there. But a method is chosen in order to
+    #: run it, and 340 of the 394 now open the page that runs them without
+    #: coming through here at all. What is left is the 54 with nothing to
+    #: open, and for those the useful answer is short: what the method is,
+    #: what it would need, and why there is no page yet. The rest of the
+    #: record is still here, on the third tab, for anyone building it.
+    TABS = ["What it is", "What it needs", "Full record"]
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -8889,55 +8971,49 @@ class Workspace(PageBase):
         m = self.method
         if self.tab == 0:
             return [("Principle", m.get("principle"), ""),
-                    ("What this application should build", m.get("spec"),
-                     " for this method"),
-                    ("Recommended extensions", m.get("advanced"), ""),
-                    ("Implementation notes", m.get("notes"), "")]
+                    ("Implementation status", m.get("status"), ""),
+                    ("Known limits and failure modes", m.get("limits"), ""),
+                    ("Nothing has been run here", "",
+                     " \u2014 this is what the method is defined to do, "
+                     "not a result")]
         if self.tab == 1:
             return [("Inputs it accepts", m.get("inputs"), ""),
+                    ("Outputs it produces", m.get("outputs"), ""),
                     ("Resources it needs", m.get("resource"), ""),
                     ("Licence constraints", m.get("licence"),
                      "; check before shipping")]
-        if self.tab == 2:
-            return [("Protocol", m.get("protocol"), ""),
-                    ("Workflow and checkpoints", m.get("workflow"), "")]
-        if self.tab == 3:
-            return [("Outputs it produces", m.get("outputs"), ""),
-                    ("How its output must be labelled", m.get("label_rule"),
-                     "; no special rule recorded"),
-                    ("Nothing has been run", "", " — this window shows "
-                     "what the method is defined to produce, not a result")]
-        if self.tab == 4:
-            return [("Quality control", m.get("qc"), ""),
-                    ("How it is validated", m.get("validate"), ""),
-                    ("Known limits and failure modes", m.get("limits"), ""),
-                    ("Test status", m.get("test"), "")]
-        if self.tab == 5:
-            refs = m.get("refs") or []
-            out = [("Catalogue ID", m.get("id"), ""),
-                   ("Where this record came from", m.get("origin"), ""),
-                   ("Build milestone", m.get("milestone"), ""),
-                   ("Implementation status", m.get("status"), "")]
-            out += [(f"Reference {i + 1}", r, "") for i, r in enumerate(refs)]
-            if not refs:
-                out.append(("References", "", " for this method"))
-            return out
+        refs = m.get("refs") or []
+        out = [("What this application should build", m.get("spec"),
+                " for this method"),
+               ("Protocol", m.get("protocol"), ""),
+               ("Workflow and checkpoints", m.get("workflow"), ""),
+               ("Quality control", m.get("qc"), ""),
+               ("How it is validated", m.get("validate"), ""),
+               ("How its output must be labelled", m.get("label_rule"),
+                "; no special rule recorded"),
+               ("Recommended extensions", m.get("advanced"), ""),
+               ("Implementation notes", m.get("notes"), ""),
+               ("Test status", m.get("test"), ""),
+               ("Catalogue ID", m.get("id"), ""),
+               ("Where this record came from", m.get("origin"), ""),
+               ("Build milestone", m.get("milestone"), "")]
+        out += [(f"Reference {i + 1}", r, "") for i, r in enumerate(refs)]
+        if not refs:
+            out.append(("References", "", " for this method"))
+
         session = m.get("session_skills") or []
         reference = m.get("skills") or []
-        out = []
         if session:
-            out.append(("Available in your Biomni session",
-                        "\n".join(f"• {s['name']} — {s['description']}"
-                                  for s in session), ""))
+            out.append(("Session skills",
+                        "\n".join(f"\u2022 {x['name']}" for x in session), ""))
         if reference:
-            out.append(("Public collection — reference only",
-                        "\n".join(f"• {s['name']} — {s['description']}"
-                                  for s in reference), ""))
-        for title, text in self._biomni_fields():
-            out.append((title, text, ""))
-        if not out:
-            out.append(("Skills", "", " — no skill matches this method"))
-        else:
+            out.append(("Reference skills",
+                        "\n".join(f"\u2022 {x['name']}" for x in reference[:8]), ""))
+        biomni_rows = self._biomni_fields()
+        out.extend((title, text, "") for title, text in biomni_rows)
+        if session or reference or biomni_rows:
+            # Only where something was listed. The note explains what the
+            # skills above are; with no skills above it explains nothing.
             out.append(("", "A session skill runs in your Biomni session, not "
                             "inside this application. A reference skill is a "
                             "published description; nothing here runs it.", ""))
@@ -9157,7 +9233,9 @@ class MainWindow(QWidget):
         body.addWidget(self.sidebar)
 
         self.stack = QStackedWidget()
-        self.overview = Content()
+        self.overview = Content(counts=self.catalogue.counts,
+                                categories=self.catalogue.categories)
+        self.overview.opened.connect(self.open_category)
         self.category_page = CategoryPage()
         self.workspace = Workspace()
         self.category_page.back.connect(self.show_overview)
@@ -9169,7 +9247,21 @@ class MainWindow(QWidget):
         body.addWidget(self.stack, 1)
         root.addLayout(body, 1)
 
+        # A thin line under the stack for whatever a working page reports.
+        # The shell's own status bar is not on screen here.
+        self.page_status = QLabel("")
+        self.page_status.setObjectName("hint")
+        self.page_status.setContentsMargins(18, 4, 18, 6)
+        root.addWidget(self.page_status)
+
         self._current = 0
+        #: Working pages moved into this window, and which page each is.
+        self._page_frames = {}
+        #: The page on screen, if one is.
+        self._page_open = None
+        #: The method a working page was opened from, so Back knows where
+        #: to return to.
+        self._came_from_method = None
         self.sidebar.status.clicked.connect(self.show_diagnostics)
         self._report_state()
         if self.catalogue.error:
@@ -9203,7 +9295,11 @@ class MainWindow(QWidget):
     # -- navigation --------------------------------------------------------
     def show_overview(self):
         self.sidebar.select_index(-1)
+        self._page_open = None
+        self._came_from_method = None
+        self.header.setVisible(True)
         self.header.set_compact(False)
+        self.page_status.setText("")
         self.stack.setCurrentWidget(self.overview)
 
     def open_category(self, index):
@@ -9214,15 +9310,36 @@ class MainWindow(QWidget):
         if category is None:
             return
         self._current = index
+        self._page_open = None
+        self._came_from_method = None
+        self.header.setVisible(True)
         self.header.set_compact(True)
+        self.page_status.setText("")
         self.category_page.show_category(category, self.catalogue)
         self.stack.setCurrentWidget(self.category_page)
 
-    def open_method(self, method):
+    def open_method(self, method, prefer_page=True):
+        """Open a method.
+
+        Straight to the page that does the work, when there is one. 340 of
+        the 394 methods name a page, and for those the specification was
+        never what was wanted on screen -- the point of choosing a method is
+        to run it. The specification is still a click away, on the page
+        itself, for the 54 that have nothing to open and for anyone who
+        wants to read it.
+        """
         category = self.catalogue.category(self._current)
         sub = next((s["name"] for s in (category or {}).get("subs", [])
                     if any(m["id"] == method["id"] for m in s["methods"])), "")
+        page = method.get("page")
+        if prefer_page and page:
+            self._came_from_method = method
+            self.open_application_page(page, method)
+            return
+        self._came_from_method = None
+        self.header.setVisible(True)
         self.header.set_compact(True)
+        self.page_status.setText("")
         self.workspace.show_method(
             method, [strip_number((category or {}).get("name", "")),
                      strip_number(sub)])
@@ -9231,34 +9348,80 @@ class MainWindow(QWidget):
     def back_to_category(self):
         self.open_category(self._current)
 
-    def open_application_page(self, page, method):
-        """Open the working page that serves this method.
+    # -- the working pages, inside this window -----------------------------
+    #
+    # These used to open biointel.shell.Shell: a second window, with its own
+    # menu bar, its own navigation and its own home page. From the outside
+    # that is a second application, and choosing a method threw you into it.
+    #
+    # The pages themselves are fine; it was only the window around them that
+    # was wrong. So the shell is still built -- every panel holds a reference
+    # to it and calls back into it for the project, the save dialog and the
+    # status line, and rewriting thirty-four panels to drop that would be a
+    # large change for no gain -- but it is never shown. Its pages are moved
+    # into this window's stack, which is all Qt needs to draw them here, and
+    # the status it would have written to its own hidden status bar is
+    # forwarded to this window instead.
 
-        The pages live in the application shell, which is a window of its own
-        with its own navigation and all the machinery behind it. Opening one
-        shows that window on that page and leaves this one behind it, so the
-        catalogue is still there to come back to.
-        """
+    def _hidden_shell(self):
+        """The shell, built once and never shown."""
+        if getattr(self, "_shell", None) is None:
+            from .shell import Shell as ShellWindow
+            shell = ShellWindow()
+            # Its status bar is invisible from here, so say it where it can
+            # be read. Without this, every "Loaded...", "Prepared..." and
+            # "Saved to..." a panel reports would go nowhere.
+            shell.set_status = self._page_status
+            self._shell = shell
+        return self._shell
+
+    def _page_status(self, message):
+        self.page_status.setText(str(message))
+
+    def open_application_page(self, page, method=None):
+        """Show the working page that serves this method, in this window."""
         try:
-            from .shell import Shell as ShellWindow, PAGE_INDEX
+            shell = self._hidden_shell()
+            from .shell import PAGE_INDEX
         except Exception as error:               # noqa: BLE001 - shown, not raised
-            self._say(f"The application shell could not be started: {error}")
+            self._say(f"The working pages could not be started: {error}")
             return
         index = PAGE_INDEX.get(page)
         if index is None:
             self._say(f"There is no page called {page!r} in this build.")
             return
-        if getattr(self, "_shell", None) is None:
-            self._shell = ShellWindow()
-        self._shell.show()
-        try:
-            self._shell.go(index)
-        except Exception:
-            # An older shell may name this differently; the window is open
-            # either way, on whatever page it starts at.
-            pass
-        self._shell.raise_()
-        self._shell.activateWindow()
+        frame = shell.module_frames.get(index)
+        if frame is None:
+            frame = shell._panels[index]
+        if frame not in self._page_frames:
+            # Its own back button points at the shell's navigation, which is
+            # not on screen. Point it at this window's instead.
+            for button in frame.findChildren(QPushButton):
+                if button.objectName() == "backChip":
+                    try:
+                        button.clicked.disconnect()
+                    except (RuntimeError, TypeError):
+                        pass
+                    button.setText("\u2039  Back")
+                    button.clicked.connect(self.back_from_page)
+            self.stack.addWidget(frame)          # this re-parents it here
+            self._page_frames[frame] = page
+        self._page_open = page
+        self.header.setVisible(False)
+        self.page_status.setText("")
+        self.stack.setCurrentWidget(frame)
+
+    def back_from_page(self):
+        """Leave a working page for the list of methods it was chosen from.
+
+        Back to the category, not to the method's specification: the
+        specification was skipped on the way in, so landing on it on the way
+        out would be a page the user never asked for either time.
+        """
+        self._page_open = None
+        self._came_from_method = None
+        self.header.setVisible(True)
+        self.open_category(self._current)
 
     @staticmethod
     def _say(message):
