@@ -43,7 +43,23 @@ for name in ("BUILD_AND_RUN.md", "LICENSES.md", "THIRD_PARTY_NOTICES.md"):
         datas.append((str(root / name), "."))
 
 binaries = []
+
+# Every module of this package, by name.
+#
+# PyInstaller finds what to ship by reading import statements, and the
+# shell no longer has any for its pages: it imports them by name when a
+# page is opened, so that start-up does not pay for thirty pages nobody
+# asked for. Static analysis cannot see that, and the first build after
+# the change produced an application whose catalogue loaded and whose
+# every page then failed with ModuleNotFoundError.
+#
+# Listing them is not optional and must not be a hand-written list either,
+# or the next module added goes missing the day it is added. The package
+# is walked instead.
 hiddenimports = ["biointel.catalogue_ui", "biointel.shell"]
+for found in sorted(package.glob("*.py")):
+    if found.stem != "__init__":
+        hiddenimports.append(f"biointel.{found.stem}")
 
 # Packages that read their own data by path. Each is wrapped because the
 # optional ones may not be installed on the machine doing the build, and a

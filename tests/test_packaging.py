@@ -512,3 +512,23 @@ def test_the_windows_checks_wait_for_a_windowed_executable():
     assert found, "the build script does not run the self-check"
     assert any("start /wait" in line for line in found), \
         "the build script does not wait for the windowed executable"
+
+
+def test_the_spec_ships_every_module_of_the_package():
+    """The shell imports its pages by name, which static analysis cannot see.
+
+    The first build after that change produced an application whose
+    catalogue loaded and whose every page then failed with
+    ModuleNotFoundError. The list must be walked, not written by hand, or
+    the next module added goes missing the day it is added.
+    """
+    spec = SPEC.read_text(encoding="utf-8")
+    assert "hiddenimports" in spec
+    assert 'package.glob("*.py")' in spec, \
+        "the hidden imports are not walked from the package"
+    import re
+    shell = (ROOT / "biointel" / "shell.py").read_text(encoding="utf-8")
+    referenced = set(re.findall(r'"(mod_\w+)"', shell))
+    assert len(referenced) >= 25, "the page modules are no longer named here"
+    on_disk = {p.stem for p in (ROOT / "biointel").glob("*.py")}
+    assert referenced <= on_disk, referenced - on_disk
