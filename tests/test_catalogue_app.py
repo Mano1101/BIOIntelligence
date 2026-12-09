@@ -494,16 +494,70 @@ def test_a_method_it_cannot_place_leaves_the_page_whole(qapp):
     pytest.skip("every method could be placed")
 
 
-def test_the_logo_is_the_same_size_after_visiting_a_page(qapp):
-    """It was restored from its own height, and it is not square.
+def test_the_band_shows_the_real_logo(qapp):
+    """The application has a logo; the band drew a coded DNA glyph instead.
 
-    70x92 became 92x92: the mark kept its size but sat in a box 22 pixels
-    too wide, so going to a method and back left the brand looking wrong.
+    biointel/assets/logo.png has been in the package the whole time and
+    appeared nowhere in the application.
     """
-    from biointel.catalogue_ui import MainWindow, pix
+    from pathlib import Path
+    from biointel.catalogue_ui import brand_logo, pix
+    import biointel
+    found = Path(biointel.__file__).resolve().parent / "assets" / "logo.png"
+    assert found.is_file(), "the logo file is not shipped"
+    assert not brand_logo().isNull()
+    assert brand_logo().size() != pix("logo").size(), \
+        "the band is still drawing the built-in mark"
+
+
+def test_the_window_icon_is_the_logo_not_a_drawing(qapp):
+    from biointel.catalogue_ui import app_icon
+    sizes = {s.width() for s in app_icon().availableSizes()}
+    assert {16, 32, 48, 256} <= sizes, sizes
+
+
+def test_the_logo_is_the_same_size_after_visiting_a_page(qapp):
+    """Going to a method and back used to leave it in a box 22px too wide."""
+    from biointel.catalogue_ui import MainWindow
     window = MainWindow()
-    original = pix("logo").size()
-    assert window.header._logo.size() == original
+    original = window.header._logo.size()
     window.header.set_compact(True)
     window.header.set_compact(False)
     assert window.header._logo.size() == original
+
+
+def test_a_method_cannot_open_the_old_interface(qapp):
+    """Seven methods pointed at the previous application's dashboard.
+
+    Choosing one put the whole old interface -- its module grid, its own
+    breadcrumb, its "Open <module>" panel -- back on screen.
+    """
+    from biointel.catalogue_ui import MainWindow
+    window = MainWindow()
+    blocked = next(((index, m)
+                    for index, c in enumerate(window.catalogue.categories)
+                    for s in c["subs"] for m in s["methods"]
+                    if m.get("page") in MainWindow.NOT_A_DESTINATION), None)
+    if blocked is None:
+        pytest.skip("no method points at the old interface any more")
+    index, method = blocked
+    window.open_category(index)
+    window.open_method(method)
+    assert window.stack.currentWidget() is window.workspace
+    assert window._page_open is None
+    assert "not part of this application" in window.page_status.text()
+
+
+def test_a_long_method_name_is_shortened_at_a_word(qapp):
+    """Qt clips wrapped text, so a name was cut mid-word with no sign of it."""
+    from PySide6.QtCore import QRectF
+    from PySide6.QtGui import QFont
+    from biointel.catalogue_ui import fit_in_box, font
+    typeface = font(14, QFont.Bold)
+    box = QRectF(0, 0, 182, 44)
+    long_name = "De novo binder / scaffold generation (RFdiffusion-style)"
+    shortened = fit_in_box(long_name, typeface, box)
+    assert shortened != long_name
+    assert shortened.endswith("\u2026")
+    assert not shortened.rstrip("\u2026").endswith("-")
+    assert fit_in_box("BLAST search", typeface, box) == "BLAST search"

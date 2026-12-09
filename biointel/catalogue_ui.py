@@ -10,6 +10,7 @@ Run:
 All images are embedded in this file - no external assets needed.
 """
 import sys
+from pathlib import Path
 import base64
 import math
 
@@ -7122,6 +7123,23 @@ ASSETS_B64 = {
 _PIX = {}
 
 
+def brand_logo():
+    """The application's logo, from biointel/assets/logo.png.
+
+    This is MM's emblem and it has been in the package the whole time. The
+    band drew a DNA glyph coded by hand instead, and the window icon drew
+    another one, so the real logo appeared nowhere in the application.
+
+    Falls back to the embedded mark only if the file is missing, because a
+    band with no logo at all is worse than the wrong one.
+    """
+    if "brand" not in _PIX:
+        found = Path(__file__).resolve().parent / "assets" / "logo.png"
+        picture = QPixmap(str(found)) if found.is_file() else QPixmap()
+        _PIX["brand"] = picture if not picture.isNull() else pix("logo")
+    return _PIX["brand"]
+
+
 def pix(name):
     if name not in _PIX:
         p = QPixmap()
@@ -7644,8 +7662,12 @@ class Header(QWidget):
         lay.setSpacing(0)
 
         logo = QLabel()
-        logo.setPixmap(pix("logo"))
-        logo.setFixedSize(pix("logo").size())
+        # The emblem is a circle, so it is scaled square. 92 is the height
+        # the band was built around.
+        logo.setPixmap(brand_logo().scaled(
+            92, 92, Qt.KeepAspectRatio, Qt.SmoothTransformation))
+        logo.setFixedSize(92, 92)
+        logo.setScaledContents(True)
         logo.setStyleSheet("background:transparent;")
         lay.addWidget(logo, 0, Qt.AlignVCenter)
         lay.addSpacing(16)
@@ -7672,11 +7694,9 @@ class Header(QWidget):
         lay.addWidget(self.data_button, 0, Qt.AlignVCenter)
 
         self._logo = logo
-        #: The logo is 70x92, not square. Restoring it from its own height
-        #: made it 92x92: the mark kept its size but sat in a box 22 pixels
-        #: too wide, so going to a method and back left the brand looking
-        #: wrong on the front page.
-        self._logo_size = pix("logo").size()
+        #: The size the band was built around. Kept so that returning from
+        #: the compact bar restores it exactly.
+        self._logo_size = QSize(92, 92)
         self._sub = sub
         self._text = txt
         self._title = title
@@ -8664,13 +8684,49 @@ class MethodTile(QWidget):
         p.setPen(QColor("#0a1230"))
         f = font(14, QFont.Bold)
         p.setFont(f)
-        p.drawText(QRectF(r.x() + 7, 108, r.width() - 14, 44),
-                   Qt.AlignHCenter | Qt.AlignTop | Qt.TextWordWrap,
-                   self.method.get("name", ""))
+        box = QRectF(r.x() + 7, 108, r.width() - 14, 44)
+        # Qt clips wrapped text that does not fit, so a long name was cut
+        # mid-word -- "De novo binder / scaffold generation (RFdiffusion-"
+        # -- and what was cut off looked like part of the name. Shortened
+        # to whole words with an ellipsis instead, so it reads as shortened.
+        p.drawText(box, Qt.AlignHCenter | Qt.AlignTop | Qt.TextWordWrap,
+                   fit_in_box(self.method.get("name", ""), f, box))
         p.setPen(QColor("#4e6b8a"))
         p.setFont(font(11, QFont.DemiBold))
         p.drawText(QRectF(r.x() + 7, r.bottom() - 20, r.width() - 14, 16),
                    Qt.AlignHCenter, self.method.get("id", ""))
+
+
+def fit_in_box(text, typeface, box):
+    """As much of *text* as fits in *box*, cut at a word with an ellipsis.
+
+    Qt wraps text and then clips whatever is past the bottom, with nothing
+    to show that anything was removed. On a grid of method names that reads
+    as a name ending mid-word.
+    """
+    metrics = QFontMetrics(typeface)
+    flags = int(Qt.AlignHCenter | Qt.AlignTop | Qt.TextWordWrap)
+    rect = box.toRect()
+
+    def fits(candidate):
+        return metrics.boundingRect(rect, flags, candidate).height() <= rect.height()
+
+    if fits(text):
+        return text
+    words = text.split()
+    kept = []
+    for word in words:
+        trial = " ".join(kept + [word]) + "\u2026"
+        if not fits(trial):
+            break
+        kept.append(word)
+    if kept:
+        return " ".join(kept) + "\u2026"
+    # A single word too long for the box: cut it by characters.
+    short = text
+    while short and not fits(short + "\u2026"):
+        short = short[:-1]
+    return (short + "\u2026") if short else text
 
 
 class TileCard(QWidget):
@@ -9258,12 +9314,24 @@ class RunButton(QWidget):
 
 
 def app_icon():
-    pm = QPixmap(64, 64)
-    pm.fill(Qt.transparent)
-    p = QPainter(pm)
-    draw_icon(p, "dna", QRectF(14, 6, 36, 52), QColor("#0a1a33"), 4)
-    p.end()
-    return QIcon(pm)
+    """The icon Windows shows in the title bar and the taskbar.
+
+    It used to be a DNA glyph drawn here in code. The application has a
+    logo; this is it.
+    """
+    picture = brand_logo()
+    if picture.isNull():
+        pm = QPixmap(64, 64)
+        pm.fill(Qt.transparent)
+        p = QPainter(pm)
+        draw_icon(p, "dna", QRectF(14, 6, 36, 52), QColor("#0a1a33"), 4)
+        p.end()
+        return QIcon(pm)
+    icon = QIcon()
+    for side in (16, 24, 32, 48, 64, 128, 256):
+        icon.addPixmap(picture.scaled(side, side, Qt.KeepAspectRatio,
+                                      Qt.SmoothTransformation))
+    return icon
 
 
 class MainWindow(QWidget):
@@ -9466,8 +9534,32 @@ class MainWindow(QWidget):
     def _page_status(self, message):
         self.page_status.setText(str(message))
 
+    #: Pages that are the old interface's own navigation, not work.
+    #:
+    #: "Home" is the previous application's dashboard: its module grid, its
+    #: own breadcrumb, its own "Open <module>" panel. Seven methods in the
+    #: Research Command Center pointed at it, so choosing one of them put
+    #: the whole old interface back on screen inside the new window. That is
+    #: not a focus problem; the destination is wrong.
+    #:
+    #: Nothing in the new interface owns project management yet, so these
+    #: say so rather than opening something that merely looks like an
+    #: answer.
+    NOT_A_DESTINATION = {
+        "Overview": "the old interface's own front page",
+        "Modules": "the old interface's module browser",
+        "Home": "the old interface's project dashboard",
+    }
+
     def open_application_page(self, page, method=None):
         """Show the working page that serves this method, in this window."""
+        if page in self.NOT_A_DESTINATION:
+            self._show_record_instead(
+                method,
+                f"This method points at {self.NOT_A_DESTINATION[page]}, "
+                f"which is not part of this application's navigation any "
+                f"more. Nothing here implements it yet.")
+            return
         try:
             shell = self._hidden_shell()
             from .shell import PAGE_INDEX
@@ -9565,6 +9657,29 @@ class MainWindow(QWidget):
             self._focused_tabs = None
         self.show_all_button.setVisible(False)
         self.page_status.setText("Showing every tool on this page.")
+
+    def _show_record_instead(self, method, why):
+        """Fall back to the method's own record, saying why.
+
+        Used where a method names a destination that should not be opened.
+        Showing the record is honest; opening the old interface instead is
+        not, and neither is a blank screen.
+        """
+        if not method:
+            self._say(why)
+            return
+        self._page_open = None
+        self._came_from_method = None
+        self.header.setVisible(True)
+        self.header.set_compact(True)
+        category = self.catalogue.category(self._current)
+        sub = next((s["name"] for s in (category or {}).get("subs", [])
+                    if any(m["id"] == method.get("id") for m in s["methods"])), "")
+        self.workspace.show_method(
+            method, [strip_number((category or {}).get("name", "")),
+                     strip_number(sub)])
+        self.stack.setCurrentWidget(self.workspace)
+        self.page_status.setText(why)
 
     def back_from_page(self):
         """Leave a working page for the list of methods it was chosen from.
