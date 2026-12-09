@@ -235,7 +235,9 @@ def test_the_shipped_files_match_the_pages_they_came_from(qapp):
     from biointel import shell as shell_module
     window = shell_module.Shell()
     try:
-        reports = [r for r in window.interface_reports if r.get("applied")]
+        # The pages are built when they are opened, so the reports exist
+        # only for pages that have been. Ask for all of them.
+        reports = [r for r in window.interface_report_all() if r.get("applied")]
         assert len(reports) == len(shell_module.NAV_ITEMS)
         stale = {r["page"]: r["unmatched_names"][:3]
                  for r in reports if r["unmatched_names"]}

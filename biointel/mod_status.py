@@ -426,8 +426,18 @@ class StatusPanel(QWidget):
         self.interface.setTextFormat(Qt.RichText)
         self.interface.setObjectName("hint")
         lay.addWidget(self.interface)
-        self.refresh_interface()
+        # Not here: refresh_interface builds every page to find out what
+        # each page's .ui file did, and this panel is itself one of those
+        # pages. Done when the page is shown instead, by which time this
+        # one exists.
+        self.interface.setText("<b>Editable interface</b> \u2014 checking\u2026")
         self._fill()
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        if not getattr(self, "_interface_checked", False):
+            self._interface_checked = True
+            self.refresh_interface()
 
     def refresh_interface(self):
         """Say what the editable theme and interface files did to this launch.
@@ -447,7 +457,14 @@ class StatusPanel(QWidget):
             return
         from_file = [name for name, entry in theme["sheets"].items()
                      if entry["present"]]
-        reports = list(getattr(self.shell, "interface_reports", []) or [])
+        # Every page, not just the ones opened so far: a page's file is
+        # applied when the page is built, and this report is read to find
+        # out whether an edit took effect.
+        gather = getattr(self.shell, "interface_report_all", None)
+        if callable(gather):
+            reports = list(gather())
+        else:
+            reports = list(getattr(self.shell, "interface_reports", []) or [])
         applied = [r for r in reports if r.get("applied")]
         changes = sum(r.get("changes", 0) for r in applied)
         unmatched = sum(len(r.get("unmatched_names", [])) for r in applied)

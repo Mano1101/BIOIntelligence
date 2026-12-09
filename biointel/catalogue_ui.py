@@ -7672,6 +7672,11 @@ class Header(QWidget):
         lay.addWidget(self.data_button, 0, Qt.AlignVCenter)
 
         self._logo = logo
+        #: The logo is 70x92, not square. Restoring it from its own height
+        #: made it 92x92: the mark kept its size but sat in a box 22 pixels
+        #: too wide, so going to a method and back left the brand looking
+        #: wrong on the front page.
+        self._logo_size = pix("logo").size()
         self._sub = sub
         self._text = txt
         self._title = title
@@ -7686,9 +7691,14 @@ class Header(QWidget):
         self._title.setFont(font(22 if compact else 34, QFont.Bold))
         self._text.setContentsMargins(0, 0 if compact else 18,
                                       0, 0 if compact else 22)
-        side = 30 if compact else self._logo.pixmap().height()
-        self._logo.setFixedSize(side, side)
-        self._logo.setScaledContents(compact)
+        if compact:
+            # Square and scaled: the band is 56 pixels tall and the mark has
+            # to fit inside it.
+            self._logo.setFixedSize(30, 30)
+            self._logo.setScaledContents(True)
+        else:
+            self._logo.setFixedSize(self._logo_size)
+            self._logo.setScaledContents(False)
         self.update()
 
     def paintEvent(self, _):
@@ -9468,9 +9478,16 @@ class MainWindow(QWidget):
         if index is None:
             self._say(f"There is no page called {page!r} in this build.")
             return
-        frame = shell.module_frames.get(index)
+        # frame() builds that one page if it has not been opened before.
+        # Asking module_frames directly returns None for a page nobody has
+        # visited, which is every page until it is.
+        try:
+            frame = shell.frame(index)
+        except Exception as error:               # noqa: BLE001 - shown, not raised
+            self._say(f"The {page} page could not be built: {error}")
+            return
         if frame is None:
-            frame = shell._panels[index]
+            frame = shell.panel(index)
         if frame not in self._page_frames:
             # Its own back button points at the shell's navigation, which is
             # not on screen. Point it at this window's instead.

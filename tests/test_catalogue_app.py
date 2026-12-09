@@ -492,3 +492,18 @@ def test_a_method_it_cannot_place_leaves_the_page_whole(qapp):
                     assert "not recorded" in window.page_status.text()
                     return
     pytest.skip("every method could be placed")
+
+
+def test_the_logo_is_the_same_size_after_visiting_a_page(qapp):
+    """It was restored from its own height, and it is not square.
+
+    70x92 became 92x92: the mark kept its size but sat in a box 22 pixels
+    too wide, so going to a method and back left the brand looking wrong.
+    """
+    from biointel.catalogue_ui import MainWindow, pix
+    window = MainWindow()
+    original = pix("logo").size()
+    assert window.header._logo.size() == original
+    window.header.set_compact(True)
+    window.header.set_compact(False)
+    assert window.header._logo.size() == original

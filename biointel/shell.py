@@ -17,37 +17,58 @@ from PySide6.QtWidgets import (
 )
 
 from . import project as proj
-from .mod_alignment import AlignmentPanel
-from .mod_assays import AssayPanel
-from .mod_cellstim import CellStimPanel
-from .mod_flow import FlowPanel
-from .mod_genome import GenomePanel
-from .mod_imaging import ImagingPanel
-from .mod_literature import LiteraturePanel
-from .mod_md import MdPanel
-from .mod_omics import OmicsPanel
-from .mod_simulation import SimulationPanel
-from .mod_structtools import StructToolsPanel
-from .mod_variants import VariantPanel
-from .mod_chem import ChemPanel
-from .mod_protein import ProteinPanel
-from .mod_design import DesignPanel
-from .mod_discovery import DiscoveryPanel
+
+# The page classes are NOT imported here.
+#
+# Importing this module used to import all thirty of them, and with them
+# RDKit, scikit-image and the rest -- about five seconds before the first
+# window could appear, for pages a session may never open. Each is imported
+# by the factory that builds it, in _page_class below, so a page costs its
+# import only when someone opens it.
+#
+# HomePage is the exception: the Home page is built with the window, and
+# its tables are read straight off it.
+_PAGE_CLASSES = {
+    "AlignmentPanel": "mod_alignment",
+    "AssayPanel": "mod_assays",
+    "CellStimPanel": "mod_cellstim",
+    "FlowPanel": "mod_flow",
+    "GenomePanel": "mod_genome",
+    "ImagingPanel": "mod_imaging",
+    "LiteraturePanel": "mod_literature",
+    "MdPanel": "mod_md",
+    "OmicsPanel": "mod_omics",
+    "SimulationPanel": "mod_simulation",
+    "StructToolsPanel": "mod_structtools",
+    "VariantPanel": "mod_variants",
+    "ChemPanel": "mod_chem",
+    "ProteinPanel": "mod_protein",
+    "DesignPanel": "mod_design",
+    "DiscoveryPanel": "mod_discovery",
+    "ExperimentPanel": "mod_experiment",
+    "ResearchHubPanel": "mod_research_hub",
+    "BiOmniPanel": "mod_biomni",
+    "PackagesPanel": "mod_packages",
+    "CellViewerPanel": "mod_cell_viewer",
+    "MolBioPanel": "mod_molbio",
+    "DockingPanel": "mod_docking",
+    "ExpressionPanel": "mod_expression",
+    "PathwayPanel": "mod_pathway",
+    "SequencePanel": "mod_sequence",
+    "StatusPanel": "mod_status",
+    "StructurePanel": "mod_structure",
+    "TranscriptomicsPanel": "mod_transcriptomics",
+    "ProteomicsPanel": "mod_proteomics",
+}
+
+
+def _page_class(name):
+    """The class for one page, imported now rather than at start-up."""
+    from importlib import import_module
+    module = import_module(f".{_PAGE_CLASSES[name]}", __package__)
+    return getattr(module, name)
+
 from .mod_home import HomePage
-from .mod_experiment import ExperimentPanel
-from .mod_research_hub import ResearchHubPanel
-from .mod_biomni import BiOmniPanel
-from .mod_packages import PackagesPanel
-from .mod_cell_viewer import CellViewerPanel
-from .mod_molbio import MolBioPanel
-from .mod_docking import DockingPanel
-from .mod_expression import ExpressionPanel
-from .mod_pathway import PathwayPanel
-from .mod_sequence import SequencePanel
-from .mod_status import StatusPanel
-from .mod_structure import StructurePanel
-from .mod_transcriptomics import TranscriptomicsPanel
-from .mod_proteomics import ProteomicsPanel
 from . import ui_chrome
 from .widgets import apply_theme, nav_icon, resource_path, safe_name
 from .ui_polish import polish_module, make_module_scroll_area
@@ -554,51 +575,67 @@ class Shell(QMainWindow):
         self.seq_table = self.dashboard.seq_table
         self.hist_table = self.dashboard.hist_table
         self.file_table = self.dashboard.file_table
-        self.seq_panel = SequencePanel(self)
-        self.alignment_panel = AlignmentPanel(self)
-        self.variant_panel = VariantPanel(self)
-        self.genome_panel = GenomePanel(self)
-        self.chem_panel = ChemPanel(self)
-        self.protein_panel = ProteinPanel(self)
-        self.struct_panel = StructurePanel(self)
-        self.structtools_panel = StructToolsPanel(self)
-        self.md_panel = MdPanel(self)
-        self.trans_panel = TranscriptomicsPanel(self)
-        self.proteomics_panel = ProteomicsPanel(self)
-        self.assay_panel = AssayPanel(self)
-        self.flow_panel = FlowPanel(self)
-        self.imaging_panel = ImagingPanel(self)
-        self.omics_panel = OmicsPanel(self)
-        self.expr_panel = ExpressionPanel(self)
-        self.pathway_panel = PathwayPanel(self)
-        self.sim_panel = SimulationPanel(self)
-        self.cellstim_panel = CellStimPanel(self)
-        self.discovery_panel = DiscoveryPanel(self)
-        self.literature_panel = LiteraturePanel(self)
-        self.design_panel = DesignPanel(self)
-        self.status_page = StatusPanel(self)
-        self.help_page = self._help_page()
-        self.experiment_panel = ExperimentPanel(self)
-        self.research_hub_panel = ResearchHubPanel(self)
-        self.cell_viewer_panel = CellViewerPanel(self)
-        self.molbio_panel = MolBioPanel(self)
-        self.docking_panel = DockingPanel(self)
-        self.biomni_panel = BiOmniPanel(self)
-        self.packages_panel = PackagesPanel(self)
-        panels = (self.overview, self.group_page,
-                  self.dashboard, self.seq_panel, self.alignment_panel, self.variant_panel,
-                  self.genome_panel, self.chem_panel, self.protein_panel,
-                  self.struct_panel, self.structtools_panel, self.md_panel,
-                  self.trans_panel, self.proteomics_panel, self.assay_panel, self.flow_panel,
-                  self.imaging_panel,
-                  self.omics_panel, self.expr_panel, self.pathway_panel, self.sim_panel,
-                  self.cellstim_panel, self.discovery_panel, self.literature_panel,
-                  self.design_panel,
-                  self.status_page, self.help_page,
-                  self.experiment_panel, self.research_hub_panel,
-                  self.cell_viewer_panel, self.molbio_panel,
-                  self.docking_panel,
-                  self.biomni_panel, self.packages_panel)
+        # -- the working pages, built when they are first opened ----------
+        #
+        # These used to be built here, all thirty-four of them, before the
+        # window appeared. That cost about fifteen seconds, and it was paid
+        # again by every test that makes a window. Nobody opens
+        # thirty-four pages; most sessions open one or two.
+        #
+        # So each is a factory now, called the first time its page is
+        # asked for. The order matches NAV_ITEMS and the assert below
+        # keeps it that way. The attribute names are kept because panels
+        # reach each other through them (mod_md reads
+        # ``self.shell.struct_panel``); __getattr__ builds the page behind
+        # an attribute that has not been made yet.
+        self._builders = [
+            ("overview", lambda: self.overview),
+            ("group_page", lambda: self.group_page),
+            ("dashboard", lambda: self.dashboard),
+            ("seq_panel", lambda: _page_class("SequencePanel")(self)),
+            ("alignment_panel", lambda: _page_class("AlignmentPanel")(self)),
+            ("variant_panel", lambda: _page_class("VariantPanel")(self)),
+            ("genome_panel", lambda: _page_class("GenomePanel")(self)),
+            ("chem_panel", lambda: _page_class("ChemPanel")(self)),
+            ("protein_panel", lambda: _page_class("ProteinPanel")(self)),
+            ("struct_panel", lambda: _page_class("StructurePanel")(self)),
+            ("structtools_panel", lambda: _page_class("StructToolsPanel")(self)),
+            ("md_panel", lambda: _page_class("MdPanel")(self)),
+            ("trans_panel", lambda: _page_class("TranscriptomicsPanel")(self)),
+            ("proteomics_panel", lambda: _page_class("ProteomicsPanel")(self)),
+            ("assay_panel", lambda: _page_class("AssayPanel")(self)),
+            ("flow_panel", lambda: _page_class("FlowPanel")(self)),
+            ("imaging_panel", lambda: _page_class("ImagingPanel")(self)),
+            ("omics_panel", lambda: _page_class("OmicsPanel")(self)),
+            ("expr_panel", lambda: _page_class("ExpressionPanel")(self)),
+            ("pathway_panel", lambda: _page_class("PathwayPanel")(self)),
+            ("sim_panel", lambda: _page_class("SimulationPanel")(self)),
+            ("cellstim_panel", lambda: _page_class("CellStimPanel")(self)),
+            ("discovery_panel", lambda: _page_class("DiscoveryPanel")(self)),
+            ("literature_panel", lambda: _page_class("LiteraturePanel")(self)),
+            ("design_panel", lambda: _page_class("DesignPanel")(self)),
+            ("status_page", lambda: _page_class("StatusPanel")(self)),
+            ("help_page", lambda: self._help_page()),
+            ("experiment_panel", lambda: _page_class("ExperimentPanel")(self)),
+            ("research_hub_panel", lambda: _page_class("ResearchHubPanel")(self)),
+            ("cell_viewer_panel", lambda: _page_class("CellViewerPanel")(self)),
+            ("molbio_panel", lambda: _page_class("MolBioPanel")(self)),
+            ("docking_panel", lambda: _page_class("DockingPanel")(self)),
+            ("biomni_panel", lambda: _page_class("BiOmniPanel")(self)),
+            ("packages_panel", lambda: _page_class("PackagesPanel")(self)),
+        ]
+        #: Attribute name -> its page index, for __getattr__.
+        self._index_for_attr = {name: index
+                                for index, (name, _f) in enumerate(self._builders)}
+        #: Pages being built right now. A page can ask for another while it
+        #: is being constructed -- Build Status asks for all of them -- and
+        #: without this the page that asked would be started again inside
+        #: itself.
+        self._building = set()
+        #: Built pages, by index. None means not opened yet.
+        panels = [None] * len(self._builders)
+        panels[PAGE_OVERVIEW] = self.overview
+        panels[PAGE_GROUP] = self.group_page
         self._panels = panels
         assert len(panels) == len(NAV_ITEMS), (
             f"{len(panels)} panels for {len(NAV_ITEMS)} navigation entries")
@@ -607,16 +644,22 @@ class Shell(QMainWindow):
         self.module_frames = {}
         #: What each page's edited interface file did, for the Help page.
         self.interface_reports = []
-        for index, widget in enumerate(panels):
+        # A placeholder per page, swapped for the real one when it is first
+        # opened. The stack has to have the right number of widgets from the
+        # start because every page is addressed by its index.
+        #: The stand-in sitting at each page's place until it is built.
+        #: Held by index rather than looked up by position: the catalogue
+        #: window moves built pages into its own stack, which shifts every
+        #: position after them, and a positional lookup then returns the
+        #: wrong widget -- or none.
+        self._placeholders = {}
+        for index in range(len(self._builders)):
             if index in (PAGE_OVERVIEW, PAGE_GROUP):
-                self.pages.addWidget(widget)
+                self.pages.addWidget(panels[index])
                 continue
-            name = NAV_ITEMS[index]
-            group = GROUP_BY_KEY.get(self._group_of(name))
-            frame = ModuleFrame(self, name, group, widget)
-            self.module_frames[index] = frame
-            self.pages.addWidget(frame)
-            self._apply_interface_file(name, frame)
+            placeholder = QWidget()
+            self._placeholders[index] = placeholder
+            self.pages.addWidget(placeholder)
         for index in (PAGE_OVERVIEW, PAGE_GROUP):
             self._apply_interface_file(NAV_ITEMS[index], panels[index])
         body.addWidget(self.pages, 1)
@@ -716,10 +759,95 @@ class Shell(QMainWindow):
         return w
 
     # ------------------------------------------------------------ helpers
+    def panel(self, index: int):
+        """The page at this index, building it the first time it is asked for.
+
+        Everything that wants a page goes through here, so a page is built
+        once and only if it is actually used.
+        """
+        if not 0 <= index < len(self._builders):
+            raise IndexError(f"no page at index {index}")
+        existing = self._panels[index]
+        if existing is not None:
+            return existing
+        if index in self._building:
+            # Asked for while it is being built. Returning None is right:
+            # the caller is inside the thing it is asking for.
+            return None
+        name, factory = self._builders[index]
+        self._building.add(index)
+        try:
+            widget = factory()
+        finally:
+            self._building.discard(index)
+        self._panels[index] = widget
+        setattr(self, name, widget)
+        if index in (PAGE_OVERVIEW, PAGE_GROUP):
+            return widget
+        page_name = NAV_ITEMS[index]
+        group = GROUP_BY_KEY.get(self._group_of(page_name))
+        frame = ModuleFrame(self, page_name, group, widget)
+        self.module_frames[index] = frame
+        placeholder = self._placeholders.pop(index, None)
+        if placeholder is not None and self.pages.indexOf(placeholder) >= 0:
+            self.pages.insertWidget(self.pages.indexOf(placeholder), frame)
+            self.pages.removeWidget(placeholder)
+            placeholder.deleteLater()
+        else:
+            self.pages.addWidget(frame)
+        self._apply_interface_file(page_name, frame)
+        return widget
+
+    def frame(self, index: int):
+        """The page's surround -- breadcrumb, card and all -- built if needed."""
+        self.panel(index)
+        return self.module_frames.get(index)
+
+    def interface_report_all(self):
+        """What every page's edited .ui file did, building the pages to find out.
+
+        A page's file is applied when the page is built, so with the pages
+        built on demand ``interface_reports`` holds only the ones opened so
+        far. That is fine for a running session and wrong for a report: it
+        would tell someone who has edited thirty files that two were
+        applied. So this builds the rest first.
+
+        It costs what building every page costs, which is why only the Build
+        Status page calls it -- and that page is the one being asked the
+        question.
+        """
+        for index in range(len(self._builders)):
+            if index not in self._building:
+                self.panel(index)
+        return list(self.interface_reports)
+
+    def __getattr__(self, name):
+        """Build a page the first time something reaches for it by name.
+
+        Panels refer to one another this way: mod_md reads
+        ``self.shell.struct_panel`` to show a structure it prepared. With
+        the pages built on demand that attribute may not exist yet, and
+        this builds it rather than failing.
+        """
+        # __getattr__ runs only for attributes that are not set, so there is
+        # no recursion risk as long as these two are read from __dict__.
+        builders = self.__dict__.get("_index_for_attr")
+        if builders and name in builders:
+            return self.panel(builders[name])
+        raise AttributeError(
+            f"{type(self).__name__!r} object has no attribute {name!r}")
+
     def go(self, index: int):
         """Show a page by its index and keep the sidebar highlight in step."""
+        self.panel(index)
         self._page = index
-        self.pages.setCurrentIndex(index)
+        # By widget, not by position. A page built later sits wherever its
+        # placeholder was, and a page the catalogue window has taken is not
+        # in this stack at all, so positions and page indices are no longer
+        # the same thing.
+        wanted = self.module_frames.get(index) or self._panels[index]
+        if wanted is not None and self.pages.indexOf(wanted) >= 0:
+            self.pages.setCurrentWidget(wanted)
         name = NAV_ITEMS[index]
         key = f"page:{name}"
         module = MODULE_BY_KEY.get(key)
@@ -736,10 +864,10 @@ class Shell(QMainWindow):
     # ------------------------------------------------- example data
     def current_panel(self):
         """The working panel on screen, past the frame that wraps it."""
-        panels = getattr(self, "_panels", ())
-        index = self.pages.currentIndex()
-        if 0 <= index < len(panels):
-            return panels[index]
+        panels = self.__dict__.get("_panels") or ()
+        page = self.__dict__.get("_page")
+        if page is not None and 0 <= page < len(panels):
+            return panels[page]           # None when that page is unopened
         return None
 
     def _refresh_example_button(self):
