@@ -67,10 +67,14 @@ def test_the_spec_ships_every_non_python_file_in_the_package():
     """
     spec = SPEC.read_text(encoding="utf-8")
     assert "rglob" in spec, "the spec is listing files instead of walking them"
-    extensions = re.findall(r'"\*\.(\w+)"', spec)
+    # Only the data collection matters here. The hidden-import list walks
+    # the package with glob("*.py") on purpose, and that is a different
+    # question from which data files get shipped.
+    data_part = spec.split("hiddenimports")[0]
+    extensions = re.findall(r'"\*\.(\w+)"', data_part)
     assert not extensions, (
-        f"the spec filters by extension again ({extensions}); that is what "
-        f"lost 3Dmol-min.js")
+        f"the spec filters data by extension again ({extensions}); that is "
+        f"what lost 3Dmol-min.js")
 
     # And run the walk the spec describes, to see it reaches the files that
     # were missed.
