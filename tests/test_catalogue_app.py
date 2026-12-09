@@ -202,8 +202,11 @@ def test_a_working_page_opens_in_this_window_and_not_a_second_one(qapp):
     window.open_method(method)
     assert window._shell.isVisible() is False, "a second window was shown"
     assert window.stack.currentWidget() in window._page_frames
-    # ...and the big header belongs to the overview, not to a working page.
-    assert window.header.isHidden() is True
+    # The band stays, compact: hiding it took the logo off every screen
+    # where work actually happens.
+    from biointel.catalogue_ui import Header
+    assert window.header.isHidden() is False
+    assert window.header.height() == Header.COMPACT
 
 
 def test_back_from_a_working_page_returns_to_the_methods(qapp):
@@ -308,11 +311,13 @@ def test_the_dashboard_header_is_full_height_and_shrinks_then_goes(qapp):
         window.open_method(record)
         assert window.header.height() == Header.COMPACT
     window.open_category(0)
-    # ...and a working page has no banner at all; the page needs the room.
+    # ...and so does a working page, which needs the height but not the
+    # artwork, and needs the logo.
     page = next(m for s in window.catalogue.categories[0]["subs"]
                 for m in s["methods"] if m["page"])
     window.open_method(page)
-    assert window.header.isHidden() is True
+    assert window.header.isHidden() is False
+    assert window.header.height() == Header.COMPACT
     window.show_overview()
     assert window.header.isHidden() is False
     assert window.header.height() == Header.FULL
@@ -402,3 +407,88 @@ def test_a_stage_collection_is_not_recorded_as_a_whole_profile(qapp):
     assert worker.only == ["cellpose_models"]
     whole = DownloadWorker("research", "/tmp")
     assert whole.only is None
+
+
+# -- one technique, one view ---------------------------------------------
+
+def test_the_brand_band_is_on_every_screen(qapp):
+    """Hiding it on working pages took the logo off most of the application."""
+    from biointel.catalogue_ui import MainWindow, Header
+    window = MainWindow()
+    window.open_category(6)
+    method = next(m for s in window.catalogue.category(6)["subs"]
+                  for m in s["methods"] if m["page"])
+    window.open_method(method)
+    assert window.header.isHidden() is False
+    assert window.header.height() == Header.COMPACT
+
+
+def test_the_reference_data_is_one_click_from_a_working_page(qapp):
+    """"Where do I get the 21 GB" is asked while looking at a method."""
+    from biointel.catalogue_ui import MainWindow
+    window = MainWindow()
+    assert window.header.data_button is not None
+    window.show_reference_data()
+    assert window._page_open == "Packages"
+
+
+def test_choosing_a_method_narrows_the_page_to_one_tool(qapp):
+    """The reported fault: choosing ELISA showed qPCR beside it."""
+    from PySide6.QtWidgets import QTabWidget
+    from biointel.catalogue_ui import MainWindow
+    window = MainWindow()
+    found = None
+    for index, category in enumerate(window.catalogue.categories):
+        for sub in category["subs"]:
+            for method in sub["methods"]:
+                if method["name"] == "Enzyme kinetics":
+                    found = (index, method)
+    assert found, "the catalogue no longer has Enzyme kinetics"
+    window.open_category(found[0])
+    window.open_method(found[1])
+    frame = window.stack.currentWidget()
+    tabs = frame.findChildren(QTabWidget)[0]
+    assert tabs.tabText(tabs.currentIndex()) == "Enzyme kinetics"
+    assert tabs.tabBar().isHidden() is True, "the other tools are still on screen"
+    assert window.show_all_button.isHidden() is False
+    assert "Enzyme kinetics" in window.page_status.text()
+
+
+def test_the_other_tools_can_be_put_back(qapp):
+    """Narrowing must never be a trap."""
+    from PySide6.QtWidgets import QTabWidget
+    from biointel.catalogue_ui import MainWindow
+    window = MainWindow()
+    found = next((index, m) for index, c in enumerate(window.catalogue.categories)
+                 for s in c["subs"] for m in s["methods"]
+                 if m["name"] == "Enzyme kinetics")
+    window.open_category(found[0])
+    window.open_method(found[1])
+    window.show_all_tools()
+    tabs = window.stack.currentWidget().findChildren(QTabWidget)[0]
+    assert tabs.tabBar().isHidden() is False
+
+
+def test_a_method_it_cannot_place_leaves_the_page_whole(qapp):
+    """203 of them, and the footer has to say so rather than guess."""
+    from PySide6.QtWidgets import QTabWidget
+    from biointel import core_method_focus as focus
+    from biointel.catalogue_ui import MainWindow
+    window = MainWindow()
+    for index, category in enumerate(window.catalogue.categories):
+        for sub in category["subs"]:
+            for method in sub["methods"]:
+                if not method["page"]:
+                    continue
+                window.open_category(index)
+                window.open_method(method)
+                frame = window.stack.currentWidget()
+                tabs = frame.findChildren(QTabWidget)
+                if not tabs or tabs[0].count() < 2:
+                    continue
+                names = [tabs[0].tabText(i) for i in range(tabs[0].count())]
+                if focus.focus_for(method, names)[0] is None:
+                    assert tabs[0].tabBar().isHidden() is False
+                    assert "not recorded" in window.page_status.text()
+                    return
+    pytest.skip("every method could be placed")

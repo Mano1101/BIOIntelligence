@@ -94,6 +94,15 @@ class Entry:
     sha256: str = ""
     query: Any = None
     schema: int = SCHEMA
+    #: Kept until the user says otherwise.
+    #:
+    #: Everything in this folder is a copy of an answer that can be asked
+    #: for again, so the cache is free to drop any of it -- which is right
+    #: until someone fetches a structure, works on it for an afternoon, and
+    #: finds it gone because the folder went over its size limit. Marking an
+    #: entry keeps it: neither the age limit nor the size limit touches it,
+    #: and only an explicit delete removes it.
+    keep: bool = False
 
     @property
     def retrieved_on(self) -> str:
@@ -123,7 +132,8 @@ class Entry:
         return {"url": self.url, "query": self.query, "data": self.data,
                 "resource": self.resource, "release": self.release,
                 "status": self.status, "retrieved": self.retrieved,
-                "sha256": self.sha256, "schema": self.schema}
+                "sha256": self.sha256, "schema": self.schema,
+                "keep": bool(self.keep)}
 
 
 def _parse(text: str) -> datetime | None:
@@ -138,13 +148,21 @@ def _parse(text: str) -> datetime | None:
 
 def write(url: str, data: Any, *, resource: str = "", release: str = "",
           status: int = 200, query: Any = None,
-          retrieved: str = "") -> Entry:
-    """Store one answer. Returns the entry as stored."""
+          retrieved: str = "", keep: bool | None = None) -> Entry:
+    """Store one answer. Returns the entry as stored.
+
+    ``keep`` left as None preserves whatever the existing entry was marked,
+    so refetching something the user asked to keep does not quietly unmark
+    it.
+    """
     body = json.dumps(data, sort_keys=True, default=str)
+    if keep is None:
+        existing = read(url, query, ttl_days=None)
+        keep = bool(existing.keep) if existing is not None else False
     item = Entry(url=url, data=data, resource=resource, release=release,
                  status=int(status), retrieved=retrieved or _stamp(),
                  sha256=hashlib.sha256(body.encode("utf-8")).hexdigest(),
-                 query=query)
+                 query=query, keep=bool(keep))
     path = entry_path(url, query)
     # Written beside the target and moved into place, so a crash or a full
     # disk halfway through leaves the old entry rather than a truncated one.
@@ -183,7 +201,7 @@ def read(url: str, query: Any = None, *,
                  status=int(held.get("status", 200) or 200),
                  retrieved=held.get("retrieved", ""),
                  sha256=held.get("sha256", ""), query=held.get("query"),
-                 schema=SCHEMA)
+                 schema=SCHEMA, keep=bool(held.get("keep", False)))
     if allow_stale or ttl_days is None:
         return item
     return item if item.is_fresh(ttl_days) else None
@@ -215,6 +233,8 @@ def status(*, ttl_days: float = DEFAULT_TTL_DAYS,
                      "age_days": (None if item.age_days() is None
                                   else round(item.age_days(), 1)),
                      "fresh": item.is_fresh(ttl_days),
+                     "keep": bool(held.get("keep", False)),
+                     "name": path.name,
                      "kilobytes": round(size / 1024, 1)})
     by_resource: dict[str, int] = {}
     for row in rows:
@@ -226,6 +246,9 @@ def status(*, ttl_days: float = DEFAULT_TTL_DAYS,
         "limit_megabytes": max_megabytes,
         "ttl_days": ttl_days,
         "stale": sum(1 for row in rows if not row["fresh"]),
+        "kept": sum(1 for row in rows if row["keep"]),
+        "kept_megabytes": round(
+            sum(row["kilobytes"] for row in rows if row["keep"]) / 1000, 2),
         "by_resource": dict(sorted(by_resource.items())),
         "rows": rows,
         "method": ("Raw answers from online resources, stored per question "
@@ -246,8 +269,13 @@ def prune(*, ttl_days: float = DEFAULT_TTL_DAYS,
     expired, removed_bytes = 0, 0
     surviving: list[tuple[Path, float, int]] = []
 
+    kept = 0
     for path, held in entries():
         size = path.stat().st_size
+        if held.get("keep"):
+            # Marked by the user. Neither limit applies.
+            kept += 1
+            continue
         when = _parse(held.get("retrieved", ""))
         age = None if when is None else (_now() - when).total_seconds() / 86400.0
         if age is None or age >= ttl_days:
@@ -271,9 +299,69 @@ def prune(*, ttl_days: float = DEFAULT_TTL_DAYS,
         over += 1
 
     return {"expired_removed": expired, "removed_for_size": over,
+            "kept_untouched": kept,
             "megabytes_freed": round(removed_bytes / 1e6, 2),
             "megabytes_remaining": round(total / 1e6, 2),
             "ttl_days": ttl_days, "limit_megabytes": max_megabytes}
+
+
+def remove(name: str) -> dict:
+    """Delete one entry, by the file name :func:`status` reported for it.
+
+    A name is taken rather than a URL because that is what the interface
+    has in front of it, and because a URL has to be hashed with its query to
+    find the file -- two ways of naming the same thing is one way too many.
+
+    Deleting something that is already gone is not an error: the user asked
+    for it to not be there, and it is not there.
+    """
+    if "/" in name or "\\" in name or not name.endswith(".json"):
+        raise ValueError(f"{name!r} is not a cache entry name")
+    path = cache_root() / name
+    if not path.is_file():
+        return {"removed": 0, "megabytes_freed": 0.0, "name": name}
+    size = path.stat().st_size
+    path.unlink(missing_ok=True)
+    return {"removed": 1, "megabytes_freed": round(size / 1e6, 4),
+            "name": name}
+
+
+def set_keep(name: str, keep: bool) -> bool:
+    """Mark or unmark one entry as kept. True if the entry was there."""
+    if "/" in name or "\\" in name or not name.endswith(".json"):
+        raise ValueError(f"{name!r} is not a cache entry name")
+    path = cache_root() / name
+    if not path.is_file():
+        return False
+    try:
+        held = json.loads(path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError, UnicodeDecodeError):
+        return False
+    held["keep"] = bool(keep)
+    temporary = path.with_suffix(".part")
+    temporary.write_text(json.dumps(held, default=str), encoding="utf-8")
+    temporary.replace(path)
+    return True
+
+
+def purge_unkept() -> dict:
+    """Delete everything the user has not marked to keep.
+
+    This is the one the disk-is-full case needs: fetch a gene, fetch a
+    structure, work with them, then clear the lot without losing the two
+    things worth holding on to.
+    """
+    removed, freed = 0, 0
+    for path, held in entries():
+        if held.get("keep"):
+            continue
+        freed += path.stat().st_size
+        path.unlink(missing_ok=True)
+        removed += 1
+    after = status()
+    return {"removed": removed, "megabytes_freed": round(freed / 1e6, 2),
+            "kept": after["entries"],
+            "megabytes_remaining": after["megabytes"]}
 
 
 def clear() -> dict:

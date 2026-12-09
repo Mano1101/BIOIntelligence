@@ -26,7 +26,7 @@ import threading
 import time
 from pathlib import Path
 
-from PySide6.QtCore import QThread, Signal
+from PySide6.QtCore import Qt, QThread, Signal
 from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
@@ -39,10 +39,13 @@ from PySide6.QtWidgets import (
     QMessageBox,
     QProgressBar,
     QPushButton,
+    QTableWidget,
+    QTableWidgetItem,
     QVBoxLayout,
     QWidget,
 )
 
+from . import core_cache as cache
 from . import core_data_catalogue as catalogue
 from . import core_data_download as download
 from . import core_stage_resources as stages
@@ -206,6 +209,7 @@ class PackagesPanel(QWidget):
         lay.addWidget(presets)
 
         lay.addWidget(self._stage_box())
+        lay.addWidget(self._downloads_box())
 
         self.plan_box = QLabel("")
         self.plan_box.setWordWrap(True)
@@ -307,6 +311,167 @@ class PackagesPanel(QWidget):
         outer.addWidget(self.stage_plan_label)
         self._stage_plan()
         return box
+
+    # -- what has been fetched, and getting rid of it ----------------------
+
+    def _downloads_box(self):
+        """Everything fetched from online, with a way to delete it.
+
+        The bundles above are the planned downloads. This is the other kind:
+        a gene pulled up while reading a method, a structure fetched to look
+        at once. Each is small and none of them was decided on in advance,
+        which is exactly how a disk fills -- so the question this answers is
+        "what is in there, and can I get rid of it".
+
+        Marking something as kept protects it from both the age limit and
+        the size limit, so a structure you are in the middle of working on
+        does not disappear when the folder goes over its cap.
+        """
+        box = QGroupBox("Downloaded data \u2014 what is on this disk")
+        outer = QVBoxLayout(box)
+        hint = QLabel(
+            "Everything fetched from online while using the application. "
+            "Tick Keep for anything you are still working with: kept items "
+            "are never removed to save room, and never expire. Everything "
+            "else can go at any time.")
+        hint.setWordWrap(True)
+        hint.setObjectName("hint")
+        outer.addWidget(hint)
+
+        self.downloads_table = QTableWidget(0, 5)
+        self.downloads_table.setHorizontalHeaderLabels(
+            ["Keep", "Source", "What was fetched", "Fetched", "Size"])
+        self.downloads_table.verticalHeader().setVisible(False)
+        self.downloads_table.setMinimumHeight(190)
+        self.downloads_table.setSelectionBehavior(QTableWidget.SelectRows)
+        header = self.downloads_table.horizontalHeader()
+        header.setSectionResizeMode(2, header.ResizeMode.Stretch)
+        outer.addWidget(self.downloads_table, 1)
+
+        self.downloads_summary = QLabel("")
+        self.downloads_summary.setObjectName("hint")
+        self.downloads_summary.setWordWrap(True)
+        outer.addWidget(self.downloads_summary)
+
+        row = QHBoxLayout()
+        refresh = QPushButton("Refresh")
+        refresh.clicked.connect(self.refresh_downloads)
+        row.addWidget(refresh)
+        self.delete_selected = QPushButton("Delete selected")
+        self.delete_selected.clicked.connect(self.delete_selected_downloads)
+        row.addWidget(self.delete_selected)
+        self.delete_unkept = QPushButton("Delete everything not kept")
+        self.delete_unkept.clicked.connect(self.delete_unkept_downloads)
+        row.addWidget(self.delete_unkept)
+        row.addStretch(1)
+        outer.addLayout(row)
+
+        self.refresh_downloads()
+        return box
+
+    def refresh_downloads(self) -> None:
+        try:
+            report = cache.status()
+        except Exception as error:                # noqa: BLE001
+            self.downloads_summary.setText(explain_error(error))
+            return
+        rows = sorted(report["rows"],
+                      key=lambda r: -(r.get("kilobytes") or 0))
+        table = self.downloads_table
+        table.blockSignals(True)
+        table.setRowCount(len(rows))
+        self._download_names = []
+        for index, row in enumerate(rows):
+            self._download_names.append(row["name"])
+            tick = QTableWidgetItem()
+            tick.setFlags(Qt.ItemIsUserCheckable | Qt.ItemIsEnabled
+                          | Qt.ItemIsSelectable)
+            tick.setCheckState(Qt.Checked if row["keep"] else Qt.Unchecked)
+            table.setItem(index, 0, tick)
+            table.setItem(index, 1, QTableWidgetItem(row["resource"]))
+            what = row["url"]
+            table.setItem(index, 2, QTableWidgetItem(what))
+            table.item(index, 2).setToolTip(what)
+            age = row.get("age_days")
+            when = row.get("retrieved") or "unrecorded"
+            if age is not None:
+                when = f"{when}  ({age:g} days ago)"
+            table.setItem(index, 3, QTableWidgetItem(when))
+            size = row.get("kilobytes") or 0
+            table.setItem(index, 4, QTableWidgetItem(
+                f"{size / 1024:.1f} MB" if size >= 1024 else f"{size:.0f} KB"))
+        # Connected once, and blocked while the table is being filled:
+        # setCheckState fires itemChanged, so reconnecting on every refresh
+        # meant each refresh wrote every row's keep flag back to disk.
+        if not getattr(self, "_keep_connected", False):
+            table.itemChanged.connect(self._keep_changed)
+            self._keep_connected = True
+
+        table.blockSignals(False)
+
+        self.downloads_summary.setText(
+            f"{report['entries']} items, {report['megabytes']:g} MB in "
+            f"{report['folder']}. {report['kept']} kept "
+            f"({report['kept_megabytes']:g} MB) and never removed "
+            f"automatically; the rest are dropped once older than "
+            f"{report['ttl_days']:g} days or when the folder passes "
+            f"{report['limit_megabytes']:g} MB.")
+        self.delete_selected.setEnabled(bool(rows))
+        self.delete_unkept.setEnabled(report["entries"] > report["kept"])
+
+    def _keep_changed(self, item) -> None:
+        if item.column() != 0:
+            return
+        name = self._download_names[item.row()]
+        cache.set_keep(name, item.checkState() == Qt.Checked)
+        self.refresh_downloads()
+
+    def selected_downloads(self) -> list:
+        rows = {index.row() for index in
+                self.downloads_table.selectedIndexes()}
+        return [self._download_names[r] for r in sorted(rows)
+                if r < len(self._download_names)]
+
+    def delete_selected_downloads(self) -> None:
+        names = self.selected_downloads()
+        if not names:
+            QMessageBox.information(self, "Downloaded data",
+                                    "Select the rows to delete first.")
+            return
+        kept = [n for n, row in zip(self._download_names,
+                                    cache.status()["rows"]) if row["keep"]]
+        marked = [n for n in names if n in kept]
+        question = f"Delete {len(names)} downloaded item(s)?"
+        if marked:
+            question += (f"\n\n{len(marked)} of them you marked to keep. "
+                         f"Deleting is not undoable; they would be fetched "
+                         f"again next time they are needed.")
+        if QMessageBox.question(self, "Downloaded data", question) \
+                != QMessageBox.Yes:
+            return
+        freed = sum(cache.remove(name)["megabytes_freed"] for name in names)
+        self.refresh_downloads()
+        self._log(f"Deleted {len(names)} downloaded item(s), "
+                  f"{freed:.2f} MB freed.")
+
+    def delete_unkept_downloads(self) -> None:
+        report = cache.status()
+        going = report["entries"] - report["kept"]
+        if not going:
+            QMessageBox.information(self, "Downloaded data",
+                                    "Everything here is marked to keep.")
+            return
+        if QMessageBox.question(
+                self, "Downloaded data",
+                f"Delete {going} item(s) and free about "
+                f"{report['megabytes'] - report['kept_megabytes']:.2f} MB?\n\n"
+                f"{report['kept']} marked to keep stay. Anything deleted is "
+                f"fetched again next time it is needed.") != QMessageBox.Yes:
+            return
+        outcome = cache.purge_unkept()
+        self.refresh_downloads()
+        self._log(f"Deleted {outcome['removed']} item(s), "
+                  f"{outcome['megabytes_freed']:g} MB freed.")
 
     def chosen_stages(self) -> list:
         return [name for name, tick in self.stage_boxes.items()

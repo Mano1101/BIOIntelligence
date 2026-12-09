@@ -7565,13 +7565,66 @@ class HeaderIconButton(QWidget):
         draw_icon(p, self.name, QRectF(o, o, s, s), WHITE, 2.2)
 
 
+class HeaderActionButton(QWidget):
+    """A pill in the brand band.
+
+    One only: the reference data. The band used to carry a bell, a gear and
+    a user chip, none of which did anything, and they were removed for that
+    reason -- so anything added back has to do something.
+    """
+
+    clicked = Signal()
+
+    def __init__(self, text, parent=None):
+        super().__init__(parent)
+        self.text = text
+        self.hover = False
+        self.setCursor(Qt.PointingHandCursor)
+        self.setFixedHeight(34)
+        metrics = QFontMetrics(font(14, QFont.DemiBold))
+        self.setFixedWidth(metrics.horizontalAdvance(text) + 46)
+
+    def enterEvent(self, e):
+        self.hover = True
+        self.update()
+
+    def leaveEvent(self, e):
+        self.hover = False
+        self.update()
+
+    def mouseReleaseEvent(self, event):
+        if self.rect().contains(event.position().toPoint()):
+            self.clicked.emit()
+
+    def paintEvent(self, _):
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing)
+        r = QRectF(self.rect()).adjusted(0.5, 0.5, -0.5, -0.5)
+        p.setPen(QPen(QColor(120, 200, 255, 200 if self.hover else 130), 1.2))
+        p.setBrush(QColor(255, 255, 255, 38 if self.hover else 20))
+        p.drawRoundedRect(r, r.height() / 2, r.height() / 2)
+        draw_icon(p, "db", QRectF(r.x() + 11, r.y() + 9, 16, 16), WHITE, 1.8)
+        p.setPen(QColor("#eaf4ff"))
+        p.setFont(font(14, QFont.DemiBold))
+        p.drawText(QRectF(r.x() + 32, r.y(), r.width() - 38, r.height()),
+                   Qt.AlignVCenter | Qt.AlignLeft, self.text)
+
+
 class Header(QWidget):
     """The brand band.
 
     Two states. On the dashboard it is the full 114px band with the DNA
     artwork. Everywhere else it collapses to a 56px bar with the wordmark
-    alone: a method's workspace needs its width for the method, and the
-    artwork belongs to the front page.
+    alone: a working page needs its height for the work, and the artwork
+    belongs to the front page.
+
+    It is never hidden. Hiding it on working pages took the logo off every
+    screen where the actual work happens, which is most of them.
+
+    The bar also carries the one control that has to be reachable from
+    anywhere: the reference data. The data packs are tens of gigabytes and
+    a method cannot run without the ones it reads, so "where do I get the
+    data" must never be more than one click away, from any page.
 
     The bell, gear and user buttons are gone. None of them did anything, and
     a control that does nothing is worse than no control. System Online moved
@@ -7614,6 +7667,9 @@ class Header(QWidget):
         txt.addWidget(sub)
         lay.addLayout(txt)
         lay.addStretch(1)
+
+        self.data_button = HeaderActionButton("Reference data")
+        lay.addWidget(self.data_button, 0, Qt.AlignVCenter)
 
         self._logo = logo
         self._sub = sub
@@ -9247,12 +9303,24 @@ class MainWindow(QWidget):
         body.addWidget(self.stack, 1)
         root.addLayout(body, 1)
 
-        # A thin line under the stack for whatever a working page reports.
-        # The shell's own status bar is not on screen here.
+        # A thin line under the stack: what a working page reports, and
+        # what was narrowed down to get there. The shell's own status bar
+        # is not on screen here.
+        footer = QHBoxLayout()
+        footer.setContentsMargins(18, 4, 18, 6)
+        footer.setSpacing(12)
         self.page_status = QLabel("")
         self.page_status.setObjectName("hint")
-        self.page_status.setContentsMargins(18, 4, 18, 6)
-        root.addWidget(self.page_status)
+        self.page_status.setWordWrap(True)
+        footer.addWidget(self.page_status, 1)
+        self.show_all_button = QPushButton("Show all tools on this page")
+        self.show_all_button.setCursor(Qt.PointingHandCursor)
+        self.show_all_button.clicked.connect(self.show_all_tools)
+        self.show_all_button.setVisible(False)
+        footer.addWidget(self.show_all_button, 0)
+        root.addLayout(footer)
+
+        self.header.data_button.clicked.connect(self.show_reference_data)
 
         self._current = 0
         #: Working pages moved into this window, and which page each is.
@@ -9291,6 +9359,16 @@ class MainWindow(QWidget):
     def show_diagnostics(self):
         """Open the application's own diagnostics page."""
         self.open_application_page("Build Status", {})
+
+    def show_reference_data(self):
+        """Open the page that downloads the reference data.
+
+        It is reachable from the brand band on every screen because the
+        question it answers -- where do the 21 and 60 gigabyte data packs
+        come from -- came up while looking at a method, not while looking
+        for a settings page.
+        """
+        self.open_application_page("Packages", {})
 
     # -- navigation --------------------------------------------------------
     def show_overview(self):
@@ -9407,9 +9485,69 @@ class MainWindow(QWidget):
             self.stack.addWidget(frame)          # this re-parents it here
             self._page_frames[frame] = page
         self._page_open = page
-        self.header.setVisible(False)
+        # Compact, not hidden. Hiding it took the logo off every screen
+        # where work actually happens.
+        self.header.setVisible(True)
+        self.header.set_compact(True)
         self.page_status.setText("")
         self.stack.setCurrentWidget(frame)
+        self._focus_on_method(frame, method)
+
+    # -- showing one tool rather than the whole page -----------------------
+
+    def _tab_widget(self, frame):
+        """The page's own tab bar, if it has one.
+
+        The outermost one: some tools have tabs inside themselves, and
+        narrowing to one of those would hide part of the tool rather than
+        the other tools.
+        """
+        from PySide6.QtWidgets import QTabWidget
+        found = frame.findChildren(QTabWidget)
+        if not found:
+            return None
+        return min(found, key=lambda w: len(w.parent().findChildren(QTabWidget))
+                   if w.parent() is not None else 0) if False else found[0]
+
+    def _focus_on_method(self, frame, method):
+        """Narrow the page to the one tool the method means.
+
+        Choosing ELISA used to show ELISA, Western blot, qPCR, enzyme
+        kinetics and dose-response at once, and choosing qPCR showed the
+        same five. The catalogue knew which one was picked and then showed
+        everything.
+
+        When it is not known which tool a method means, the page is left
+        whole and the footer says so. Sending someone to the nearest-looking
+        tab would be worse than the problem.
+        """
+        self.show_all_button.setVisible(False)
+        self._focused_tabs = None
+        tabs = self._tab_widget(frame)
+        if tabs is None or tabs.count() < 2:
+            tabs and tabs.tabBar().setVisible(True)
+            return
+        tabs.tabBar().setVisible(True)
+        if not method:
+            return
+        from . import core_method_focus as focus
+        names = [tabs.tabText(i) for i in range(tabs.count())]
+        wanted, how = focus.focus_for(method, names)
+        self.page_status.setText(focus.explain(how, wanted, len(names)))
+        if wanted is None:
+            return
+        tabs.setCurrentIndex(names.index(wanted))
+        tabs.tabBar().setVisible(False)
+        self._focused_tabs = tabs
+        self.show_all_button.setVisible(True)
+
+    def show_all_tools(self):
+        """Put the rest of the page's tools back on screen."""
+        if getattr(self, "_focused_tabs", None) is not None:
+            self._focused_tabs.tabBar().setVisible(True)
+            self._focused_tabs = None
+        self.show_all_button.setVisible(False)
+        self.page_status.setText("Showing every tool on this page.")
 
     def back_from_page(self):
         """Leave a working page for the list of methods it was chosen from.
@@ -9420,7 +9558,6 @@ class MainWindow(QWidget):
         """
         self._page_open = None
         self._came_from_method = None
-        self.header.setVisible(True)
         self.open_category(self._current)
 
     @staticmethod
