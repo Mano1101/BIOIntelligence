@@ -1,0 +1,2886 @@
+{
+ "source_repo": "https://github.com/snap-stanford/Biomni",
+ "code_licence": "Apache-2.0",
+ "data_licence_note": "Tool descriptions are Apache-2.0 from the Biomni repository. The data each tool reaches for has its own licence, and the repository's own license_info.md marks several of them non-commercial (DisGeNET, DDInter, McPAS-TCR, miRDB among them). Check a tool's data source before any commercial use.",
+ "read_from": "biomni/tool/tool_description/*.py",
+ "count": 224,
+ "digest": "cf69c59c3915b769",
+ "tools": [
+  {
+   "name": "analyze_circular_dichroism_spectra",
+   "module": "biochemistry",
+   "description": "Analyzes circular dichroism (CD) spectroscopy data to determine secondary structure and thermal stability.",
+   "required": [
+    "sample_name",
+    "sample_type",
+    "wavelength_data",
+    "cd_signal_data"
+   ],
+   "optional": [
+    "temperature_data",
+    "thermal_cd_data",
+    "output_dir"
+   ]
+  },
+  {
+   "name": "analyze_rna_secondary_structure_features",
+   "module": "biochemistry",
+   "description": "Calculate numeric values for various structural features of an RNA secondary structure.",
+   "required": [
+    "dot_bracket_structure"
+   ],
+   "optional": [
+    "sequence"
+   ]
+  },
+  {
+   "name": "analyze_protease_kinetics",
+   "module": "biochemistry",
+   "description": "Analyze protease kinetics data from fluorogenic peptide cleavage assays, fit the data to Michaelis-Menten kinetics, and determine key kinetic parameters.",
+   "required": [
+    "time_points",
+    "fluorescence_data",
+    "substrate_concentrations",
+    "enzyme_concentration"
+   ],
+   "optional": [
+    "output_prefix",
+    "output_dir"
+   ]
+  },
+  {
+   "name": "analyze_enzyme_kinetics_assay",
+   "module": "biochemistry",
+   "description": "Performs in vitro enzyme kinetics assay and analyzes the dose-dependent effects of modulators.",
+   "required": [
+    "enzyme_name",
+    "substrate_concentrations",
+    "enzyme_concentration"
+   ],
+   "optional": [
+    "modulators",
+    "time_points",
+    "output_dir"
+   ]
+  },
+  {
+   "name": "analyze_itc_binding_thermodynamics",
+   "module": "biochemistry",
+   "description": "Analyzes isothermal titration calorimetry (ITC) data to determine binding affinity and thermodynamic parameters.",
+   "required": [],
+   "optional": [
+    "itc_data_path",
+    "itc_data",
+    "temperature",
+    "protein_concentration",
+    "ligand_concentration"
+   ]
+  },
+  {
+   "name": "analyze_protein_conservation",
+   "module": "biochemistry",
+   "description": "Perform multiple sequence alignment and phylogenetic analysis to identify conserved protein regions.",
+   "required": [
+    "protein_sequences"
+   ],
+   "optional": [
+    "output_dir"
+   ]
+  },
+  {
+   "name": "analyze_cell_migration_metrics",
+   "module": "bioengineering",
+   "description": "Analyze cell migration metrics from time-lapse microscopy images.",
+   "required": [
+    "image_sequence_path"
+   ],
+   "optional": [
+    "pixel_size_um",
+    "time_interval_min",
+    "min_track_length",
+    "output_dir"
+   ]
+  },
+  {
+   "name": "perform_crispr_cas9_genome_editing",
+   "module": "bioengineering",
+   "description": "Simulates CRISPR-Cas9 genome editing process including guide RNA design, delivery, and analysis.",
+   "required": [
+    "guide_rna_sequences",
+    "target_genomic_loci",
+    "cell_tissue_type"
+   ],
+   "optional": []
+  },
+  {
+   "name": "analyze_calcium_imaging_data",
+   "module": "bioengineering",
+   "description": "Analyze calcium imaging data to quantify neuronal activity metrics including cell counts, event rates, decay times, and signal-to-noise ratios.",
+   "required": [
+    "image_stack_path"
+   ],
+   "optional": [
+    "output_dir"
+   ]
+  },
+  {
+   "name": "analyze_in_vitro_drug_release_kinetics",
+   "module": "bioengineering",
+   "description": "Analyzes in vitro drug release kinetics from biomaterial formulations.",
+   "required": [
+    "time_points",
+    "concentration_data"
+   ],
+   "optional": [
+    "drug_name",
+    "total_drug_loaded",
+    "output_dir"
+   ]
+  },
+  {
+   "name": "analyze_myofiber_morphology",
+   "module": "bioengineering",
+   "description": "Quantifies morphological properties of myofibers in microscopy images of tissue sections.",
+   "required": [
+    "image_path"
+   ],
+   "optional": [
+    "nuclei_channel",
+    "myofiber_channel",
+    "threshold_method",
+    "output_dir"
+   ]
+  },
+  {
+   "name": "decode_behavior_from_neural_trajectories",
+   "module": "bioengineering",
+   "description": "Model neural activity trajectories and decode behavioral variables.",
+   "required": [
+    "neural_data",
+    "behavioral_data"
+   ],
+   "optional": [
+    "n_components",
+    "output_dir"
+   ]
+  },
+  {
+   "name": "simulate_whole_cell_ode_model",
+   "module": "bioengineering",
+   "description": "Simulate a whole-cell model represented as a system of ordinary differential equations (ODEs).",
+   "required": [
+    "initial_conditions",
+    "parameters"
+   ],
+   "optional": [
+    "ode_function",
+    "time_span",
+    "time_points",
+    "method"
+   ]
+  },
+  {
+   "name": "split_modalities",
+   "module": "bioimaging",
+   "description": "Split a 4D NIfTI file into separate modality files for nnUNet processing. Handles BRATS dataset format with FLAIR, T1w, t1gd, and T2w modalities.",
+   "required": [
+    "input_file",
+    "output_dir"
+   ],
+   "optional": [
+    "case_name"
+   ]
+  },
+  {
+   "name": "prepare_input_for_nnunet",
+   "module": "bioimaging",
+   "description": "Prepare input data for nnUNet by handling both 4D and pre-split modality files. Automatically detects file format and prepares data accordingly.",
+   "required": [
+    "input_path",
+    "output_dir"
+   ],
+   "optional": [
+    "case_name"
+   ]
+  },
+  {
+   "name": "segment_with_nn_unet",
+   "module": "bioimaging",
+   "description": "Segment images using nnUNet with proper environment setup. Supports brain tumor segmentation and other medical image segmentation tasks.",
+   "required": [
+    "image_path",
+    "output_dir",
+    "task_id"
+   ],
+   "optional": [
+    "model_type",
+    "folds",
+    "use_tta",
+    "num_threads",
+    "mixed_precision",
+    "verbose",
+    "auto_prepare_input",
+    "results_folder"
+   ]
+  },
+  {
+   "name": "create_segmentation_visualization",
+   "module": "bioimaging",
+   "description": "Create and save visualization of segmentation results using nilearn. Generates overlay plots and multiple anatomical views.",
+   "required": [
+    "original_mri",
+    "segmentation"
+   ],
+   "optional": [
+    "output_dir"
+   ]
+  },
+  {
+   "name": "quick_rigid_registration",
+   "module": "bioimaging",
+   "description": "Perform rigid image registration between two medical images using SimpleITK. Rigid registration handles translation and rotation only, preserving shape and size. Includes preprocessing, similarity metrics calculation, and visualization generation.",
+   "required": [
+    "fixed_image_path",
+    "moving_image_path",
+    "output_dir"
+   ],
+   "optional": [
+    "metric",
+    "optimizer",
+    "preprocess",
+    "create_visualizations",
+    "learning_rate",
+    "number_of_iterations",
+    "gradient_convergence_tolerance"
+   ]
+  },
+  {
+   "name": "quick_affine_registration",
+   "module": "bioimaging",
+   "description": "Perform affine image registration between two medical images using SimpleITK. Affine registration handles translation, rotation, scaling, and shearing. More flexible than rigid registration but still preserves parallel lines.",
+   "required": [
+    "fixed_image_path",
+    "moving_image_path",
+    "output_dir"
+   ],
+   "optional": [
+    "metric",
+    "optimizer",
+    "preprocess",
+    "create_visualizations",
+    "learning_rate",
+    "number_of_iterations",
+    "gradient_convergence_tolerance"
+   ]
+  },
+  {
+   "name": "quick_deformable_registration",
+   "module": "bioimaging",
+   "description": "Perform deformable (B-spline) image registration between two medical images using SimpleITK. Deformable registration allows for local non-linear transformations, handling complex deformations. Most flexible but computationally intensive registration method.",
+   "required": [
+    "fixed_image_path",
+    "moving_image_path",
+    "output_dir"
+   ],
+   "optional": [
+    "metric",
+    "optimizer",
+    "preprocess",
+    "create_visualizations",
+    "learning_rate",
+    "number_of_iterations",
+    "gradient_convergence_tolerance",
+    "number_of_control_points"
+   ]
+  },
+  {
+   "name": "batch_register_images",
+   "module": "bioimaging",
+   "description": "Perform batch registration of multiple images to a single reference image. Automatically processes all medical image files in a directory and registers them to the fixed reference. Supports rigid, affine, or deformable registration for all images.",
+   "required": [
+    "fixed_image_path",
+    "moving_images_dir",
+    "output_dir"
+   ],
+   "optional": [
+    "transform_type",
+    "metric",
+    "optimizer",
+    "preprocess",
+    "create_visualizations",
+    "learning_rate",
+    "number_of_iterations",
+    "gradient_convergence_tolerance"
+   ]
+  },
+  {
+   "name": "calculate_similarity_metrics",
+   "module": "bioimaging",
+   "description": "Calculate similarity metrics between two medical images. Supports mutual information, mean squared error, correlation, and normalized cross correlation.",
+   "required": [
+    "image1_path",
+    "image2_path"
+   ],
+   "optional": []
+  },
+  {
+   "name": "create_registration_visualization",
+   "module": "bioimaging",
+   "description": "Create visualization plots for registration results. Generates comparison plots, difference images, overlays, and metric charts.",
+   "required": [
+    "fixed_image_path",
+    "moving_image_path",
+    "registered_image_path",
+    "output_dir"
+   ],
+   "optional": [
+    "prefix"
+   ]
+  },
+  {
+   "name": "predict_protein_disorder_regions",
+   "module": "biophysics",
+   "description": "Predicts intrinsically disordered regions (IDRs) in a protein sequence using IUPred2A.",
+   "required": [
+    "protein_sequence"
+   ],
+   "optional": [
+    "threshold",
+    "output_file"
+   ]
+  },
+  {
+   "name": "analyze_cell_morphology_and_cytoskeleton",
+   "module": "biophysics",
+   "description": "Quantifies cell morphology and cytoskeletal organization from fluorescence microscopy images.",
+   "required": [
+    "image_path"
+   ],
+   "optional": [
+    "output_dir",
+    "threshold_method"
+   ]
+  },
+  {
+   "name": "analyze_tissue_deformation_flow",
+   "module": "biophysics",
+   "description": "Quantify tissue deformation and flow dynamics from microscopy image sequence.",
+   "required": [
+    "image_sequence"
+   ],
+   "optional": [
+    "output_dir",
+    "pixel_scale"
+   ]
+  },
+  {
+   "name": "analyze_ddr_network_in_cancer",
+   "module": "cancer_biology",
+   "description": "Analyze DNA Damage Response (DDR) network alterations and dependencies in cancer samples.",
+   "required": [
+    "expression_data_path",
+    "mutation_data_path"
+   ],
+   "optional": [
+    "output_dir"
+   ]
+  },
+  {
+   "name": "analyze_cell_senescence_and_apoptosis",
+   "module": "cancer_biology",
+   "description": "Analyze flow cytometry data to quantify senescent and apoptotic cell populations.",
+   "required": [
+    "fcs_file_path"
+   ],
+   "optional": []
+  },
+  {
+   "name": "detect_and_annotate_somatic_mutations",
+   "module": "cancer_biology",
+   "description": "Detects and annotates somatic mutations in tumor samples compared to matched normal samples using GATK Mutect2 for variant calling, GATK FilterMutectCalls for filtering, and SnpEff for functional annotation.",
+   "required": [
+    "tumor_bam",
+    "normal_bam",
+    "reference_genome",
+    "output_prefix"
+   ],
+   "optional": [
+    "snpeff_database"
+   ]
+  },
+  {
+   "name": "detect_and_characterize_structural_variations",
+   "module": "cancer_biology",
+   "description": "Detects and characterizes structural variations (SVs) in genomic sequencing data using LUMPY for SV detection followed by annotation with COSMIC and/or ClinVar databases.",
+   "required": [
+    "bam_file_path",
+    "reference_genome_path",
+    "output_dir"
+   ],
+   "optional": [
+    "cosmic_db_path",
+    "clinvar_db_path"
+   ]
+  },
+  {
+   "name": "perform_gene_expression_nmf_analysis",
+   "module": "cancer_biology",
+   "description": "Performs Non-negative Matrix Factorization (NMF) on gene expression data to extract metagenes and their associated sample weights for tumor subtype identification.",
+   "required": [
+    "expression_data_path"
+   ],
+   "optional": [
+    "n_components",
+    "normalize",
+    "output_dir",
+    "random_state"
+   ]
+  },
+  {
+   "name": "analyze_copy_number_purity_ploidy_and_focal_events",
+   "module": "cancer_biology",
+   "description": "CNVkit-based copy number workflow performing CNV segmentation, purity & ploidy approximation, simplified HRD-style metrics, and focal amplification/deletion detection in selected genes.",
+   "required": [
+    "tumor_bam",
+    "reference_genome"
+   ],
+   "optional": [
+    "normal_bam",
+    "output_dir",
+    "targets_bed",
+    "antitargets_bed",
+    "gene_bed",
+    "focal_genes",
+    "log2_amp_threshold",
+    "log2_del_threshold"
+   ]
+  },
+  {
+   "name": "quantify_cell_cycle_phases_from_microscopy",
+   "module": "cell_biology",
+   "description": "Quantify the percentage of cells in each cell cycle phase using Calcofluor white stained microscopy images.",
+   "required": [
+    "image_paths"
+   ],
+   "optional": [
+    "output_dir"
+   ]
+  },
+  {
+   "name": "quantify_and_cluster_cell_motility",
+   "module": "cell_biology",
+   "description": "Quantify cell motility features from time-lapse microscopy images and cluster cells based on motility patterns.",
+   "required": [
+    "image_sequence_path"
+   ],
+   "optional": [
+    "output_dir",
+    "num_clusters"
+   ]
+  },
+  {
+   "name": "perform_facs_cell_sorting",
+   "module": "cell_biology",
+   "description": "Performs Fluorescence-Activated Cell Sorting (FACS) to enrich cell populations based on fluorescence characteristics.",
+   "required": [
+    "cell_suspension_data",
+    "fluorescence_parameter"
+   ],
+   "optional": [
+    "threshold_min",
+    "threshold_max",
+    "output_file"
+   ]
+  },
+  {
+   "name": "analyze_flow_cytometry_immunophenotyping",
+   "module": "cell_biology",
+   "description": "Analyze flow cytometry data to identify and quantify specific cell populations based on surface markers.",
+   "required": [
+    "fcs_file_path",
+    "gating_strategy"
+   ],
+   "optional": [
+    "compensation_matrix",
+    "output_dir"
+   ]
+  },
+  {
+   "name": "analyze_mitochondrial_morphology_and_potential",
+   "module": "cell_biology",
+   "description": "Quantifies metrics of mitochondrial morphology and membrane potential from fluorescence microscopy images.",
+   "required": [
+    "morphology_image_path",
+    "potential_image_path"
+   ],
+   "optional": [
+    "output_dir"
+   ]
+  },
+  {
+   "name": "query_uniprot",
+   "module": "database",
+   "description": "Query the UniProt REST API using either natural language or a direct endpoint.",
+   "required": [
+    "prompt"
+   ],
+   "optional": [
+    "endpoint",
+    "max_results"
+   ]
+  },
+  {
+   "name": "query_alphafold",
+   "module": "database",
+   "description": "Query the AlphaFold Database API for protein structure predictions or metadata; optionally download structures.",
+   "required": [
+    "uniprot_id"
+   ],
+   "optional": [
+    "endpoint",
+    "residue_range",
+    "download",
+    "output_dir",
+    "file_format",
+    "model_version",
+    "model_number"
+   ]
+  },
+  {
+   "name": "query_interpro",
+   "module": "database",
+   "description": "Query the InterPro REST API using natural language or a direct endpoint.",
+   "required": [
+    "prompt"
+   ],
+   "optional": [
+    "endpoint",
+    "max_results"
+   ]
+  },
+  {
+   "name": "query_pdb",
+   "module": "database",
+   "description": "Query the RCSB PDB database using natural language or a direct structured query.",
+   "required": [
+    "prompt"
+   ],
+   "optional": [
+    "query",
+    "max_results"
+   ]
+  },
+  {
+   "name": "query_pdb_identifiers",
+   "module": "database",
+   "description": "Retrieve detailed data and/or download files for PDB identifiers.",
+   "required": [
+    "identifiers"
+   ],
+   "optional": [
+    "return_type",
+    "download",
+    "attributes"
+   ]
+  },
+  {
+   "name": "query_kegg",
+   "module": "database",
+   "description": "Take a natural language prompt and convert it to a structured KEGG API query.",
+   "required": [
+    "prompt"
+   ],
+   "optional": [
+    "endpoint",
+    "verbose"
+   ]
+  },
+  {
+   "name": "query_stringdb",
+   "module": "database",
+   "description": "Query the STRING protein interaction database using natural language or direct endpoint.",
+   "required": [
+    "prompt"
+   ],
+   "optional": [
+    "endpoint",
+    "download_image",
+    "output_dir",
+    "verbose"
+   ]
+  },
+  {
+   "name": "query_iucn",
+   "module": "database",
+   "description": "Query the IUCN Red List API using natural language or a direct endpoint.",
+   "required": [
+    "token"
+   ],
+   "optional": [
+    "prompt",
+    "endpoint",
+    "verbose"
+   ]
+  },
+  {
+   "name": "query_paleobiology",
+   "module": "database",
+   "description": "Query the Paleobiology Database (PBDB) API using natural language or a direct endpoint.",
+   "required": [
+    "prompt"
+   ],
+   "optional": [
+    "endpoint",
+    "verbose"
+   ]
+  },
+  {
+   "name": "query_jaspar",
+   "module": "database",
+   "description": "Query the JASPAR REST API for transcription factor binding profiles.",
+   "required": [
+    "prompt"
+   ],
+   "optional": [
+    "endpoint",
+    "verbose"
+   ]
+  },
+  {
+   "name": "query_worms",
+   "module": "database",
+   "description": "Query the World Register of Marine Species (WoRMS) REST API using natural language or a direct endpoint.",
+   "required": [
+    "prompt"
+   ],
+   "optional": [
+    "endpoint",
+    "verbose"
+   ]
+  },
+  {
+   "name": "query_cbioportal",
+   "module": "database",
+   "description": "Query the cBioPortal REST API using natural language or a direct endpoint.",
+   "required": [
+    "prompt"
+   ],
+   "optional": [
+    "endpoint",
+    "verbose"
+   ]
+  },
+  {
+   "name": "query_clinvar",
+   "module": "database",
+   "description": "Convert a natural language prompt into a structured ClinVar search query and run it.",
+   "required": [
+    "prompt"
+   ],
+   "optional": [
+    "search_term",
+    "max_results"
+   ]
+  },
+  {
+   "name": "query_geo",
+   "module": "database",
+   "description": "Query the NCBI GEO database (GDS/GEOPROFILES) using natural language or direct search term.",
+   "required": [
+    "prompt"
+   ],
+   "optional": [
+    "search_term",
+    "max_results"
+   ]
+  },
+  {
+   "name": "query_dbsnp",
+   "module": "database",
+   "description": "Query the NCBI dbSNP database using natural language or direct search term.",
+   "required": [
+    "prompt"
+   ],
+   "optional": [
+    "search_term",
+    "max_results"
+   ]
+  },
+  {
+   "name": "query_ucsc",
+   "module": "database",
+   "description": "Query the UCSC Genome Browser API using natural language or a direct endpoint.",
+   "required": [
+    "prompt"
+   ],
+   "optional": [
+    "endpoint",
+    "verbose"
+   ]
+  },
+  {
+   "name": "query_ensembl",
+   "module": "database",
+   "description": "Query the Ensembl REST API using natural language or a direct endpoint.",
+   "required": [
+    "prompt"
+   ],
+   "optional": [
+    "endpoint",
+    "verbose"
+   ]
+  },
+  {
+   "name": "query_opentarget",
+   "module": "database",
+   "description": "Query the OpenTargets Platform API using natural language or a direct GraphQL query.",
+   "required": [
+    "prompt"
+   ],
+   "optional": [
+    "query",
+    "variables",
+    "verbose"
+   ]
+  },
+  {
+   "name": "query_monarch",
+   "module": "database",
+   "description": "Query the Monarch Initiative API using natural language or a direct endpoint.",
+   "required": [
+    "prompt"
+   ],
+   "optional": [
+    "endpoint",
+    "max_results",
+    "verbose"
+   ]
+  },
+  {
+   "name": "query_openfda",
+   "module": "database",
+   "description": "Query the OpenFDA API using natural language or direct parameters.",
+   "required": [
+    "prompt"
+   ],
+   "optional": [
+    "endpoint",
+    "max_results",
+    "verbose",
+    "search_params",
+    "sort_params",
+    "count_params",
+    "skip_results"
+   ]
+  },
+  {
+   "name": "query_gwas_catalog",
+   "module": "database",
+   "description": "Query the GWAS Catalog API using natural language or a direct endpoint.",
+   "required": [
+    "prompt"
+   ],
+   "optional": [
+    "endpoint",
+    "max_results"
+   ]
+  },
+  {
+   "name": "query_gnomad",
+   "module": "database",
+   "description": "Query gnomAD for variants in a gene using natural language or direct gene symbol.",
+   "required": [
+    "prompt"
+   ],
+   "optional": [
+    "gene_symbol",
+    "verbose"
+   ]
+  },
+  {
+   "name": "blast_sequence",
+   "module": "database",
+   "description": "Identify a DNA or protein sequence using NCBI BLAST.",
+   "required": [
+    "sequence",
+    "database",
+    "program"
+   ],
+   "optional": []
+  },
+  {
+   "name": "query_reactome",
+   "module": "database",
+   "description": "Query the Reactome database using natural language or a direct endpoint; optionally download pathway diagrams.",
+   "required": [
+    "prompt"
+   ],
+   "optional": [
+    "endpoint",
+    "download",
+    "output_dir",
+    "verbose"
+   ]
+  },
+  {
+   "name": "query_regulomedb",
+   "module": "database",
+   "description": "Query the RegulomeDB database using natural language or direct endpoint.",
+   "required": [
+    "prompt"
+   ],
+   "optional": [
+    "endpoint",
+    "verbose"
+   ]
+  },
+  {
+   "name": "query_pride",
+   "module": "database",
+   "description": "Query the PRIDE proteomics database using natural language or a direct endpoint.",
+   "required": [
+    "prompt"
+   ],
+   "optional": [
+    "endpoint",
+    "max_results"
+   ]
+  },
+  {
+   "name": "query_gtopdb",
+   "module": "database",
+   "description": "Query the Guide to PHARMACOLOGY (GtoPdb) database using natural language or a direct endpoint.",
+   "required": [
+    "prompt"
+   ],
+   "optional": [
+    "endpoint",
+    "verbose"
+   ]
+  },
+  {
+   "name": "query_remap",
+   "module": "database",
+   "description": "Query the ReMap database for regulatory elements and transcription factor binding.",
+   "required": [
+    "prompt"
+   ],
+   "optional": [
+    "endpoint",
+    "verbose"
+   ]
+  },
+  {
+   "name": "query_mpd",
+   "module": "database",
+   "description": "Query the Mouse Phenome Database (MPD) using natural language or a direct endpoint.",
+   "required": [
+    "prompt"
+   ],
+   "optional": [
+    "endpoint",
+    "verbose"
+   ]
+  },
+  {
+   "name": "query_emdb",
+   "module": "database",
+   "description": "Query the Electron Microscopy Data Bank (EMDB) using natural language or a direct endpoint.",
+   "required": [
+    "prompt"
+   ],
+   "optional": [
+    "endpoint",
+    "verbose"
+   ]
+  },
+  {
+   "name": "query_synapse",
+   "module": "database",
+   "description": "Query Synapse REST API for biomedical datasets/files using natural language or structured search parameters. Supports optional authentication via SYNAPSE_AUTH_TOKEN.",
+   "required": [
+    "prompt"
+   ],
+   "optional": [
+    "query_term",
+    "return_fields",
+    "max_results",
+    "query_type",
+    "verbose"
+   ]
+  },
+  {
+   "name": "query_pubchem",
+   "module": "database",
+   "description": "Query the PubChem PUG-REST API using natural language or a direct endpoint.",
+   "required": [
+    "prompt"
+   ],
+   "optional": [
+    "endpoint",
+    "max_results",
+    "verbose"
+   ]
+  },
+  {
+   "name": "query_chembl",
+   "module": "database",
+   "description": "Query the ChEMBL REST API via natural language, direct endpoint, or identifiers (chembl_id, smiles, molecule_name).",
+   "required": [
+    "prompt"
+   ],
+   "optional": [
+    "endpoint",
+    "chembl_id",
+    "smiles",
+    "molecule_name",
+    "max_results",
+    "verbose"
+   ]
+  },
+  {
+   "name": "query_unichem",
+   "module": "database",
+   "description": "Query the UniChem 2.0 REST API using natural language or a direct endpoint.",
+   "required": [
+    "prompt"
+   ],
+   "optional": [
+    "endpoint",
+    "verbose"
+   ]
+  },
+  {
+   "name": "query_clinicaltrials",
+   "module": "database",
+   "description": "Query the ClinicalTrials.gov API v2 using natural language or a direct endpoint.",
+   "required": [
+    "prompt"
+   ],
+   "optional": [
+    "endpoint",
+    "max_results",
+    "verbose"
+   ]
+  },
+  {
+   "name": "query_dailymed",
+   "module": "database",
+   "description": "Query the DailyMed RESTful API using natural language or a direct endpoint.",
+   "required": [
+    "prompt"
+   ],
+   "optional": [
+    "endpoint",
+    "format",
+    "verbose"
+   ]
+  },
+  {
+   "name": "query_quickgo",
+   "module": "database",
+   "description": "Query the QuickGO API using natural language or a direct endpoint.",
+   "required": [
+    "prompt"
+   ],
+   "optional": [
+    "endpoint",
+    "max_results",
+    "verbose"
+   ]
+  },
+  {
+   "name": "query_encode",
+   "module": "database",
+   "description": "Query the ENCODE Portal API to locate functional genomics data (experiments, files, biosamples, datasets).",
+   "required": [
+    "prompt"
+   ],
+   "optional": [
+    "endpoint",
+    "max_results",
+    "verbose"
+   ]
+  },
+  {
+   "name": "region_to_ccre_screen",
+   "module": "database",
+   "description": "Given genomic coordinates, retrieve intersecting ENCODE SCREEN cCREs.",
+   "required": [
+    "coord_chrom",
+    "coord_start",
+    "coord_end"
+   ],
+   "optional": [
+    "assembly"
+   ]
+  },
+  {
+   "name": "get_genes_near_ccre",
+   "module": "database",
+   "description": "Given a cCRE accession, return k nearest genes sorted by distance.",
+   "required": [
+    "accession",
+    "assembly",
+    "chromosome"
+   ],
+   "optional": [
+    "k"
+   ]
+  },
+  {
+   "name": "liftover_coordinates",
+   "module": "genetics",
+   "description": "Perform liftover of genomic coordinates between hg19 and hg38 formats with detailed intermediate steps.",
+   "required": [
+    "chromosome",
+    "position",
+    "input_format",
+    "output_format",
+    "data_path"
+   ],
+   "optional": []
+  },
+  {
+   "name": "bayesian_finemapping_with_deep_vi",
+   "module": "genetics",
+   "description": "Performs Bayesian fine-mapping from GWAS summary statistics using deep variational inference to compute posterior inclusion probabilities and credible sets for putative causal variants.",
+   "required": [
+    "gwas_summary_path",
+    "ld_matrix"
+   ],
+   "optional": [
+    "n_iterations",
+    "learning_rate",
+    "hidden_dim",
+    "credible_threshold"
+   ]
+  },
+  {
+   "name": "analyze_cas9_mutation_outcomes",
+   "module": "genetics",
+   "description": "Analyzes and categorizes mutations induced by Cas9 at target sites.",
+   "required": [
+    "reference_sequences",
+    "edited_sequences"
+   ],
+   "optional": [
+    "cell_line_info",
+    "output_prefix"
+   ]
+  },
+  {
+   "name": "analyze_crispr_genome_editing",
+   "module": "genetics",
+   "description": "Analyzes CRISPR-Cas9 genome editing results by comparing original and edited sequences.",
+   "required": [
+    "original_sequence",
+    "edited_sequence",
+    "guide_rna"
+   ],
+   "optional": [
+    "repair_template"
+   ]
+  },
+  {
+   "name": "simulate_demographic_history",
+   "module": "genetics",
+   "description": "Simulate DNA sequences with specified demographic and coalescent histories using msprime.",
+   "required": [],
+   "optional": [
+    "num_samples",
+    "sequence_length",
+    "recombination_rate",
+    "mutation_rate",
+    "demographic_model",
+    "demographic_params",
+    "coalescent_model",
+    "beta_coalescent_param",
+    "random_seed",
+    "output_file"
+   ]
+  },
+  {
+   "name": "identify_transcription_factor_binding_sites",
+   "module": "genetics",
+   "description": "Identifies binding sites for a specific transcription factor in a genomic sequence.",
+   "required": [
+    "sequence",
+    "tf_name"
+   ],
+   "optional": [
+    "threshold",
+    "output_file"
+   ]
+  },
+  {
+   "name": "fit_genomic_prediction_model",
+   "module": "genetics",
+   "description": "Fit a linear mixed model for genomic prediction using genotype and phenotype data.",
+   "required": [
+    "genotypes",
+    "phenotypes"
+   ],
+   "optional": [
+    "fixed_effects",
+    "model_type",
+    "output_file"
+   ]
+  },
+  {
+   "name": "perform_pcr_and_gel_electrophoresis",
+   "module": "genetics",
+   "description": "Performs PCR amplification of a target transgene and visualizes results using agarose gel electrophoresis.",
+   "required": [
+    "genomic_dna"
+   ],
+   "optional": [
+    "forward_primer",
+    "reverse_primer",
+    "target_region",
+    "annealing_temp",
+    "extension_time",
+    "cycles",
+    "gel_percentage",
+    "output_prefix"
+   ]
+  },
+  {
+   "name": "analyze_protein_phylogeny",
+   "module": "genetics",
+   "description": "Perform phylogenetic analysis on a set of protein sequences. This function aligns sequences, constructs a phylogenetic tree, and visualizes evolutionary relationships.",
+   "required": [
+    "fasta_sequences"
+   ],
+   "optional": [
+    "output_dir",
+    "alignment_method",
+    "tree_method"
+   ]
+  },
+  {
+   "name": "annotate_celltype_scRNA",
+   "module": "genomics",
+   "description": "Annotate cell types based on gene markers and transferred labels using LLM. After leiden clustering, annotate clusters using differentially expressed genes and optionally incorporate transferred labels from reference datasets.",
+   "required": [
+    "adata_filename",
+    "data_dir",
+    "data_info",
+    "data_lake_path"
+   ],
+   "optional": [
+    "cluster",
+    "llm",
+    "composition"
+   ]
+  },
+  {
+   "name": "annotate_celltype_with_panhumanpy",
+   "module": "genomics",
+   "description": "Perform cell type annotation of single-cell RNA-seq data using Panhuman Azimuth Neural Network. This function implements the Panhuman Azimuth workflow for cell type annotation using the panhumanpy package, providing hierarchical cell type labels for tissues across the human body.",
+   "required": [
+    "adata_path"
+   ],
+   "optional": [
+    "feature_names_col",
+    "refine",
+    "umap",
+    "output_dir"
+   ]
+  },
+  {
+   "name": "create_scvi_embeddings_scRNA",
+   "module": "genomics",
+   "description": "Create scVI and scANVI embeddings for single-cell RNA-seq data, saving the results to an AnnData object.",
+   "required": [
+    "adata_filename",
+    "batch_key",
+    "label_key",
+    "data_dir"
+   ],
+   "optional": []
+  },
+  {
+   "name": "create_harmony_embeddings_scRNA",
+   "module": "genomics",
+   "description": "Performs batch integration on single-cell RNA-seq data using Harmony and saves the integrated embeddings.",
+   "required": [
+    "adata_filename",
+    "batch_key",
+    "data_dir"
+   ],
+   "optional": []
+  },
+  {
+   "name": "get_uce_embeddings_scRNA",
+   "module": "genomics",
+   "description": "Generate UCE embeddings for single-cell RNA-seq data and map them to a reference dataset for cell type annotation.",
+   "required": [
+    "adata_filename",
+    "data_dir"
+   ],
+   "optional": [
+    "DATA_ROOT",
+    "custom_args"
+   ]
+  },
+  {
+   "name": "map_to_ima_interpret_scRNA",
+   "module": "genomics",
+   "description": "Map cell embeddings from the input dataset to the Integrated Megascale Atlas reference dataset using UCE embeddings.",
+   "required": [
+    "adata_filename",
+    "data_dir"
+   ],
+   "optional": [
+    "custom_args"
+   ]
+  },
+  {
+   "name": "get_rna_seq_archs4",
+   "module": "genomics",
+   "description": "Given a gene name, fetch RNA-seq expression data showing the top K tissues with highest transcripts-per-million (TPM) values.",
+   "required": [
+    "gene_name"
+   ],
+   "optional": [
+    "K"
+   ]
+  },
+  {
+   "name": "get_gene_set_enrichment_analysis_supported_database_list",
+   "module": "genomics",
+   "description": "Returns a list of supported databases for gene set enrichment analysis.",
+   "required": [],
+   "optional": []
+  },
+  {
+   "name": "gene_set_enrichment_analysis",
+   "module": "genomics",
+   "description": "Perform enrichment analysis for a list of genes, with optional background gene set and plotting functionality.",
+   "required": [
+    "genes"
+   ],
+   "optional": [
+    "top_k",
+    "database",
+    "background_list",
+    "plot"
+   ]
+  },
+  {
+   "name": "analyze_chromatin_interactions",
+   "module": "genomics",
+   "description": "Analyze chromatin interactions from Hi-C data to identify enhancer-promoter interactions and TADs.",
+   "required": [
+    "hic_file_path",
+    "regulatory_elements_bed"
+   ],
+   "optional": [
+    "output_dir"
+   ]
+  },
+  {
+   "name": "analyze_comparative_genomics_and_haplotypes",
+   "module": "genomics",
+   "description": "Perform comparative genomics and haplotype analysis on multiple genome samples. Aligns genome samples to a reference, identifies variants, analyzes shared and unique genomic regions, and determines haplotype structure.",
+   "required": [
+    "sample_fasta_files",
+    "reference_genome_path"
+   ],
+   "optional": [
+    "output_dir"
+   ]
+  },
+  {
+   "name": "perform_chipseq_peak_calling_with_macs2",
+   "module": "genomics",
+   "description": "Perform ChIP-seq peak calling using MACS2 to identify genomic regions with significant binding.",
+   "required": [
+    "chip_seq_file",
+    "control_file"
+   ],
+   "optional": [
+    "output_name",
+    "genome_size",
+    "q_value"
+   ]
+  },
+  {
+   "name": "find_enriched_motifs_with_homer",
+   "module": "genomics",
+   "description": "Find DNA sequence motifs enriched in genomic regions using the HOMER motif discovery software.",
+   "required": [
+    "peak_file"
+   ],
+   "optional": [
+    "genome",
+    "background_file",
+    "motif_length",
+    "output_dir",
+    "num_motifs",
+    "threads"
+   ]
+  },
+  {
+   "name": "analyze_genomic_region_overlap",
+   "module": "genomics",
+   "description": "Analyze overlaps between two or more sets of genomic regions.",
+   "required": [
+    "region_sets"
+   ],
+   "optional": [
+    "output_prefix"
+   ]
+  },
+  {
+   "name": "unsupervised_celltype_transfer_between_scRNA_datasets",
+   "module": "genomics",
+   "description": "Transfer cell type labels from an annotated reference scRNA-seq dataset to an unannotated query dataset using popV. Loads both AnnData .h5ad files, prepares count layers for scVI, processes the query against the reference, and runs selected annotation methods (default: SCANVI_POPV). Saves predictions to 'output_folder/popv_output/predictions.csv'. This function allows you to use different annotaiton methods i.e. CELLTYPIST, KNN_BBKNN, KNN_HARMONY, KNN_SCANORAMA, KNN_SCVI, ONCLASS, Random_Forest, SCANVI_POPV, Support_Vector, XGboost. Based on you transfer task you can select the multiple best annotation methods. Beware each annotation method adds computational requirements for running the tool. By default it uses SCANVI_POPV method.",
+   "required": [
+    "path_to_annotated_h5ad",
+    "path_to_not_annotated_h5ad",
+    "ref_labels_key"
+   ],
+   "optional": [
+    "query_batch_key",
+    "ref_batch_key",
+    "CELLTYPIST",
+    "KNN_BBKNN",
+    "KNN_HARMONY",
+    "KNN_SCANORAMA",
+    "KNN_SCVI",
+    "ONCLASS",
+    "Random_Forest",
+    "SCANVI_POPV",
+    "Support_Vector",
+    "XGboost",
+    "n_jobs",
+    "output_folder",
+    "n_samples_per_label"
+   ]
+  },
+  {
+   "name": "generate_embeddings_with_state",
+   "module": "genomics",
+   "description": "Generate State embeddings for single-cell RNA-seq data using the SE-600M model. This function downloads the SE-600M model from Hugging Face, installs required dependencies (git-lfs, uv, arc-state), and generates embeddings for the input AnnData object. The SE-600M model is a state-of-the-art embedding model for single-cell data that can capture complex biological patterns and cell states. Features include real-time streaming output, automatic retry with reduced batch size on failure, GPU detection and warnings, and input validation.",
+   "required": [
+    "adata_filename",
+    "data_dir",
+    "model_folder"
+   ],
+   "optional": [
+    "output_filename",
+    "checkpoint",
+    "embed_key",
+    "protein_embeddings",
+    "batch_size"
+   ]
+  },
+  {
+   "name": "interspecies_gene_conversion",
+   "module": "genomics",
+   "description": "Convert ENSEMBL gene IDs between different species using BioMart homology mapping. This function converts a list of ENSEMBL gene IDs from one species to their homologous counterparts in another species using the Ensembl BioMart database. The conversion is based on one-to-one ortholog mappings between species.",
+   "required": [
+    "gene_list",
+    "source_species",
+    "target_species"
+   ],
+   "optional": []
+  },
+  {
+   "name": "generate_gene_embeddings_with_ESM_models",
+   "module": "genomics",
+   "description": "Generate average protein embeddings for a list of Ensembl gene IDs using ESM (Evolutionary Scale Modeling) protein language models. This function fetches all protein isoform sequences for each gene, computes embeddings for each isoform using the specified ESM model and layer, then averages the embeddings across all isoforms to create a single representative embedding per gene. The embeddings are saved as PyTorch tensors for future use. Memory-friendly implementation with rolling averages, small batch processing, and automatic memory management. Automatically handles GPU/CPU device selection and includes error recovery for out-of-memory situations by falling back to single-sequence processing.",
+   "required": [
+    "ensembl_gene_ids"
+   ],
+   "optional": [
+    "model_name",
+    "layer",
+    "save_path",
+    "batch_size",
+    "max_sequence_length"
+   ]
+  },
+  {
+   "name": "generate_transcriptformer_embeddings",
+   "module": "genomics",
+   "description": "Generate Transcriptformer embeddings for single-cell RNA-seq data. This function downloads model checkpoints, prepares the AnnData object with required fields (ensembl_id, raw counts, assay metadata), and runs inference to generate cell or gene embeddings. Transcriptformer is a transformer-based model that can learn rich representations of single-cell gene expression data. The function automatically handles Ensembl ID pattern detection, model downloading, data preprocessing, and creates missing assay metadata columns with 'unknown' values if needed.",
+   "required": [
+    "adata_filename",
+    "data_dir"
+   ],
+   "optional": [
+    "output_filename",
+    "model_type",
+    "checkpoint_path",
+    "batch_size",
+    "precision",
+    "clip_counts",
+    "embedding_layer_index",
+    "num_gpus",
+    "n_data_workers",
+    "gene_col_name",
+    "pretrained_embedding",
+    "filter_to_vocabs",
+    "use_raw",
+    "emb_type",
+    "remove_duplicate_genes",
+    "oom_dataloader"
+   ]
+  },
+  {
+   "name": "find_n_glycosylation_motifs",
+   "module": "glycoengineering",
+   "description": "Scan a protein sequence for canonical N-glycosylation sequons (N-X-[S/T], X\u2260P). Returns positions and motifs.",
+   "required": [
+    "sequence"
+   ],
+   "optional": [
+    "allow_overlap"
+   ]
+  },
+  {
+   "name": "predict_o_glycosylation_hotspots",
+   "module": "glycoengineering",
+   "description": "Heuristic O-glycosite hotspot prediction using local S/T density (lightweight baseline; see NetOGlyc 4.0 for SOTA).",
+   "required": [
+    "sequence"
+   ],
+   "optional": [
+    "window",
+    "min_st_fraction",
+    "disallow_proline_next"
+   ]
+  },
+  {
+   "name": "list_glycoengineering_resources",
+   "module": "glycoengineering",
+   "description": "Curated list of external glycoengineering tools and resources (links and notes) as referenced in issue #198.",
+   "required": [],
+   "optional": []
+  },
+  {
+   "name": "analyze_atac_seq_differential_accessibility",
+   "module": "immunology",
+   "description": "Perform ATAC-seq peak calling and differential accessibility analysis using MACS2.",
+   "required": [
+    "treatment_bam",
+    "control_bam"
+   ],
+   "optional": [
+    "output_dir",
+    "genome_size",
+    "q_value",
+    "name_prefix"
+   ]
+  },
+  {
+   "name": "analyze_bacterial_growth_curve",
+   "module": "immunology",
+   "description": "Analyzes bacterial growth curve data to determine growth parameters such as doubling time, growth rate, and lag phase.",
+   "required": [
+    "time_points",
+    "od_values",
+    "strain_name"
+   ],
+   "optional": [
+    "output_dir"
+   ]
+  },
+  {
+   "name": "isolate_purify_immune_cells",
+   "module": "immunology",
+   "description": "Simulates the isolation and purification of immune cells from tissue samples.",
+   "required": [
+    "tissue_type",
+    "target_cell_type"
+   ],
+   "optional": [
+    "enzyme_type",
+    "macs_antibody",
+    "digestion_time_min"
+   ]
+  },
+  {
+   "name": "estimate_cell_cycle_phase_durations",
+   "module": "immunology",
+   "description": "Estimate cell cycle phase durations using dual-nucleoside pulse labeling data and mathematical modeling.",
+   "required": [
+    "flow_cytometry_data",
+    "initial_estimates"
+   ],
+   "optional": []
+  },
+  {
+   "name": "track_immune_cells_under_flow",
+   "module": "immunology",
+   "description": "Track immune cells under flow conditions and classify their behaviors.",
+   "required": [
+    "image_sequence_path"
+   ],
+   "optional": [
+    "output_dir",
+    "pixel_size_um",
+    "time_interval_sec",
+    "flow_direction"
+   ]
+  },
+  {
+   "name": "analyze_cfse_cell_proliferation",
+   "module": "immunology",
+   "description": "Analyze CFSE-labeled cell samples to quantify cell division and proliferation.",
+   "required": [
+    "fcs_file_path"
+   ],
+   "optional": [
+    "cfse_channel",
+    "lymphocyte_gate"
+   ]
+  },
+  {
+   "name": "analyze_cytokine_production_in_cd4_tcells",
+   "module": "immunology",
+   "description": "Analyze cytokine production (IFN-\u03b3, IL-17) in CD4+ T cells after antigen stimulation.",
+   "required": [
+    "fcs_files_dict"
+   ],
+   "optional": [
+    "output_dir"
+   ]
+  },
+  {
+   "name": "analyze_ebv_antibody_titers",
+   "module": "immunology",
+   "description": "Analyze ELISA data to quantify EBV antibody titers in plasma/serum samples.",
+   "required": [
+    "raw_od_data",
+    "standard_curve_data",
+    "sample_metadata"
+   ],
+   "optional": [
+    "output_dir"
+   ]
+  },
+  {
+   "name": "analyze_cns_lesion_histology",
+   "module": "immunology",
+   "description": "Analyzes histological images of CNS lesions to quantify immune cell infiltration, demyelination, and tissue damage.",
+   "required": [
+    "image_path"
+   ],
+   "optional": [
+    "output_dir",
+    "stain_type"
+   ]
+  },
+  {
+   "name": "analyze_immunohistochemistry_image",
+   "module": "immunology",
+   "description": "Analyzes immunohistochemistry images to quantify protein expression and spatial distribution.",
+   "required": [
+    "image_path"
+   ],
+   "optional": [
+    "protein_name",
+    "output_dir"
+   ]
+  },
+  {
+   "name": "test_pylabrobot_script",
+   "module": "lab_automation",
+   "description": "Test a PyLabRobot script based on the script content.",
+   "required": [
+    "script_input"
+   ],
+   "optional": [
+    "enable_tracking",
+    "timeout_seconds",
+    "save_test_report",
+    "test_report_dir"
+   ]
+  },
+  {
+   "name": "get_pylabrobot_documentation_liquid",
+   "module": "lab_automation",
+   "description": "Get the documentation for the liquid handling section of the PyLabRobot tutorial.",
+   "required": [],
+   "optional": []
+  },
+  {
+   "name": "get_pylabrobot_documentation_material",
+   "module": "lab_automation",
+   "description": "Get the documentation for the material handling section of the PyLabRobot tutorial.",
+   "required": [],
+   "optional": []
+  },
+  {
+   "name": "fetch_supplementary_info_from_doi",
+   "module": "literature",
+   "description": "Fetches supplementary information for a paper given its DOI and saves it to a specified directory.",
+   "required": [
+    "doi"
+   ],
+   "optional": [
+    "output_dir"
+   ]
+  },
+  {
+   "name": "query_arxiv",
+   "module": "literature",
+   "description": "Query arXiv for papers based on the provided search query.",
+   "required": [
+    "query"
+   ],
+   "optional": [
+    "max_papers"
+   ]
+  },
+  {
+   "name": "query_scholar",
+   "module": "literature",
+   "description": "Query Google Scholar for papers based on the provided search query and return the first search result.",
+   "required": [
+    "query"
+   ],
+   "optional": []
+  },
+  {
+   "name": "query_pubmed",
+   "module": "literature",
+   "description": "Query PubMed for papers based on the provided search query.",
+   "required": [
+    "query"
+   ],
+   "optional": [
+    "max_papers",
+    "max_retries"
+   ]
+  },
+  {
+   "name": "search_google",
+   "module": "literature",
+   "description": "Search using Google search and return formatted results.",
+   "required": [
+    "query"
+   ],
+   "optional": [
+    "num_results",
+    "language"
+   ]
+  },
+  {
+   "name": "extract_url_content",
+   "module": "literature",
+   "description": "Extract the text content of a webpage using requests and BeautifulSoup.",
+   "required": [
+    "url"
+   ],
+   "optional": []
+  },
+  {
+   "name": "extract_pdf_content",
+   "module": "literature",
+   "description": "Extract text content from a PDF file.",
+   "required": [
+    "url"
+   ],
+   "optional": []
+  },
+  {
+   "name": "advanced_web_search_claude",
+   "module": "literature",
+   "description": "Initiate an advanced web search by launching a specialized agent to collect relevant information and citations through multiple rounds of web searches for a given query.",
+   "required": [
+    "query"
+   ],
+   "optional": [
+    "max_searches",
+    "max_retries"
+   ]
+  },
+  {
+   "name": "optimize_anaerobic_digestion_process",
+   "module": "microbiology",
+   "description": "Optimize anaerobic digestion process conditions to maximize VFA production or methane yield.",
+   "required": [
+    "waste_characteristics",
+    "operational_parameters"
+   ],
+   "optional": [
+    "target_output",
+    "optimization_method"
+   ]
+  },
+  {
+   "name": "analyze_arsenic_speciation_hplc_icpms",
+   "module": "microbiology",
+   "description": "Analyzes arsenic speciation in liquid samples using HPLC-ICP-MS technique. Returns a research log summarizing analysis steps and results.",
+   "required": [
+    "sample_data"
+   ],
+   "optional": [
+    "sample_name",
+    "calibration_data"
+   ]
+  },
+  {
+   "name": "count_bacterial_colonies",
+   "module": "microbiology",
+   "description": "Count bacterial colonies from an image of agar plate using computer vision techniques.",
+   "required": [
+    "image_path"
+   ],
+   "optional": [
+    "dilution_factor",
+    "plate_area_cm2",
+    "output_dir"
+   ]
+  },
+  {
+   "name": "annotate_bacterial_genome",
+   "module": "microbiology",
+   "description": "Annotate a bacterial genome using Prokka to identify genes, proteins, and functional features.",
+   "required": [
+    "genome_file_path"
+   ],
+   "optional": [
+    "output_dir",
+    "genus",
+    "species",
+    "strain",
+    "prefix"
+   ]
+  },
+  {
+   "name": "enumerate_bacterial_cfu_by_serial_dilution",
+   "module": "microbiology",
+   "description": "Quantify bacterial concentration (CFU/mL) using serial dilutions and spot plating.",
+   "required": [],
+   "optional": [
+    "initial_sample_volume_ml",
+    "estimated_concentration",
+    "dilution_factor",
+    "num_dilutions",
+    "spots_per_dilution",
+    "output_file"
+   ]
+  },
+  {
+   "name": "model_bacterial_growth_dynamics",
+   "module": "microbiology",
+   "description": "Model bacterial population dynamics over time using ordinary differential equations.",
+   "required": [
+    "initial_population",
+    "growth_rate",
+    "clearance_rate",
+    "niche_size"
+   ],
+   "optional": [
+    "simulation_time",
+    "time_step"
+   ]
+  },
+  {
+   "name": "quantify_biofilm_biomass_crystal_violet",
+   "module": "microbiology",
+   "description": "Quantifies biofilm biomass using crystal violet staining assay data and returns a detailed research log.",
+   "required": [
+    "od_values"
+   ],
+   "optional": [
+    "sample_names",
+    "control_index",
+    "save_path"
+   ]
+  },
+  {
+   "name": "segment_and_analyze_microbial_cells",
+   "module": "microbiology",
+   "description": "Perform automated cell segmentation and quantify morphological metrics from fluorescence microscopy images.",
+   "required": [
+    "image_path"
+   ],
+   "optional": [
+    "output_dir",
+    "min_cell_size"
+   ]
+  },
+  {
+   "name": "segment_cells_with_deep_learning",
+   "module": "microbiology",
+   "description": "Perform cell segmentation on fluorescence microscopy images using deep learning with pre-trained models from the Cellpose/Omnipose library.",
+   "required": [
+    "image_path"
+   ],
+   "optional": [
+    "model_type",
+    "diameter",
+    "save_dir"
+   ]
+  },
+  {
+   "name": "simulate_generalized_lotka_volterra_dynamics",
+   "module": "microbiology",
+   "description": "Simulate microbial community dynamics using the Generalized Lotka-Volterra (gLV) model.",
+   "required": [
+    "initial_abundances",
+    "growth_rates",
+    "interaction_matrix",
+    "time_points"
+   ],
+   "optional": [
+    "output_file"
+   ]
+  },
+  {
+   "name": "predict_rna_secondary_structure",
+   "module": "microbiology",
+   "description": "Predict the secondary structure of an RNA molecule using ViennaRNA.",
+   "required": [
+    "rna_sequence"
+   ],
+   "optional": [
+    "output_prefix"
+   ]
+  },
+  {
+   "name": "simulate_microbial_population_dynamics",
+   "module": "microbiology",
+   "description": "Performs stochastic simulation of microbial population dynamics using the Gillespie algorithm.",
+   "required": [
+    "initial_populations",
+    "growth_rates",
+    "clearance_rates",
+    "carrying_capacities"
+   ],
+   "optional": [
+    "max_time",
+    "num_simulations",
+    "time_points"
+   ]
+  },
+  {
+   "name": "annotate_open_reading_frames",
+   "module": "molecular_biology",
+   "description": "Find all Open Reading Frames (ORFs) in a DNA sequence using Biopython, searching both forward and reverse complement strands.",
+   "required": [
+    "sequence",
+    "min_length"
+   ],
+   "optional": [
+    "search_reverse",
+    "filter_subsets"
+   ]
+  },
+  {
+   "name": "annotate_plasmid",
+   "module": "molecular_biology",
+   "description": "Annotate a DNA sequence using pLannotate's command-line interface.",
+   "required": [
+    "sequence"
+   ],
+   "optional": [
+    "is_circular"
+   ]
+  },
+  {
+   "name": "get_gene_coding_sequence",
+   "module": "molecular_biology",
+   "description": "Retrieves the coding sequence(s) of a specified gene from NCBI Entrez.",
+   "required": [
+    "gene_name",
+    "organism"
+   ],
+   "optional": [
+    "email"
+   ]
+  },
+  {
+   "name": "get_plasmid_sequence",
+   "module": "molecular_biology",
+   "description": "Unified function to retrieve plasmid sequences from either Addgene or NCBI. If is_addgene is True or identifier is numeric, uses Addgene. Otherwise searches NCBI using the plasmid name.",
+   "required": [
+    "identifier"
+   ],
+   "optional": [
+    "is_addgene"
+   ]
+  },
+  {
+   "name": "align_sequences",
+   "module": "molecular_biology",
+   "description": "Align short sequences (primers) to a longer sequence, allowing for one mismatch. Checks both forward and reverse complement strands.",
+   "required": [
+    "long_seq",
+    "short_seqs"
+   ],
+   "optional": []
+  },
+  {
+   "name": "pcr_simple",
+   "module": "molecular_biology",
+   "description": "Simulate PCR amplification with given primers and sequence.",
+   "required": [
+    "sequence",
+    "forward_primer",
+    "reverse_primer"
+   ],
+   "optional": [
+    "circular"
+   ]
+  },
+  {
+   "name": "digest_sequence",
+   "module": "molecular_biology",
+   "description": "Simulates restriction enzyme digestion of a DNA sequence and returns the resulting fragments with their properties.",
+   "required": [
+    "dna_sequence",
+    "enzyme_names"
+   ],
+   "optional": [
+    "is_circular"
+   ]
+  },
+  {
+   "name": "find_restriction_sites",
+   "module": "molecular_biology",
+   "description": "Identifies restriction enzyme sites in a given DNA sequence for specified enzymes.",
+   "required": [
+    "dna_sequence",
+    "enzymes"
+   ],
+   "optional": [
+    "is_circular"
+   ]
+  },
+  {
+   "name": "find_restriction_enzymes",
+   "module": "molecular_biology",
+   "description": "Finds common restriction enzyme sites in a DNA sequence and returns their cut positions.",
+   "required": [
+    "sequence"
+   ],
+   "optional": [
+    "is_circular"
+   ]
+  },
+  {
+   "name": "find_sequence_mutations",
+   "module": "molecular_biology",
+   "description": "Compare query sequence against reference sequence to identify mutations.",
+   "required": [
+    "query_sequence",
+    "reference_sequence"
+   ],
+   "optional": [
+    "query_start"
+   ]
+  },
+  {
+   "name": "design_knockout_sgrna",
+   "module": "molecular_biology",
+   "description": "Design sgRNAs for CRISPR knockout by searching pre-computed sgRNA libraries. Returns optimized guide RNAs for targeting a specific gene.",
+   "required": [
+    "gene_name",
+    "data_lake_path"
+   ],
+   "optional": [
+    "species",
+    "num_guides"
+   ]
+  },
+  {
+   "name": "get_oligo_annealing_protocol",
+   "module": "molecular_biology",
+   "description": "Return a standard protocol for annealing oligonucleotides without phosphorylation.",
+   "required": [],
+   "optional": []
+  },
+  {
+   "name": "get_golden_gate_assembly_protocol",
+   "module": "molecular_biology",
+   "description": "Return a customized protocol for Golden Gate assembly based on the number of inserts and specific DNA sequences.",
+   "required": [
+    "enzyme_name",
+    "vector_length"
+   ],
+   "optional": [
+    "num_inserts",
+    "vector_amount_ng",
+    "insert_lengths",
+    "is_library_prep"
+   ]
+  },
+  {
+   "name": "get_bacterial_transformation_protocol",
+   "module": "molecular_biology",
+   "description": "Return a standard protocol for bacterial transformation.",
+   "required": [],
+   "optional": [
+    "antibiotic",
+    "is_repetitive"
+   ]
+  },
+  {
+   "name": "design_primer",
+   "module": "molecular_biology",
+   "description": "Design a single primer within the given sequence window.",
+   "required": [
+    "sequence",
+    "start_pos"
+   ],
+   "optional": [
+    "primer_length",
+    "min_gc",
+    "max_gc",
+    "min_tm",
+    "max_tm",
+    "search_window"
+   ]
+  },
+  {
+   "name": "design_verification_primers",
+   "module": "molecular_biology",
+   "description": "Design Sanger sequencing primers to verify a specific region in a plasmid. First tries to use primers from an existing primer pool. If they cannot fully cover the region, designs additional primers as needed.",
+   "required": [
+    "plasmid_sequence",
+    "target_region"
+   ],
+   "optional": [
+    "existing_primers",
+    "is_circular",
+    "coverage_length",
+    "primer_length",
+    "min_gc",
+    "max_gc",
+    "min_tm",
+    "max_tm"
+   ]
+  },
+  {
+   "name": "design_golden_gate_oligos",
+   "module": "molecular_biology",
+   "description": "Design complementary oligonucleotides with Type IIS restriction enzyme overhangs for Golden Gate assembly based on restriction site analysis of the backbone.",
+   "required": [
+    "backbone_sequence",
+    "insert_sequence",
+    "enzyme_name"
+   ],
+   "optional": [
+    "is_circular"
+   ]
+  },
+  {
+   "name": "golden_gate_assembly",
+   "module": "molecular_biology",
+   "description": "Simulate Golden Gate assembly to predict final construct sequences from backbone and fragment sequences.",
+   "required": [
+    "backbone_sequence",
+    "enzyme_name",
+    "fragments"
+   ],
+   "optional": [
+    "is_circular"
+   ]
+  },
+  {
+   "name": "analyze_aortic_diameter_and_geometry",
+   "module": "pathology",
+   "description": "Analyze aortic diameter and geometry from cardiovascular imaging data to measure aortic root diameter, ascending aorta diameter, and calculate geometric parameters such as tortuosity and dilation indices.",
+   "required": [
+    "image_path"
+   ],
+   "optional": [
+    "output_dir"
+   ]
+  },
+  {
+   "name": "analyze_atp_luminescence_assay",
+   "module": "pathology",
+   "description": "Analyze luminescence-based ATP assay data to determine intracellular ATP concentration.",
+   "required": [
+    "data_file",
+    "standard_curve_file"
+   ],
+   "optional": [
+    "normalization_method",
+    "normalization_data"
+   ]
+  },
+  {
+   "name": "analyze_thrombus_histology",
+   "module": "pathology",
+   "description": "Analyze histological images of thrombus samples stained with H&E to identify and quantify different thrombus components (fresh, cellular lysis, endothelialization, fibroblastic reaction).",
+   "required": [
+    "image_path"
+   ],
+   "optional": [
+    "output_dir"
+   ]
+  },
+  {
+   "name": "analyze_intracellular_calcium_with_rhod2",
+   "module": "pathology",
+   "description": "Analyzes intracellular calcium concentration using Rhod-2 fluorescent indicator from microscopy images.",
+   "required": [
+    "background_image_path",
+    "control_image_path",
+    "sample_image_path"
+   ],
+   "optional": [
+    "output_dir"
+   ]
+  },
+  {
+   "name": "quantify_corneal_nerve_fibers",
+   "module": "pathology",
+   "description": "Quantify the volume/density of immunofluorescence-labeled corneal nerve fibers.",
+   "required": [
+    "image_path",
+    "marker_type"
+   ],
+   "optional": [
+    "output_dir",
+    "threshold_method"
+   ]
+  },
+  {
+   "name": "segment_and_quantify_cells_in_multiplexed_images",
+   "module": "pathology",
+   "description": "Segment cells and quantify protein expression levels from multichannel tissue images.",
+   "required": [
+    "image_path",
+    "markers_list"
+   ],
+   "optional": [
+    "nuclear_channel_index",
+    "output_dir"
+   ]
+  },
+  {
+   "name": "analyze_bone_microct_morphometry",
+   "module": "pathology",
+   "description": "Analyze bone microarchitecture parameters from 3D micro-CT images to calculate bone mineral density, bone volume, trabecular number, thickness, and separation.",
+   "required": [
+    "input_file_path"
+   ],
+   "optional": [
+    "output_dir",
+    "threshold_value"
+   ]
+  },
+  {
+   "name": "run_diffdock_with_smiles",
+   "module": "pharmacology",
+   "description": "Run DiffDock molecular docking using a protein PDB file and a SMILES string for the ligand, executing the process in a Docker container.",
+   "required": [
+    "pdb_path",
+    "smiles_string",
+    "local_output_dir"
+   ],
+   "optional": [
+    "gpu_device",
+    "use_gpu"
+   ]
+  },
+  {
+   "name": "docking_autodock_vina",
+   "module": "pharmacology",
+   "description": "Performs molecular docking using AutoDock Vina to predict binding affinities between small molecules and a receptor protein.",
+   "required": [
+    "smiles_list",
+    "receptor_pdb_file",
+    "box_center",
+    "box_size"
+   ],
+   "optional": [
+    "ncpu"
+   ]
+  },
+  {
+   "name": "run_autosite",
+   "module": "pharmacology",
+   "description": "Runs AutoSite on a PDB file to identify potential binding sites and returns a research log with the results.",
+   "required": [
+    "pdb_file",
+    "output_dir"
+   ],
+   "optional": [
+    "spacing"
+   ]
+  },
+  {
+   "name": "retrieve_topk_repurposing_drugs_from_disease_txgnn",
+   "module": "pharmacology",
+   "description": "Computes TxGNN model predictions for drug repurposing and returns the top predicted drugs with their scores for a given disease.",
+   "required": [
+    "disease_name",
+    "data_lake_path"
+   ],
+   "optional": [
+    "k"
+   ]
+  },
+  {
+   "name": "predict_admet_properties",
+   "module": "pharmacology",
+   "description": "Predicts ADMET (Absorption, Distribution, Metabolism, Excretion, Toxicity) properties for a list of compounds using pretrained models.",
+   "required": [
+    "smiles_list"
+   ],
+   "optional": [
+    "ADMET_model_type"
+   ]
+  },
+  {
+   "name": "predict_binding_affinity_protein_1d_sequence",
+   "module": "pharmacology",
+   "description": "Predicts binding affinity between small molecules and a protein sequence using pre-trained deep learning models.",
+   "required": [
+    "smiles_list",
+    "amino_acid_sequence"
+   ],
+   "optional": [
+    "affinity_model_type"
+   ]
+  },
+  {
+   "name": "analyze_accelerated_stability_of_pharmaceutical_formulations",
+   "module": "pharmacology",
+   "description": "Analyzes the stability of pharmaceutical formulations under accelerated storage conditions.",
+   "required": [
+    "formulations",
+    "storage_conditions",
+    "time_points"
+   ],
+   "optional": []
+  },
+  {
+   "name": "run_3d_chondrogenic_aggregate_assay",
+   "module": "pharmacology",
+   "description": "Generates a detailed protocol for performing a 3D chondrogenic aggregate culture assay to evaluate compounds' effects on chondrogenesis.",
+   "required": [
+    "chondrocyte_cells",
+    "test_compounds"
+   ],
+   "optional": [
+    "culture_duration_days",
+    "measurement_intervals"
+   ]
+  },
+  {
+   "name": "grade_adverse_events_using_vcog_ctcae",
+   "module": "pharmacology",
+   "description": "Grade and monitor adverse events in animal studies using the VCOG-CTCAE standard.",
+   "required": [
+    "clinical_data_file"
+   ],
+   "optional": []
+  },
+  {
+   "name": "analyze_radiolabeled_antibody_biodistribution",
+   "module": "pharmacology",
+   "description": "Analyze biodistribution and pharmacokinetic profile of radiolabeled antibodies.",
+   "required": [
+    "time_points",
+    "tissue_data"
+   ],
+   "optional": []
+  },
+  {
+   "name": "estimate_alpha_particle_radiotherapy_dosimetry",
+   "module": "pharmacology",
+   "description": "Estimate radiation absorbed doses to tumor and normal organs for alpha-particle radiotherapeutics using the Medical Internal Radiation Dose (MIRD) schema.",
+   "required": [
+    "biodistribution_data",
+    "radiation_parameters"
+   ],
+   "optional": [
+    "output_file"
+   ]
+  },
+  {
+   "name": "perform_mwas_cyp2c19_metabolizer_status",
+   "module": "pharmacology",
+   "description": "Perform a Methylome-wide Association Study (MWAS) to identify CpG sites significantly associated with CYP2C19 metabolizer status.",
+   "required": [
+    "methylation_data_path",
+    "metabolizer_status_path"
+   ],
+   "optional": [
+    "covariates_path",
+    "pvalue_threshold",
+    "output_file"
+   ]
+  },
+  {
+   "name": "calculate_physicochemical_properties",
+   "module": "pharmacology",
+   "description": "Calculate key physicochemical properties of a drug candidate molecule.",
+   "required": [
+    "smiles_string"
+   ],
+   "optional": []
+  },
+  {
+   "name": "analyze_xenograft_tumor_growth_inhibition",
+   "module": "pharmacology",
+   "description": "Analyze tumor growth inhibition in xenograft models across different treatment groups.",
+   "required": [
+    "data_path",
+    "time_column",
+    "volume_column",
+    "group_column",
+    "subject_column"
+   ],
+   "optional": [
+    "output_dir"
+   ]
+  },
+  {
+   "name": "analyze_pixel_distribution",
+   "module": "pharmacology",
+   "description": "Analyze western blot or DNA electrophoresis images and return pixel distribution statistics including intensity statistics, percentiles, and brightness distribution. Use this to determine appropriate threshold values for find_roi_from_image.",
+   "required": [
+    "image_path"
+   ],
+   "optional": []
+  },
+  {
+   "name": "find_roi_from_image",
+   "module": "pharmacology",
+   "description": "Find the ROIs (regions of interest) of protein bands from a Western blot or DNA electrophoresis image using threshold-based blob detection. Returns annotated image path and list of ROI coordinates. Use analyze_pixel_distribution first to determine appropriate threshold values. The returned ROI list can be converted to target_bands format for analyze_western_blot.",
+   "required": [
+    "image_path",
+    "lower_threshold",
+    "upper_threshold",
+    "number_of_bands"
+   ],
+   "optional": [
+    "debug"
+   ]
+  },
+  {
+   "name": "analyze_western_blot",
+   "module": "pharmacology",
+   "description": "Performs densitometric analysis of Western blot images to quantify relative protein expression.",
+   "required": [
+    "blot_image_path",
+    "target_bands",
+    "loading_control_band",
+    "antibody_info"
+   ],
+   "optional": [
+    "output_dir"
+   ]
+  },
+  {
+   "name": "query_drug_interactions",
+   "module": "pharmacology",
+   "description": "Query drug-drug interactions from DDInter database to identify potential interactions, mechanisms, and severity levels between specified drugs.",
+   "required": [
+    "drug_names"
+   ],
+   "optional": [
+    "interaction_types",
+    "severity_levels",
+    "data_lake_path"
+   ]
+  },
+  {
+   "name": "check_drug_combination_safety",
+   "module": "pharmacology",
+   "description": "Analyze safety of a drug combination for potential interactions using DDInter database with comprehensive risk assessment and clinical recommendations.",
+   "required": [
+    "drug_list"
+   ],
+   "optional": [
+    "include_mechanisms",
+    "include_management",
+    "data_lake_path"
+   ]
+  },
+  {
+   "name": "analyze_interaction_mechanisms",
+   "module": "pharmacology",
+   "description": "Analyze interaction mechanisms between two specific drugs providing detailed mechanistic insights and clinical significance assessment.",
+   "required": [
+    "drug_pair"
+   ],
+   "optional": [
+    "detailed_analysis",
+    "data_lake_path"
+   ]
+  },
+  {
+   "name": "find_alternative_drugs_ddinter",
+   "module": "pharmacology",
+   "description": "Find alternative drugs that don't interact with contraindicated drugs using DDInter database for safer therapeutic substitutions.",
+   "required": [
+    "target_drug",
+    "contraindicated_drugs"
+   ],
+   "optional": [
+    "therapeutic_class",
+    "data_lake_path"
+   ]
+  },
+  {
+   "name": "query_fda_adverse_events",
+   "module": "pharmacology",
+   "description": "Query FDA adverse event reports for specific drugs from the OpenFDA database to identify potential safety signals, reaction patterns, and regulatory intelligence.",
+   "required": [
+    "drug_name"
+   ],
+   "optional": [
+    "date_range",
+    "severity_filter",
+    "outcome_filter",
+    "limit"
+   ]
+  },
+  {
+   "name": "get_fda_drug_label_info",
+   "module": "pharmacology",
+   "description": "Retrieve FDA drug label information including indications, contraindications, warnings, and dosage information from the OpenFDA database.",
+   "required": [
+    "drug_name"
+   ],
+   "optional": [
+    "sections"
+   ]
+  },
+  {
+   "name": "check_fda_drug_recalls",
+   "module": "pharmacology",
+   "description": "Check for FDA drug recalls and enforcement actions from the OpenFDA database to identify safety concerns and regulatory actions.",
+   "required": [
+    "drug_name"
+   ],
+   "optional": [
+    "classification",
+    "date_range"
+   ]
+  },
+  {
+   "name": "analyze_fda_safety_signals",
+   "module": "pharmacology",
+   "description": "Analyze safety signals across multiple drugs using OpenFDA adverse event data to identify patterns and comparative risk profiles.",
+   "required": [
+    "drug_list"
+   ],
+   "optional": [
+    "comparison_period",
+    "signal_threshold"
+   ]
+  },
+  {
+   "name": "reconstruct_3d_face_from_mri",
+   "module": "physiology",
+   "description": "Generate a 3D model of facial anatomy from MRI scans of the head and neck.",
+   "required": [
+    "mri_file_path"
+   ],
+   "optional": [
+    "output_dir",
+    "subject_id",
+    "threshold_value"
+   ]
+  },
+  {
+   "name": "analyze_abr_waveform_p1_metrics",
+   "module": "physiology",
+   "description": "Extracts P1 amplitude and latency from Auditory Brainstem Response (ABR) waveform data.",
+   "required": [
+    "time_ms",
+    "amplitude_uv"
+   ],
+   "optional": []
+  },
+  {
+   "name": "analyze_ciliary_beat_frequency",
+   "module": "physiology",
+   "description": "Analyze ciliary beat frequency from high-speed video microscopy data using FFT analysis.",
+   "required": [
+    "video_path"
+   ],
+   "optional": [
+    "roi_count",
+    "min_freq",
+    "max_freq",
+    "output_dir"
+   ]
+  },
+  {
+   "name": "analyze_protein_colocalization",
+   "module": "physiology",
+   "description": "Analyze colocalization between two fluorescently labeled proteins in microscopy images.",
+   "required": [
+    "channel1_path",
+    "channel2_path"
+   ],
+   "optional": [
+    "output_dir",
+    "threshold_method"
+   ]
+  },
+  {
+   "name": "perform_cosinor_analysis",
+   "module": "physiology",
+   "description": "Performs cosinor analysis on physiological time series data to characterize circadian rhythms.",
+   "required": [
+    "time_data",
+    "physiological_data"
+   ],
+   "optional": [
+    "period"
+   ]
+  },
+  {
+   "name": "calculate_brain_adc_map",
+   "module": "physiology",
+   "description": "Calculate Apparent Diffusion Coefficient (ADC) map from diffusion-weighted MRI data using monoexponential diffusion model.",
+   "required": [
+    "dwi_file_path",
+    "b_values"
+   ],
+   "optional": [
+    "output_path",
+    "mask_file_path"
+   ]
+  },
+  {
+   "name": "analyze_endolysosomal_calcium_dynamics",
+   "module": "physiology",
+   "description": "Analyze calcium dynamics in endo-lysosomal compartments using ELGA/ELGA1 probe data.",
+   "required": [
+    "time_points",
+    "luminescence_values"
+   ],
+   "optional": [
+    "treatment_time",
+    "cell_type",
+    "treatment_name",
+    "output_file"
+   ]
+  },
+  {
+   "name": "analyze_fatty_acid_composition_by_gc",
+   "module": "physiology",
+   "description": "Analyzes fatty acid composition in tissue samples using gas chromatography data.",
+   "required": [
+    "gc_data_file",
+    "tissue_type",
+    "sample_id"
+   ],
+   "optional": [
+    "output_directory"
+   ]
+  },
+  {
+   "name": "analyze_hemodynamic_data",
+   "module": "physiology",
+   "description": "Analyzes raw blood pressure data to calculate key hemodynamic parameters.",
+   "required": [
+    "pressure_data",
+    "sampling_rate"
+   ],
+   "optional": [
+    "output_file"
+   ]
+  },
+  {
+   "name": "simulate_thyroid_hormone_pharmacokinetics",
+   "module": "physiology",
+   "description": "Simulates the transport and binding of thyroid hormones across different tissue compartments using an ODE-based pharmacokinetic model.",
+   "required": [
+    "parameters",
+    "initial_conditions"
+   ],
+   "optional": [
+    "time_span",
+    "time_points"
+   ]
+  },
+  {
+   "name": "quantify_amyloid_beta_plaques",
+   "module": "physiology",
+   "description": "Analyzes an image to detect and quantify amyloid-beta plaques, returning a detailed analysis log.",
+   "required": [
+    "image_path"
+   ],
+   "optional": [
+    "output_dir",
+    "threshold_method",
+    "min_plaque_size",
+    "manual_threshold"
+   ]
+  },
+  {
+   "name": "search_protocols",
+   "module": "protocols",
+   "description": "Search protocols.io for public protocols matching a keyword.",
+   "required": [
+    "query"
+   ],
+   "optional": []
+  },
+  {
+   "name": "get_protocol_details",
+   "module": "protocols",
+   "description": "Retrieve detailed metadata for a specific protocols.io protocol by ID.",
+   "required": [
+    "protocol_id"
+   ],
+   "optional": [
+    "timeout"
+   ]
+  },
+  {
+   "name": "list_local_protocols",
+   "module": "protocols",
+   "description": "List available protocol files in the local biomni/tool/protocols/ directory. Includes protocols from Addgene and Thermo Fisher Scientific.",
+   "required": [],
+   "optional": [
+    "source"
+   ]
+  },
+  {
+   "name": "read_local_protocol",
+   "module": "protocols",
+   "description": "Read the contents of a local protocol file from biomni/tool/protocols/. Use list_local_protocols() first to find available protocol filenames.",
+   "required": [
+    "filename"
+   ],
+   "optional": [
+    "source"
+   ]
+  },
+  {
+   "name": "run_python_repl",
+   "module": "support_tools",
+   "description": "Executes the provided Python command in the notebook environment and returns the output.",
+   "required": [
+    "command"
+   ],
+   "optional": []
+  },
+  {
+   "name": "read_function_source_code",
+   "module": "support_tools",
+   "description": "Read the source code of a function from any module path.",
+   "required": [
+    "function_name"
+   ],
+   "optional": []
+  },
+  {
+   "name": "download_synapse_data",
+   "module": "support_tools",
+   "description": "Download data from Synapse using entity IDs. Requires SYNAPSE_AUTH_TOKEN environment variable for authentication. CRITICAL: Always specify entity_type parameter based on what you're downloading (file, dataset, folder, project). Check user hints like 'files' or search results to determine correct type. Multiple IDs only work with entity_type='file'. Recursive only works with entity_type='folder'.",
+   "required": [
+    "entity_ids"
+   ],
+   "optional": [
+    "download_location",
+    "follow_link",
+    "recursive",
+    "timeout",
+    "entity_type"
+   ]
+  },
+  {
+   "name": "engineer_bacterial_genome_for_therapeutic_delivery",
+   "module": "synthetic_biology",
+   "description": "Engineer a bacterial genome by integrating therapeutic genetic parts for therapeutic delivery.",
+   "required": [
+    "bacterial_genome_file",
+    "genetic_parts"
+   ],
+   "optional": []
+  },
+  {
+   "name": "analyze_bacterial_growth_rate",
+   "module": "synthetic_biology",
+   "description": "Analyze bacterial growth data and extract growth parameters from OD600 measurements.",
+   "required": [
+    "time_points",
+    "od_measurements"
+   ],
+   "optional": [
+    "strain_name",
+    "output_dir"
+   ]
+  },
+  {
+   "name": "analyze_barcode_sequencing_data",
+   "module": "synthetic_biology",
+   "description": "Analyze sequencing data to extract, quantify and determine lineage relationships of barcodes.",
+   "required": [
+    "input_file"
+   ],
+   "optional": [
+    "barcode_pattern",
+    "flanking_seq_5prime",
+    "flanking_seq_3prime",
+    "min_count",
+    "output_dir"
+   ]
+  },
+  {
+   "name": "analyze_bifurcation_diagram",
+   "module": "synthetic_biology",
+   "description": "Performs bifurcation analysis on a dynamical system and generates a bifurcation diagram.",
+   "required": [
+    "time_series_data",
+    "parameter_values"
+   ],
+   "optional": [
+    "system_name",
+    "output_dir"
+   ]
+  },
+  {
+   "name": "create_biochemical_network_sbml_model",
+   "module": "synthetic_biology",
+   "description": "Generate a mathematical model of a biochemical network in SBML format.",
+   "required": [
+    "reaction_network",
+    "kinetic_parameters"
+   ],
+   "optional": [
+    "output_file"
+   ]
+  },
+  {
+   "name": "optimize_codons_for_heterologous_expression",
+   "module": "synthetic_biology",
+   "description": "Analyzes and optimizes a DNA/RNA sequence for improved expression in a heterologous host organism.",
+   "required": [
+    "target_sequence",
+    "host_codon_usage"
+   ],
+   "optional": []
+  },
+  {
+   "name": "simulate_gene_circuit_with_growth_feedback",
+   "module": "synthetic_biology",
+   "description": "Simulate gene regulatory circuit dynamics with growth feedback.",
+   "required": [
+    "circuit_topology",
+    "kinetic_params",
+    "growth_params"
+   ],
+   "optional": [
+    "simulation_time",
+    "time_points"
+   ]
+  },
+  {
+   "name": "identify_fas_functional_domains",
+   "module": "synthetic_biology",
+   "description": "Identifies functional domains within a Fatty Acid Synthase (FAS) sequence and predicts their roles.",
+   "required": [
+    "sequence"
+   ],
+   "optional": [
+    "sequence_type",
+    "output_file"
+   ]
+  },
+  {
+   "name": "perform_flux_balance_analysis",
+   "module": "systems_biology",
+   "description": "Perform Flux Balance Analysis (FBA) on a genome-scale metabolic network model and return a research log of the process and results.",
+   "required": [
+    "model_file"
+   ],
+   "optional": [
+    "constraints",
+    "objective_reaction",
+    "output_file"
+   ]
+  },
+  {
+   "name": "model_protein_dimerization_network",
+   "module": "systems_biology",
+   "description": "Model protein dimerization networks to find equilibrium concentrations of dimers.",
+   "required": [
+    "monomer_concentrations",
+    "dimerization_affinities",
+    "network_topology"
+   ],
+   "optional": []
+  },
+  {
+   "name": "simulate_metabolic_network_perturbation",
+   "module": "systems_biology",
+   "description": "Construct and simulate kinetic models of metabolic networks and analyze their responses to perturbations.",
+   "required": [
+    "model_file",
+    "initial_concentrations",
+    "perturbation_params"
+   ],
+   "optional": [
+    "simulation_time",
+    "time_points"
+   ]
+  },
+  {
+   "name": "simulate_protein_signaling_network",
+   "module": "systems_biology",
+   "description": "Simulate protein signaling network dynamics using ODE-based logic modeling with normalized Hill functions.",
+   "required": [
+    "network_structure",
+    "reaction_params",
+    "species_params"
+   ],
+   "optional": [
+    "simulation_time",
+    "time_points"
+   ]
+  },
+  {
+   "name": "compare_protein_structures",
+   "module": "systems_biology",
+   "description": "Compares two protein structures to identify structural differences and conformational changes.",
+   "required": [
+    "pdb_file1",
+    "pdb_file2"
+   ],
+   "optional": [
+    "chain_id1",
+    "chain_id2",
+    "output_prefix"
+   ]
+  },
+  {
+   "name": "simulate_renin_angiotensin_system_dynamics",
+   "module": "systems_biology",
+   "description": "Simulate the time-dependent concentrations of renin-angiotensin system (RAS) components.",
+   "required": [
+    "initial_concentrations",
+    "rate_constants",
+    "feedback_params"
+   ],
+   "optional": [
+    "simulation_time",
+    "time_points"
+   ]
+  },
+  {
+   "name": "query_chatnt",
+   "module": "systems_biology",
+   "description": "Answer functions and properties questions for DNA sequences",
+   "required": [
+    "question",
+    "sequence"
+   ],
+   "optional": [
+    "device"
+   ]
+  }
+ ]
+}

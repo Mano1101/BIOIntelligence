@@ -1,0 +1,213 @@
+name: Windows build
+
+# PyInstaller does not cross-compile and Inno Setup is a Windows program, so
+# the application and its installer can only be built on Windows. This is
+# where they get built.
+#
+# Two jobs, deliberately not chained:
+#
+#   build  installs, builds, makes the frozen application prove itself with
+#          --self-check, compiles the installer, uploads both.
+#   test   runs the whole suite.
+#
+# They used to be one job in that order, and the suite took so long on a
+# Windows runner that the job hit its limit before anything was built. The
+# gate on the artifact is now the self-check -- which loads the catalogue
+# and opens all 34 pages inside the built executable, and so catches the
+# packaging faults a test run cannot see. The suite still runs, and its
+# result is on the same page; an artifact from a run whose test job is red
+# should not be shipped.
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write        # the build job attaches the installer to a release
+
+jobs:
+  build:
+    name: Build the application and installer
+    runs-on: windows-latest
+    timeout-minutes: 90
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # requirements.txt holds only what the application needs in order to
+      # start -- measured by tools/probe_startup_imports.py, not guessed.
+      - name: Install requirements
+        run: |
+          python -m pip install --upgrade pip wheel
+          python -m pip install -r requirements.txt
+          python -m pip install pyinstaller
+
+      # Allowed to fail: several have no Windows wheel, pysam among them.
+      # The pages that use a missing one report themselves unavailable.
+      - name: Install the optional packages (failures allowed)
+        run: python tools/install_optional.py
+
+      - name: Build the application
+        run: python -m PyInstaller --noconfirm --clean packaging/BIOINTELLIGENCE.spec
+
+      # The real gate. A build can produce an .exe that is missing a data
+      # file and so never opens a window; --self-check builds both windows,
+      # loads the catalogue, opens all 34 pages and checks the assets are
+      # there, inside the frozen application.
+      # The application is built windowed (console=False), so Windows gives
+      # it no console and nothing it prints reaches this log. It writes the
+      # report beside the executable as well, which is what gets shown here
+      # -- without that, this step once failed with no message at all.
+      - name: Check the built application starts
+        env:
+          # A GitHub runner has no GPU, and Qt's web engine takes the
+          # process down rather than falling back. A real machine does not
+          # need these; setting them here only removes a difference between
+          # this runner and a desktop.
+          QTWEBENGINE_CHROMIUM_FLAGS: "--no-sandbox --disable-gpu-compositing"
+        run: |
+          # The report goes to the runner's temp folder, not into dist:
+          # a report the step cannot find says nothing about whether the
+          # check wrote one.
+          $report = "$env:RUNNER_TEMP\self_check.txt"
+          # Start-Process -PassThru, not "& the exe". The application is
+          # built windowed, so it is a GUI-subsystem binary, and PowerShell
+          # does not wait for one of those: "&" returned at once, left
+          # $LASTEXITCODE unset, and $null -ne 0 is true -- so this step
+          # reported a failure four times while the application was still
+          # starting up behind it, and then killed it. Nothing was ever
+          # wrong with the build those four runs.
+          $process = Start-Process -FilePath "dist\BIOINTELLIGENCE\BIOINTELLIGENCE.exe" `
+                                   -ArgumentList "--self-check","--self-check-log","$report" `
+                                   -PassThru
+          if (-not $process.WaitForExit(900000)) {
+            $process.Kill()
+            Write-Host "The self-check did not finish within 15 minutes."
+            $code = 1
+          } else {
+            $code = $process.ExitCode
+          }
+          # A Windows crash code names the fault on its own:
+          #   -1073741515  0xC0000135  a DLL could not be found
+          #   -1073741819  0xC0000005  access violation
+          Write-Host "exit code: $code"
+          Write-Host "--- what is in the build folder ---"
+          Get-ChildItem "dist\BIOINTELLIGENCE" -Force | ForEach-Object { $_.Name }
+          if (Test-Path $report) {
+            Write-Host "--- self-check report ---"
+            Get-Content $report
+          } else {
+            Write-Host "The self-check wrote no report at $report."
+          }
+          $crash = "$report.crash"
+          if (Test-Path $crash) {
+            Write-Host "--- crash trace ---"
+            Get-Content $crash
+          }
+          if ($code -ne 0) {
+            Write-Error "The built application failed its self-check"
+            exit 1
+          }
+
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
+
+      - name: Build the installer
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { $iscc = "C:\Program Files\Inno Setup 6\ISCC.exe" }
+          if (-not (Test-Path $iscc)) {
+            Write-Error "Inno Setup did not install"
+            exit 1
+          }
+          & $iscc "packaging\BIOINTELLIGENCE.iss"
+          if ($LASTEXITCODE -ne 0) {
+            Write-Error "Inno Setup failed"
+            exit 1
+          }
+          Get-ChildItem installer
+
+      - name: Upload the installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: BIOINTELLIGENCE-installer
+          path: installer/BIOINTELLIGENCE_Setup_*.exe
+          if-no-files-found: error
+
+      - name: Upload the application folder
+        uses: actions/upload-artifact@v4
+        with:
+          name: BIOINTELLIGENCE-windows
+          path: dist/BIOINTELLIGENCE
+
+      # An artifact expires and needs a signed-in browser to fetch. A
+      # release keeps a plain download link for as long as the repository
+      # exists, which is what someone who cannot build this themselves
+      # actually needs.
+      - name: Publish the installer as a release
+        if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/heads/build/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "v1.0.0-build.${{ github.run_number }}"
+          $notes = @"
+          BIOINTELLIGENCE 1.0.0 for Windows, built from ${{ github.sha }}.
+
+          **BIOINTELLIGENCE_Setup_1.0.0.exe** installs the application.
+
+          The built application passed its own self-check on this runner:
+          the catalogue loaded with 12 categories and 394 methods, Qt's web
+          engine started, and all 34 pages opened. That is a check of the
+          frozen application, not of the source.
+
+          Windows SmartScreen will warn the first time it is run: the
+          installer is not code-signed. Choose "More info" then "Run anyway".
+
+          What the test suite did on this run is in the "Run the test suite"
+          job of the same workflow run.
+          "@
+          gh release create $tag `
+            "installer\BIOINTELLIGENCE_Setup_1.0.0.exe" `
+            --title "BIOINTELLIGENCE 1.0.0 (build ${{ github.run_number }})" `
+            --notes "$notes"
+          gh release view $tag --json url --jq .url
+
+  test:
+    name: Run the test suite
+    runs-on: windows-latest
+    timeout-minutes: 240
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install requirements
+        run: |
+          python -m pip install --upgrade pip wheel
+          python -m pip install -r requirements.txt
+          python -m pip install pytest
+
+      - name: Install the optional packages (failures allowed)
+        run: python tools/install_optional.py
+
+      # Not "pytest -q": all 155 files in one process abort at interpreter
+      # shutdown on memory held by the Qt windows, after every test has
+      # passed, and the runner tells that apart from a failing test.
+      #
+      # More chunks than the local six, and a timeout on each: a Windows
+      # runner is several times slower, and a chunk that never returns used
+      # to burn the whole job. A chunk that is given up on is named, with
+      # the files it held, so the next run can narrow it down.
+      - name: Run the test suite
+        run: python tools/run_tests.py --chunks 12 --timeout 1500

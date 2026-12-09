@@ -1,0 +1,24 @@
+/* BIOINTELLIGENCE theme: ui_polish.qss
+ *
+ * This file is the application's stylesheet. Edit it and restart the
+ * application to see the change -- no Python, no rebuild. It is ordinary
+ * Qt Style Sheet syntax, which is CSS with Qt's widget names, so Qt
+ * Designer's stylesheet editor will open it too.
+ *
+ * If this file is deleted or cannot be parsed, the application falls back
+ * to the stylesheet built into widgets.py and carries on, so a mistake
+ * here cannot stop the program starting.
+ *
+ * To start again from the shipped version: python tools/export_theme.py
+ */
+
+/* Shared readability layer: consistent spacing, clear controls and tables. */
+QPushButton { min-height: 32px; padding: 7px 11px; }
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox { min-height: 30px; padding: 4px 7px; }
+QGroupBox { margin-top: 16px; padding: 12px 10px 10px 10px; }
+QGroupBox::title { padding: 0 6px; }
+QTabBar::tab { min-height: 27px; padding: 7px 13px; margin-right: 2px; }
+QHeaderView::section { padding: 7px 8px; min-height: 24px; }
+QTableWidget, QTableView { selection-background-color: #d8effb; }
+QScrollArea#moduleScrollArea { border: none; background: transparent; }
+QSplitter::handle { margin: 2px; }

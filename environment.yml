@@ -1,0 +1,54 @@
+# Conda environment for BIOINTELLIGENCE.
+#
+# Conda is offered because several of the scientific dependencies -- OpenMM,
+# RDKit, Open Babel, pysam, PDBFixer -- are far easier to install from
+# conda-forge than from PyPI, particularly on Windows. Everything else comes
+# from pip, and the pip list below is the same one as requirements.txt.
+# tests/test_requirements.py checks that this file covers every import.
+#
+# Create with:  conda env create -f environment.yml
+#               conda activate biointelligence
+
+name: biointelligence
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  # Easier from conda-forge than from PyPI, especially on Windows.
+  - openmm
+  - rdkit
+  - openbabel
+  - pysam
+  - pdbfixer
+  - pip:
+      - PySide6
+      - matplotlib
+      - numpy
+      - pandas
+      - scipy
+      - statsmodels
+      - scikit-learn
+      - networkx
+      - biopython
+      - biotite
+      - mdtraj
+      - ViennaRNA
+      - pillow
+      - scikit-image
+      - tifffile
+      - opencv-python
+      - anndata
+      - scanpy
+      - pydeseq2
+      - h5py
+      - cellxgene-census
+      - tiledbsoma
+      - pyteomics
+      - psims
+      - flowkit
+      - python-libsbml
+      - requests
+      - openpyxl
+      - psutil
+      - openai

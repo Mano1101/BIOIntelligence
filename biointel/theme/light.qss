@@ -1,0 +1,114 @@
+/* BIOINTELLIGENCE theme: light.qss
+ *
+ * This file is the application's stylesheet. Edit it and restart the
+ * application to see the change -- no Python, no rebuild. It is ordinary
+ * Qt Style Sheet syntax, which is CSS with Qt's widget names, so Qt
+ * Designer's stylesheet editor will open it too.
+ *
+ * If this file is deleted or cannot be parsed, the application falls back
+ * to the stylesheet built into widgets.py and carries on, so a mistake
+ * here cannot stop the program starting.
+ *
+ * To start again from the shipped version: python tools/export_theme.py
+ */
+
+QWidget { font-family: "Segoe UI Variable Text", "Segoe UI", Inter, "Noto Sans", "DejaVu Sans", system-ui, sans-serif; font-size: 13px; }
+QFrame#card { background: #f5f9fc; border: 1px solid #ccd9e4; border-radius: 10px; }
+QLabel#cardTitle { font-size: 14px; font-weight: bold; color: #0b6e8a; }
+QLabel#cardBody { color: #35505f; }
+QLabel#h1 { font-size: 20px; font-weight: bold; }
+QLabel#h2 { font-size: 15px; font-weight: bold; color: #0b6e8a; }
+QLabel#hint { color: #5d7385; font-size: 11px; }
+QListWidget#nav { background: #eef4f9; border: none; outline: 0; font-size: 13px; }
+QListWidget#nav::item { padding: 11px 14px; border-left: 3px solid transparent; }
+QListWidget#nav::item:selected { background: white; border-left: 3px solid #0b9fc4;
+                                 color: #0b6e8a; font-weight: bold; }
+QPushButton { border: 1px solid #b9c9d6; border-radius: 6px; padding: 7px 14px; }
+QPushButton#primary { background: #0b9fc4; color: white; font-weight: bold; border: none;
+                      padding: 9px 16px; }
+QPushButton#primary:hover { background: #0ab2da; }
+QPushButton#primary:disabled { background: #a8c6d1; }
+QTabBar::tab { padding: 7px 15px; }
+
+/* ---- Home page and header (0.6.0 shell) ---------------------------- */
+QFrame#header { background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #072033, stop:0.55 #0d3d5e, stop:1 #12506f);
+                border-bottom: 1px solid #c9d8e4; }
+QLabel#headerTag { color: #a9d4ee; font-size: 10px; letter-spacing: 2px; }
+QLabel#pill { background: #1d79c4; color: #ffffff; font-weight: bold;
+              border-radius: 13px; padding: 5px 15px; }
+QPushButton#headerBtn { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25);
+                        border-radius: 17px; color: #ffffff; font-size: 15px; padding: 0; }
+QPushButton#headerBtn:hover { background: rgba(255,255,255,0.26); }
+QWidget#sidebar { background: #ffffff; border-right: 1px solid #dde6ee; }
+QLabel#navHeader { color: #7b8ea0; font-size: 10px; font-weight: bold; letter-spacing: 1px;
+                   padding: 10px 14px 4px 14px; }
+QListWidget#recent { background: #ffffff; border: none; outline: 0; font-size: 13px; }
+QListWidget#recent::item { padding: 5px 10px; color: #4a5c6c; }
+QListWidget#recent::item:hover { background: #eef5fb; color: #1d79c4; }
+QLabel#hero { font-size: 23px; color: #12324a; }
+QFrame#chip { background: #ffffff; border: 1px solid #dbe5ee; border-radius: 10px; }
+QFrame#sep { color: #dbe5ee; }
+QFrame#group { background: #ffffff; border: 1px solid #e0e8ef; border-radius: 10px; }
+QLabel#groupTitle { font-size: 14px; font-weight: bold; color: #15567f; }
+QFrame#card { background: #f7fafd; border: 1px solid #e3eaf1; border-radius: 10px; }
+QFrame#card:hover { border: 1px solid #1d79c4; background: #eef6fd; }
+QFrame#card[sel="1"] { border: 2px solid #1d79c4; background: #eaf4fd; }
+QLabel#cardTitle { font-size: 12px; font-weight: bold; color: #244057; }
+QFrame#detail { background: #ffffff; border-left: 1px solid #e0e8ef; }
+QLabel#detailTitle { font-size: 17px; font-weight: bold; color: #15567f; }
+QLabel#detailSection { font-size: 12px; font-weight: bold; color: #2b6c97;
+                       border-top: 1px solid #e3eaf1; padding-top: 8px; }
+
+QFrame#header { background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 #05182a, stop:0.42 #0b3351, stop:1 #10567c); }
+QLabel#headerTag { color: #a9d4ee; font-size: 10px; letter-spacing: 2.4px; font-weight: bold; }
+QLabel#headerTag2 { color: #6fb8e0; font-size: 9px; letter-spacing: 2.6px; }
+QFrame#headerDiv { color: rgba(255,255,255,0.28); }
+QTreeWidget#nav { background: #ffffff; border: none; outline: 0; font-size: 13px; }
+QTreeWidget#nav::item { padding: 7px 8px; color: #3c5468; border-radius: 8px; }
+QTreeWidget#nav::item:hover { background: #eef5fb; }
+QTreeWidget#nav::item:selected { background: #1d79c4; color: #ffffff; font-weight: bold; }
+QFrame#detailStrip { background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                     stop:0 #0d3d5e, stop:1 #1d79c4); border-radius: 9px; }
+QLabel#detailTitle { font-size: 15px; font-weight: bold; color: #ffffff; }
+QPushButton#infoBtn { background: rgba(255,255,255,0.18); border: none; border-radius: 13px; }
+QPushButton#infoBtn:hover { background: rgba(255,255,255,0.32); }
+QLabel#cardPic { background: #0e2235; border-radius: 7px; }
+QWidget { background-color: transparent; }
+QScrollArea { background: #f1f5f9; }
+QStackedWidget { background: #f1f5f9; }
+/* Styled in the dark sheet only until the parity test caught it. */
+QStatusBar { background: #eef4f8; color: #44606f; }
+
+/* Nothing below may be left to the palette. A new top-level window on a
+   system in dark mode is handed the platform's dark palette, and any
+   widget this sheet does not colour explicitly paints with it -- which is
+   how the database dialog came out black inside a light application. */
+QDialog { background: #ffffff; color: #12232e; }
+QDialog QLabel, QMessageBox QLabel, QWidget QLabel { color: #12232e; }
+QLabel:disabled, QCheckBox:disabled, QRadioButton:disabled { color: #8a9ba6; }
+QGroupBox {
+    background: #f7fafc; border: 1px solid #ccd9e4; border-radius: 8px;
+    margin-top: 14px; padding: 10px 8px 8px 8px; color: #12232e;
+}
+QGroupBox::title {
+    subcontrol-origin: margin; subcontrol-position: top left;
+    left: 10px; padding: 0 5px; color: #0f6f8c; font-weight: bold;
+}
+QCheckBox, QRadioButton { color: #12232e; spacing: 7px; }
+QCheckBox::indicator, QRadioButton::indicator { width: 15px; height: 15px; }
+QCheckBox::indicator:unchecked, QRadioButton::indicator:unchecked {
+    border: 1px solid #9bb0c0; background: #ffffff;
+}
+QCheckBox::indicator:checked, QRadioButton::indicator:checked {
+    border: 1px solid #0f6f8c; background: #0f6f8c;
+}
+QRadioButton::indicator { border-radius: 8px; }
+QDialogButtonBox QPushButton { min-width: 88px; }
+QScrollArea, QScrollArea > QWidget > QWidget { background: transparent; }
+QSplitter::handle { background: #dbe6ee; }
+QTabWidget::pane { border: 1px solid #ccd9e4; background: #ffffff; }
+QTabBar::tab { background: #eef4f8; color: #12232e; padding: 6px 12px;
+               border: 1px solid #ccd9e4; border-bottom: none; }
+QTabBar::tab:selected { background: #ffffff; color: #0f6f8c; font-weight: bold; }

@@ -1,0 +1,1583 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BIOINTELLIGENCE page: Overview
+
+     Open this in Qt Designer, change it, save it, and restart the
+     application. Wording, tooltips, fonts, colours, per-widget
+     stylesheets, sizes, tab titles and layout spacing are read back.
+
+     Adding, deleting or moving widgets is not read back: the Python
+     code holds the controls and their connections, so a control
+     removed here would still exist in the running page, and a new
+     one dragged in would have nothing wired to it. The application
+     lists anything it could not apply under Help -> Interface files.
+
+     Delete this file to go back to the shipped layout.
+-->
+<ui version="4.0">
+ <class />
+ <widget class="Content" name="Content">
+  <property name="font">
+   <font>
+    <family>Segoe UI Variable Text</family>
+    <bold>false</bold>
+    <italic>false</italic>
+   </font>
+  </property>
+  <layout class="QVBoxLayout" name="Content.QVBoxLayout1">
+   <property name="spacing">
+    <number>0</number>
+   </property>
+   <property name="leftMargin">
+    <number>0</number>
+   </property>
+   <property name="topMargin">
+    <number>0</number>
+   </property>
+   <property name="rightMargin">
+    <number>0</number>
+   </property>
+   <property name="bottomMargin">
+    <number>0</number>
+   </property>
+   <item>
+    <widget class="QScrollArea" name="Content.QScrollArea1">
+     <property name="styleSheet">
+      <string>QScrollArea{background:transparent;border:none;}QScrollArea &gt; QWidget &gt; QWidget{background:transparent;}</string>
+     </property>
+     <property name="font">
+      <font>
+       <family>Segoe UI Variable Text</family>
+       <bold>false</bold>
+       <italic>false</italic>
+      </font>
+     </property>
+     <widget class="QWidget" name="Content.QScrollArea1.QWidget1">
+      <property name="font">
+       <font>
+        <family>Segoe UI Variable Text</family>
+        <bold>false</bold>
+        <italic>false</italic>
+       </font>
+      </property>
+      <layout class="QVBoxLayout" name="Content.QScrollArea1.QWidget1.QVBoxLayout1">
+       <property name="spacing">
+        <number>0</number>
+       </property>
+       <property name="leftMargin">
+        <number>18</number>
+       </property>
+       <property name="topMargin">
+        <number>12</number>
+       </property>
+       <property name="rightMargin">
+        <number>16</number>
+       </property>
+       <property name="bottomMargin">
+        <number>10</number>
+       </property>
+       <item>
+        <widget class="QWidget" name="Content.QScrollArea1.QWidget1.QWidget1">
+         <property name="font">
+          <font>
+           <family>Segoe UI Variable Text</family>
+           <bold>false</bold>
+           <italic>false</italic>
+          </font>
+         </property>
+         <layout class="QHBoxLayout" name="Content.QScrollArea1.QWidget1.QWidget1.QHBoxLayout1">
+          <property name="spacing">
+           <number>0</number>
+          </property>
+          <property name="leftMargin">
+           <number>0</number>
+          </property>
+          <property name="topMargin">
+           <number>0</number>
+          </property>
+          <property name="rightMargin">
+           <number>3</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
+          <item>
+           <layout class="QVBoxLayout" name="Content.QScrollArea1.QWidget1.QWidget1.QHBoxLayout1.QVBoxLayout1">
+            <property name="spacing">
+             <number>0</number>
+            </property>
+            <property name="leftMargin">
+             <number>0</number>
+            </property>
+            <property name="topMargin">
+             <number>0</number>
+            </property>
+            <property name="rightMargin">
+             <number>0</number>
+            </property>
+            <property name="bottomMargin">
+             <number>0</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="Content.QScrollArea1.QWidget1.QWidget1.QLabel1">
+              <property name="text">
+               <string>&lt;span style="color:#1f7ae0;"&gt;RESEARCH COMMAND CENTER&lt;/span&gt;&lt;span style="color:#0a1230;"&gt;&amp;nbsp;&amp;nbsp;/&amp;nbsp;&amp;nbsp;OVERVIEW&lt;/span&gt;</string>
+              </property>
+              <property name="styleSheet">
+               <string>background:transparent; font-size:13px; font-weight:600;</string>
+              </property>
+              <property name="font">
+               <font>
+                <family>Segoe UI Variable Text</family>
+                <bold>true</bold>
+                <italic>false</italic>
+               </font>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="Content.QScrollArea1.QWidget1.QWidget1.QLabel2">
+              <property name="text">
+               <string>Welcome back, researcher</string>
+              </property>
+              <property name="styleSheet">
+               <string>color:#0a1230; background:transparent; font-size:30px; font-weight:700;</string>
+              </property>
+              <property name="font">
+               <font>
+                <family>Segoe UI Variable Text</family>
+                <bold>true</bold>
+                <italic>false</italic>
+               </font>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="Content.QScrollArea1.QWidget1.QWidget1.QLabel3">
+              <property name="text">
+               <string>Explore molecular systems, interrogate expression data, and launch new analyses.</string>
+              </property>
+              <property name="styleSheet">
+               <string>color:#16213a; background:transparent; font-size:14px; font-weight:400;</string>
+              </property>
+              <property name="font">
+               <font>
+                <family>Segoe UI Variable Text</family>
+                <bold>false</bold>
+                <italic>false</italic>
+               </font>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="Content.QScrollArea1.QWidget1.QWidget1.QHBoxLayout1.QHBoxLayout1">
+            <property name="spacing">
+             <number>14</number>
+            </property>
+            <property name="leftMargin">
+             <number>0</number>
+            </property>
+            <property name="topMargin">
+             <number>0</number>
+            </property>
+            <property name="rightMargin">
+             <number>0</number>
+            </property>
+            <property name="bottomMargin">
+             <number>0</number>
+            </property>
+            <item>
+             <widget class="StatChip" name="Content.QScrollArea1.QWidget1.QWidget1.StatChip1">
+              <property name="minimumHeight">
+               <number>58</number>
+              </property>
+              <property name="minimumWidth">
+               <number>124</number>
+              </property>
+              <property name="maximumHeight">
+               <number>58</number>
+              </property>
+              <property name="maximumWidth">
+               <number>124</number>
+              </property>
+              <property name="font">
+               <font>
+                <family>Segoe UI Variable Text</family>
+                <bold>false</bold>
+                <italic>false</italic>
+               </font>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="StatChip" name="Content.QScrollArea1.QWidget1.QWidget1.StatChip2">
+              <property name="minimumHeight">
+               <number>58</number>
+              </property>
+              <property name="minimumWidth">
+               <number>126</number>
+              </property>
+              <property name="maximumHeight">
+               <number>58</number>
+              </property>
+              <property name="maximumWidth">
+               <number>126</number>
+              </property>
+              <property name="font">
+               <font>
+                <family>Segoe UI Variable Text</family>
+                <bold>false</bold>
+                <italic>false</italic>
+               </font>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="StatChip" name="Content.QScrollArea1.QWidget1.QWidget1.StatChip3">
+              <property name="minimumHeight">
+               <number>58</number>
+              </property>
+              <property name="minimumWidth">
+               <number>138</number>
+              </property>
+              <property name="maximumHeight">
+               <number>58</number>
+              </property>
+              <property name="maximumWidth">
+               <number>138</number>
+              </property>
+              <property name="font">
+               <font>
+                <family>Segoe UI Variable Text</family>
+                <bold>false</bold>
+                <italic>false</italic>
+               </font>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <layout class="QGridLayout" name="Content.QScrollArea1.QWidget1.QVBoxLayout1.QGridLayout1">
+         <property name="spacing">
+          <number>0</number>
+         </property>
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>0</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+         <item>
+          <widget class="CategoryCard" name="Content.QScrollArea1.QWidget1.CategoryCard1">
+           <property name="minimumHeight">
+            <number>190</number>
+           </property>
+           <property name="minimumWidth">
+            <number>336</number>
+           </property>
+           <property name="maximumHeight">
+            <number>190</number>
+           </property>
+           <property name="font">
+            <font>
+             <family>Segoe UI Variable Text</family>
+             <bold>false</bold>
+             <italic>false</italic>
+            </font>
+           </property>
+           <layout class="QVBoxLayout" name="Content.QScrollArea1.QWidget1.CategoryCard1.QVBoxLayout1">
+            <property name="spacing">
+             <number>0</number>
+            </property>
+            <property name="leftMargin">
+             <number>13</number>
+            </property>
+            <property name="topMargin">
+             <number>11</number>
+            </property>
+            <property name="rightMargin">
+             <number>13</number>
+            </property>
+            <property name="bottomMargin">
+             <number>11</number>
+            </property>
+            <item>
+             <layout class="QHBoxLayout" name="Content.QScrollArea1.QWidget1.CategoryCard1.QVBoxLayout1.QHBoxLayout1">
+              <property name="spacing">
+               <number>10</number>
+              </property>
+              <property name="leftMargin">
+               <number>0</number>
+              </property>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <item>
+               <widget class="Icon" name="Content.QScrollArea1.QWidget1.CategoryCard1.Icon1">
+                <property name="minimumHeight">
+                 <number>24</number>
+                </property>
+                <property name="minimumWidth">
+                 <number>24</number>
+                </property>
+                <property name="maximumHeight">
+                 <number>24</number>
+                </property>
+                <property name="maximumWidth">
+                 <number>24</number>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>false</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="Content.QScrollArea1.QWidget1.CategoryCard1.QLabel1">
+                <property name="text">
+                 <string>Molecular Analysis</string>
+                </property>
+                <property name="styleSheet">
+                 <string>color:#0a1230; background:transparent; font-size:18px; font-weight:700;</string>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>true</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="Content.QScrollArea1.QWidget1.CategoryCard1.QLabel2">
+                <property name="text">
+                 <string>09 MODULES</string>
+                </property>
+                <property name="styleSheet">
+                 <string>color:#0a1230; background:transparent; font-size:12px; font-weight:600;</string>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>true</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="Icon" name="Content.QScrollArea1.QWidget1.CategoryCard1.Icon2">
+                <property name="minimumHeight">
+                 <number>12</number>
+                </property>
+                <property name="minimumWidth">
+                 <number>12</number>
+                </property>
+                <property name="maximumHeight">
+                 <number>12</number>
+                </property>
+                <property name="maximumWidth">
+                 <number>12</number>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>false</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QWidget" name="Content.QScrollArea1.QWidget1.CategoryCard1.QWidget1">
+              <property name="styleSheet">
+               <string>background: rgba(180,200,215,110);</string>
+              </property>
+              <property name="minimumHeight">
+               <number>1</number>
+              </property>
+              <property name="maximumHeight">
+               <number>1</number>
+              </property>
+              <property name="font">
+               <font>
+                <family>Segoe UI Variable Text</family>
+                <bold>false</bold>
+                <italic>false</italic>
+               </font>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="Content.QScrollArea1.QWidget1.CategoryCard1.QVBoxLayout1.QHBoxLayout2">
+              <property name="spacing">
+               <number>11</number>
+              </property>
+              <property name="leftMargin">
+               <number>0</number>
+              </property>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <item>
+               <widget class="ModuleTile" name="Content.QScrollArea1.QWidget1.CategoryCard1.ModuleTile1">
+                <property name="toolTip">
+                 <string>Sequence Analysis</string>
+                </property>
+                <property name="minimumHeight">
+                 <number>124</number>
+                </property>
+                <property name="minimumWidth">
+                 <number>104</number>
+                </property>
+                <property name="maximumHeight">
+                 <number>124</number>
+                </property>
+                <property name="maximumWidth">
+                 <number>104</number>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>false</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="ModuleTile" name="Content.QScrollArea1.QWidget1.CategoryCard1.ModuleTile2">
+                <property name="toolTip">
+                 <string>Alignment &amp; Phylogeny</string>
+                </property>
+                <property name="minimumHeight">
+                 <number>124</number>
+                </property>
+                <property name="minimumWidth">
+                 <number>104</number>
+                </property>
+                <property name="maximumHeight">
+                 <number>124</number>
+                </property>
+                <property name="maximumWidth">
+                 <number>104</number>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>false</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="ModuleTile" name="Content.QScrollArea1.QWidget1.CategoryCard1.ModuleTile3">
+                <property name="toolTip">
+                 <string>Variants &amp; Domains</string>
+                </property>
+                <property name="minimumHeight">
+                 <number>124</number>
+                </property>
+                <property name="minimumWidth">
+                 <number>104</number>
+                </property>
+                <property name="maximumHeight">
+                 <number>124</number>
+                </property>
+                <property name="maximumWidth">
+                 <number>104</number>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>false</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="CategoryCard" name="Content.QScrollArea1.QWidget1.CategoryCard2">
+           <property name="minimumHeight">
+            <number>190</number>
+           </property>
+           <property name="minimumWidth">
+            <number>336</number>
+           </property>
+           <property name="maximumHeight">
+            <number>190</number>
+           </property>
+           <property name="font">
+            <font>
+             <family>Segoe UI Variable Text</family>
+             <bold>false</bold>
+             <italic>false</italic>
+            </font>
+           </property>
+           <layout class="QVBoxLayout" name="Content.QScrollArea1.QWidget1.CategoryCard2.QVBoxLayout1">
+            <property name="spacing">
+             <number>0</number>
+            </property>
+            <property name="leftMargin">
+             <number>13</number>
+            </property>
+            <property name="topMargin">
+             <number>11</number>
+            </property>
+            <property name="rightMargin">
+             <number>13</number>
+            </property>
+            <property name="bottomMargin">
+             <number>11</number>
+            </property>
+            <item>
+             <layout class="QHBoxLayout" name="Content.QScrollArea1.QWidget1.CategoryCard2.QVBoxLayout1.QHBoxLayout1">
+              <property name="spacing">
+               <number>10</number>
+              </property>
+              <property name="leftMargin">
+               <number>0</number>
+              </property>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <item>
+               <widget class="Icon" name="Content.QScrollArea1.QWidget1.CategoryCard2.Icon1">
+                <property name="minimumHeight">
+                 <number>24</number>
+                </property>
+                <property name="minimumWidth">
+                 <number>24</number>
+                </property>
+                <property name="maximumHeight">
+                 <number>24</number>
+                </property>
+                <property name="maximumWidth">
+                 <number>24</number>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>false</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="Content.QScrollArea1.QWidget1.CategoryCard2.QLabel1">
+                <property name="text">
+                 <string>Structure &amp; Dynamics</string>
+                </property>
+                <property name="styleSheet">
+                 <string>color:#0a1230; background:transparent; font-size:18px; font-weight:700;</string>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>true</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="Content.QScrollArea1.QWidget1.CategoryCard2.QLabel2">
+                <property name="text">
+                 <string>04 MODULES</string>
+                </property>
+                <property name="styleSheet">
+                 <string>color:#0a1230; background:transparent; font-size:12px; font-weight:600;</string>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>true</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="Icon" name="Content.QScrollArea1.QWidget1.CategoryCard2.Icon2">
+                <property name="minimumHeight">
+                 <number>12</number>
+                </property>
+                <property name="minimumWidth">
+                 <number>12</number>
+                </property>
+                <property name="maximumHeight">
+                 <number>12</number>
+                </property>
+                <property name="maximumWidth">
+                 <number>12</number>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>false</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QWidget" name="Content.QScrollArea1.QWidget1.CategoryCard2.QWidget1">
+              <property name="styleSheet">
+               <string>background: rgba(180,200,215,110);</string>
+              </property>
+              <property name="minimumHeight">
+               <number>1</number>
+              </property>
+              <property name="maximumHeight">
+               <number>1</number>
+              </property>
+              <property name="font">
+               <font>
+                <family>Segoe UI Variable Text</family>
+                <bold>false</bold>
+                <italic>false</italic>
+               </font>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="Content.QScrollArea1.QWidget1.CategoryCard2.QVBoxLayout1.QHBoxLayout2">
+              <property name="spacing">
+               <number>11</number>
+              </property>
+              <property name="leftMargin">
+               <number>0</number>
+              </property>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <item>
+               <widget class="ModuleTile" name="Content.QScrollArea1.QWidget1.CategoryCard2.ModuleTile1">
+                <property name="toolTip">
+                 <string>Protein Analysis</string>
+                </property>
+                <property name="minimumHeight">
+                 <number>124</number>
+                </property>
+                <property name="minimumWidth">
+                 <number>104</number>
+                </property>
+                <property name="maximumHeight">
+                 <number>124</number>
+                </property>
+                <property name="maximumWidth">
+                 <number>104</number>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>false</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="ModuleTile" name="Content.QScrollArea1.QWidget1.CategoryCard2.ModuleTile2">
+                <property name="toolTip">
+                 <string>Structure Viewer</string>
+                </property>
+                <property name="minimumHeight">
+                 <number>124</number>
+                </property>
+                <property name="minimumWidth">
+                 <number>104</number>
+                </property>
+                <property name="maximumHeight">
+                 <number>124</number>
+                </property>
+                <property name="maximumWidth">
+                 <number>104</number>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>false</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="ModuleTile" name="Content.QScrollArea1.QWidget1.CategoryCard2.ModuleTile3">
+                <property name="toolTip">
+                 <string>Structure Lab</string>
+                </property>
+                <property name="minimumHeight">
+                 <number>124</number>
+                </property>
+                <property name="minimumWidth">
+                 <number>104</number>
+                </property>
+                <property name="maximumHeight">
+                 <number>124</number>
+                </property>
+                <property name="maximumWidth">
+                 <number>104</number>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>false</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="CategoryCard" name="Content.QScrollArea1.QWidget1.CategoryCard3">
+           <property name="minimumHeight">
+            <number>190</number>
+           </property>
+           <property name="minimumWidth">
+            <number>336</number>
+           </property>
+           <property name="maximumHeight">
+            <number>190</number>
+           </property>
+           <property name="font">
+            <font>
+             <family>Segoe UI Variable Text</family>
+             <bold>false</bold>
+             <italic>false</italic>
+            </font>
+           </property>
+           <layout class="QVBoxLayout" name="Content.QScrollArea1.QWidget1.CategoryCard3.QVBoxLayout1">
+            <property name="spacing">
+             <number>0</number>
+            </property>
+            <property name="leftMargin">
+             <number>13</number>
+            </property>
+            <property name="topMargin">
+             <number>11</number>
+            </property>
+            <property name="rightMargin">
+             <number>13</number>
+            </property>
+            <property name="bottomMargin">
+             <number>11</number>
+            </property>
+            <item>
+             <layout class="QHBoxLayout" name="Content.QScrollArea1.QWidget1.CategoryCard3.QVBoxLayout1.QHBoxLayout1">
+              <property name="spacing">
+               <number>10</number>
+              </property>
+              <property name="leftMargin">
+               <number>0</number>
+              </property>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <item>
+               <widget class="Icon" name="Content.QScrollArea1.QWidget1.CategoryCard3.Icon1">
+                <property name="minimumHeight">
+                 <number>24</number>
+                </property>
+                <property name="minimumWidth">
+                 <number>24</number>
+                </property>
+                <property name="maximumHeight">
+                 <number>24</number>
+                </property>
+                <property name="maximumWidth">
+                 <number>24</number>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>false</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="Content.QScrollArea1.QWidget1.CategoryCard3.QLabel1">
+                <property name="text">
+                 <string>Omics Analysis</string>
+                </property>
+                <property name="styleSheet">
+                 <string>color:#0a1230; background:transparent; font-size:18px; font-weight:700;</string>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>true</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="Content.QScrollArea1.QWidget1.CategoryCard3.QLabel2">
+                <property name="text">
+                 <string>05 MODULES</string>
+                </property>
+                <property name="styleSheet">
+                 <string>color:#0a1230; background:transparent; font-size:12px; font-weight:600;</string>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>true</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="Icon" name="Content.QScrollArea1.QWidget1.CategoryCard3.Icon2">
+                <property name="minimumHeight">
+                 <number>12</number>
+                </property>
+                <property name="minimumWidth">
+                 <number>12</number>
+                </property>
+                <property name="maximumHeight">
+                 <number>12</number>
+                </property>
+                <property name="maximumWidth">
+                 <number>12</number>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>false</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QWidget" name="Content.QScrollArea1.QWidget1.CategoryCard3.QWidget1">
+              <property name="styleSheet">
+               <string>background: rgba(180,200,215,110);</string>
+              </property>
+              <property name="minimumHeight">
+               <number>1</number>
+              </property>
+              <property name="maximumHeight">
+               <number>1</number>
+              </property>
+              <property name="font">
+               <font>
+                <family>Segoe UI Variable Text</family>
+                <bold>false</bold>
+                <italic>false</italic>
+               </font>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="Content.QScrollArea1.QWidget1.CategoryCard3.QVBoxLayout1.QHBoxLayout2">
+              <property name="spacing">
+               <number>11</number>
+              </property>
+              <property name="leftMargin">
+               <number>0</number>
+              </property>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <item>
+               <widget class="ModuleTile" name="Content.QScrollArea1.QWidget1.CategoryCard3.ModuleTile1">
+                <property name="toolTip">
+                 <string>Transcriptomics</string>
+                </property>
+                <property name="minimumHeight">
+                 <number>124</number>
+                </property>
+                <property name="minimumWidth">
+                 <number>104</number>
+                </property>
+                <property name="maximumHeight">
+                 <number>124</number>
+                </property>
+                <property name="maximumWidth">
+                 <number>104</number>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>false</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="ModuleTile" name="Content.QScrollArea1.QWidget1.CategoryCard3.ModuleTile2">
+                <property name="toolTip">
+                 <string>Proteomics</string>
+                </property>
+                <property name="minimumHeight">
+                 <number>124</number>
+                </property>
+                <property name="minimumWidth">
+                 <number>104</number>
+                </property>
+                <property name="maximumHeight">
+                 <number>124</number>
+                </property>
+                <property name="maximumWidth">
+                 <number>104</number>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>false</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="ModuleTile" name="Content.QScrollArea1.QWidget1.CategoryCard3.ModuleTile3">
+                <property name="toolTip">
+                 <string>Multi-omics</string>
+                </property>
+                <property name="minimumHeight">
+                 <number>124</number>
+                </property>
+                <property name="minimumWidth">
+                 <number>104</number>
+                </property>
+                <property name="maximumHeight">
+                 <number>124</number>
+                </property>
+                <property name="maximumWidth">
+                 <number>104</number>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>false</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="CategoryCard" name="Content.QScrollArea1.QWidget1.CategoryCard4">
+           <property name="minimumHeight">
+            <number>210</number>
+           </property>
+           <property name="minimumWidth">
+            <number>336</number>
+           </property>
+           <property name="maximumHeight">
+            <number>210</number>
+           </property>
+           <property name="font">
+            <font>
+             <family>Segoe UI Variable Text</family>
+             <bold>false</bold>
+             <italic>false</italic>
+            </font>
+           </property>
+           <layout class="QVBoxLayout" name="Content.QScrollArea1.QWidget1.CategoryCard4.QVBoxLayout1">
+            <property name="spacing">
+             <number>0</number>
+            </property>
+            <property name="leftMargin">
+             <number>13</number>
+            </property>
+            <property name="topMargin">
+             <number>11</number>
+            </property>
+            <property name="rightMargin">
+             <number>13</number>
+            </property>
+            <property name="bottomMargin">
+             <number>11</number>
+            </property>
+            <item>
+             <layout class="QHBoxLayout" name="Content.QScrollArea1.QWidget1.CategoryCard4.QVBoxLayout1.QHBoxLayout1">
+              <property name="spacing">
+               <number>10</number>
+              </property>
+              <property name="leftMargin">
+               <number>0</number>
+              </property>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <item>
+               <widget class="Icon" name="Content.QScrollArea1.QWidget1.CategoryCard4.Icon1">
+                <property name="minimumHeight">
+                 <number>24</number>
+                </property>
+                <property name="minimumWidth">
+                 <number>24</number>
+                </property>
+                <property name="maximumHeight">
+                 <number>24</number>
+                </property>
+                <property name="maximumWidth">
+                 <number>24</number>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>false</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="Content.QScrollArea1.QWidget1.CategoryCard4.QLabel1">
+                <property name="text">
+                 <string>Imaging &amp; Experimental</string>
+                </property>
+                <property name="styleSheet">
+                 <string>color:#0a1230; background:transparent; font-size:18px; font-weight:700;</string>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>true</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="Content.QScrollArea1.QWidget1.CategoryCard4.QLabel2">
+                <property name="text">
+                 <string>03 MODULES</string>
+                </property>
+                <property name="styleSheet">
+                 <string>color:#0a1230; background:transparent; font-size:12px; font-weight:600;</string>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>true</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="Icon" name="Content.QScrollArea1.QWidget1.CategoryCard4.Icon2">
+                <property name="minimumHeight">
+                 <number>12</number>
+                </property>
+                <property name="minimumWidth">
+                 <number>12</number>
+                </property>
+                <property name="maximumHeight">
+                 <number>12</number>
+                </property>
+                <property name="maximumWidth">
+                 <number>12</number>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>false</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QWidget" name="Content.QScrollArea1.QWidget1.CategoryCard4.QWidget1">
+              <property name="styleSheet">
+               <string>background: rgba(180,200,215,110);</string>
+              </property>
+              <property name="minimumHeight">
+               <number>1</number>
+              </property>
+              <property name="maximumHeight">
+               <number>1</number>
+              </property>
+              <property name="font">
+               <font>
+                <family>Segoe UI Variable Text</family>
+                <bold>false</bold>
+                <italic>false</italic>
+               </font>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="Content.QScrollArea1.QWidget1.CategoryCard4.QVBoxLayout1.QHBoxLayout2">
+              <property name="spacing">
+               <number>11</number>
+              </property>
+              <property name="leftMargin">
+               <number>0</number>
+              </property>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <item>
+               <widget class="ModuleTile" name="Content.QScrollArea1.QWidget1.CategoryCard4.ModuleTile1">
+                <property name="toolTip">
+                 <string>Lab Assays</string>
+                </property>
+                <property name="minimumHeight">
+                 <number>124</number>
+                </property>
+                <property name="minimumWidth">
+                 <number>104</number>
+                </property>
+                <property name="maximumHeight">
+                 <number>124</number>
+                </property>
+                <property name="maximumWidth">
+                 <number>104</number>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>false</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="ModuleTile" name="Content.QScrollArea1.QWidget1.CategoryCard4.ModuleTile2">
+                <property name="toolTip">
+                 <string>Cytometry</string>
+                </property>
+                <property name="minimumHeight">
+                 <number>124</number>
+                </property>
+                <property name="minimumWidth">
+                 <number>104</number>
+                </property>
+                <property name="maximumHeight">
+                 <number>124</number>
+                </property>
+                <property name="maximumWidth">
+                 <number>104</number>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>false</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="ModuleTile" name="Content.QScrollArea1.QWidget1.CategoryCard4.ModuleTile3">
+                <property name="toolTip">
+                 <string>Cell Imaging</string>
+                </property>
+                <property name="minimumHeight">
+                 <number>124</number>
+                </property>
+                <property name="minimumWidth">
+                 <number>104</number>
+                </property>
+                <property name="maximumHeight">
+                 <number>124</number>
+                </property>
+                <property name="maximumWidth">
+                 <number>104</number>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>false</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="CategoryCard" name="Content.QScrollArea1.QWidget1.CategoryCard5">
+           <property name="minimumHeight">
+            <number>210</number>
+           </property>
+           <property name="minimumWidth">
+            <number>336</number>
+           </property>
+           <property name="maximumHeight">
+            <number>210</number>
+           </property>
+           <property name="font">
+            <font>
+             <family>Segoe UI Variable Text</family>
+             <bold>false</bold>
+             <italic>false</italic>
+            </font>
+           </property>
+           <layout class="QVBoxLayout" name="Content.QScrollArea1.QWidget1.CategoryCard5.QVBoxLayout1">
+            <property name="spacing">
+             <number>0</number>
+            </property>
+            <property name="leftMargin">
+             <number>13</number>
+            </property>
+            <property name="topMargin">
+             <number>11</number>
+            </property>
+            <property name="rightMargin">
+             <number>13</number>
+            </property>
+            <property name="bottomMargin">
+             <number>11</number>
+            </property>
+            <item>
+             <layout class="QHBoxLayout" name="Content.QScrollArea1.QWidget1.CategoryCard5.QVBoxLayout1.QHBoxLayout1">
+              <property name="spacing">
+               <number>10</number>
+              </property>
+              <property name="leftMargin">
+               <number>0</number>
+              </property>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <item>
+               <widget class="Icon" name="Content.QScrollArea1.QWidget1.CategoryCard5.Icon1">
+                <property name="minimumHeight">
+                 <number>24</number>
+                </property>
+                <property name="minimumWidth">
+                 <number>24</number>
+                </property>
+                <property name="maximumHeight">
+                 <number>24</number>
+                </property>
+                <property name="maximumWidth">
+                 <number>24</number>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>false</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="Content.QScrollArea1.QWidget1.CategoryCard5.QLabel1">
+                <property name="text">
+                 <string>Simulation &amp; Discovery</string>
+                </property>
+                <property name="styleSheet">
+                 <string>color:#0a1230; background:transparent; font-size:18px; font-weight:700;</string>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>true</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="Content.QScrollArea1.QWidget1.CategoryCard5.QLabel2">
+                <property name="text">
+                 <string>06 MODULES</string>
+                </property>
+                <property name="styleSheet">
+                 <string>color:#0a1230; background:transparent; font-size:12px; font-weight:600;</string>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>true</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="Icon" name="Content.QScrollArea1.QWidget1.CategoryCard5.Icon2">
+                <property name="minimumHeight">
+                 <number>12</number>
+                </property>
+                <property name="minimumWidth">
+                 <number>12</number>
+                </property>
+                <property name="maximumHeight">
+                 <number>12</number>
+                </property>
+                <property name="maximumWidth">
+                 <number>12</number>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>false</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QWidget" name="Content.QScrollArea1.QWidget1.CategoryCard5.QWidget1">
+              <property name="styleSheet">
+               <string>background: rgba(180,200,215,110);</string>
+              </property>
+              <property name="minimumHeight">
+               <number>1</number>
+              </property>
+              <property name="maximumHeight">
+               <number>1</number>
+              </property>
+              <property name="font">
+               <font>
+                <family>Segoe UI Variable Text</family>
+                <bold>false</bold>
+                <italic>false</italic>
+               </font>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="Content.QScrollArea1.QWidget1.CategoryCard5.QVBoxLayout1.QHBoxLayout2">
+              <property name="spacing">
+               <number>11</number>
+              </property>
+              <property name="leftMargin">
+               <number>0</number>
+              </property>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <item>
+               <widget class="ModuleTile" name="Content.QScrollArea1.QWidget1.CategoryCard5.ModuleTile1">
+                <property name="toolTip">
+                 <string>Experiment AI</string>
+                </property>
+                <property name="minimumHeight">
+                 <number>124</number>
+                </property>
+                <property name="minimumWidth">
+                 <number>104</number>
+                </property>
+                <property name="maximumHeight">
+                 <number>124</number>
+                </property>
+                <property name="maximumWidth">
+                 <number>104</number>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>false</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="ModuleTile" name="Content.QScrollArea1.QWidget1.CategoryCard5.ModuleTile2">
+                <property name="toolTip">
+                 <string>Simulations</string>
+                </property>
+                <property name="minimumHeight">
+                 <number>124</number>
+                </property>
+                <property name="minimumWidth">
+                 <number>104</number>
+                </property>
+                <property name="maximumHeight">
+                 <number>124</number>
+                </property>
+                <property name="maximumWidth">
+                 <number>104</number>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>false</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="ModuleTile" name="Content.QScrollArea1.QWidget1.CategoryCard5.ModuleTile3">
+                <property name="toolTip">
+                 <string>Cell Models</string>
+                </property>
+                <property name="minimumHeight">
+                 <number>124</number>
+                </property>
+                <property name="minimumWidth">
+                 <number>104</number>
+                </property>
+                <property name="maximumHeight">
+                 <number>124</number>
+                </property>
+                <property name="maximumWidth">
+                 <number>104</number>
+                </property>
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>false</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>CategoryCard</class>
+   <extends>QWidget</extends>
+   <header>biointel</header>
+  </customwidget>
+  <customwidget>
+   <class>Content</class>
+   <extends>QWidget</extends>
+   <header>biointel</header>
+  </customwidget>
+  <customwidget>
+   <class>Icon</class>
+   <extends>QWidget</extends>
+   <header>biointel</header>
+  </customwidget>
+  <customwidget>
+   <class>ModuleTile</class>
+   <extends>QWidget</extends>
+   <header>biointel</header>
+  </customwidget>
+  <customwidget>
+   <class>StatChip</class>
+   <extends>QWidget</extends>
+   <header>biointel</header>
+  </customwidget>
+ </customwidgets>
+ <resources />
+ <connections />
+</ui>
