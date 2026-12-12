@@ -38,7 +38,7 @@ def test_structure_inspection(tmp_path):
 
 def test_3d_html_generated(tmp_path):
     p=tmp_path/'cell.html';render_virtual_cell_3d(str(p),'A549')
-    assert 'Three.js' in p.read_text()
+    assert 'Three.js' in p.read_text(encoding="utf-8")
 
 def test_calibration_with_replicate_holdout():
     from biointel.core_virtual_cell import calibrate_virtual_cell

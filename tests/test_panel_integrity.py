@@ -36,7 +36,7 @@ QT_AND_RUNTIME = {
 
 @pytest.mark.parametrize("path", UI_MODULES, ids=lambda p: p.name)
 def test_every_self_method_called_in_a_panel_exists(path):
-    tree = ast.parse(path.read_text())
+    tree = ast.parse(path.read_text(encoding="utf-8"))
     problems = []
     for cls in _class_defs(tree):
         defined = {n.name for n in cls.body
@@ -61,7 +61,7 @@ def test_no_module_shadows_a_qwidget_method(path):
     """An attribute named like a QWidget method hides it from Qt and from us."""
     shadowed = {"size", "width", "height", "update", "close", "show", "hide",
                 "raise_", "move", "font", "style", "property", "children"}
-    tree = ast.parse(path.read_text())
+    tree = ast.parse(path.read_text(encoding="utf-8"))
     hits = []
     for node in ast.walk(tree):
         if (isinstance(node, ast.Assign) and len(node.targets) == 1

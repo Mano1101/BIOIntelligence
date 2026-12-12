@@ -889,7 +889,7 @@
                  </property>
                  <layout class="QFormLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.DockingPanel1.ScrollTabWidget1.QScrollArea3.QWidget1.QGroupBox1.QFormLayout1">
                   <property name="spacing">
-                   <number>8</number>
+                   <number>16</number>
                   </property>
                   <property name="leftMargin">
                    <number>9</number>
@@ -1052,7 +1052,7 @@
                  </property>
                  <layout class="QFormLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.DockingPanel1.ScrollTabWidget1.QScrollArea3.QWidget1.QGroupBox2.QFormLayout1">
                   <property name="spacing">
-                   <number>8</number>
+                   <number>16</number>
                   </property>
                   <property name="leftMargin">
                    <number>9</number>

@@ -16,10 +16,10 @@ import pytest
 from biointel import core_gene_ids as gene_ids
 from biointel import core_pathway_db as pdb
 from biointel import core_pathway_pack as pack
-from tests.test_pathway_db import (
+from test_pathway_db import (
     GAF, OBO, REACTOME_MAPPING, REACTOME_PATHWAYS, REACTOME_RELATIONS,
     WIKIPATHWAYS_GMT, lines)
-from tests.test_gene_ids import GENE_INFO
+from test_gene_ids import GENE_INFO
 
 
 def write(folder, name, text, gz=False):

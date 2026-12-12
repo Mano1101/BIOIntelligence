@@ -272,11 +272,16 @@ def expression(symbols: Iterable[str], cell_type_term_id: str, *,
                           "of zero."),
                 "limitations": LIMITATIONS}
 
-    ready = available()
-    if not ready["ok"]:
-        return {"ok": False, "genes": [], "organism": key,
-                "error": ready["detail"], "reason": ready["reason"],
-                "limitations": LIMITATIONS}
+    # Only the real Census reader needs the cellxgene-census package. A reader
+    # passed in (the tests inject one) does not, and checking anyway made the
+    # whole expression path fail on any machine without the package -- every
+    # Windows runner, because tiledbsoma has no Windows wheel.
+    if reader is None:
+        ready = available()
+        if not ready["ok"]:
+            return {"ok": False, "genes": [], "organism": key,
+                    "error": ready["detail"], "reason": ready["reason"],
+                    "limitations": LIMITATIONS}
 
     read = reader or _default_slice
     try:

@@ -79,7 +79,7 @@ def test_light_palette_is_light_regardless_of_the_host_system(qapp):
 
 def test_apply_theme_does_not_use_the_systems_own_palette():
     """Checked as code, not as text: the docstrings here name it on purpose."""
-    source = __import__("pathlib").Path(widgets.__file__).read_text()
+    source = __import__("pathlib").Path(widgets.__file__).read_text(encoding="utf-8")
     code = [line for line in source.splitlines()
             if "standardPalette()" in line and not line.lstrip().startswith(("#", "*"))
             and "``" not in line]
@@ -108,7 +108,7 @@ def test_no_panel_hard_codes_a_dark_surface_for_text():
     package = pathlib.Path(widgets.__file__).parent
     offenders = []
     for path in sorted(package.glob("mod_*.py")):
-        for number, line in enumerate(path.read_text().splitlines(), 1):
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             if re.search(r"background\s*:\s*#0b2033", line) and "edgecolor" not in line:
                 offenders.append(f"{path.name}:{number}")
     assert not offenders, (

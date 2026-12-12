@@ -17,7 +17,7 @@ import pytest
 
 from biointel import core_bamread as bamread
 from biointel import core_varcall as vc
-from tests.test_bamread import REFERENCE, build_bam, write_fasta
+from test_bamread import REFERENCE, build_bam, write_fasta
 
 pysam = pytest.importorskip("pysam", reason="needed as the comparison backend")
 
