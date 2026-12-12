@@ -22,6 +22,23 @@ MIN_W, MIN_H = 1060, 680
 TOLERANCE_PX = 2
 
 
+def _name(widget):
+    """Class, object name and visible text: most widgets here have no object
+    name, so the text is what says which one it is."""
+    words = ""
+    for reader in ("text", "placeholderText", "title"):
+        value = getattr(widget, reader, None)
+        if callable(value):
+            try:
+                words = str(value())[:40]
+            except TypeError:
+                continue
+            if words:
+                break
+    return (f"{type(widget).__name__}({widget.objectName()})"
+            + (f" '{words}'" if words else ""))
+
+
 def _overlapping_siblings(page):
     bad = []
     for parent in [page] + page.findChildren(QWidget):
@@ -32,8 +49,7 @@ def _overlapping_siblings(page):
                 box = first.geometry().intersected(second.geometry())
                 if box.width() > TOLERANCE_PX and box.height() > TOLERANCE_PX:
                     bad.append(
-                        f"{type(first).__name__}({first.objectName()}) over "
-                        f"{type(second).__name__}({second.objectName()}) "
+                        f"{_name(first)} over {_name(second)} "
                         f"by {box.width()}x{box.height()}px")
     return bad
 
