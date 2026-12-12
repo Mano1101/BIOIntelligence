@@ -560,24 +560,6 @@
                 </widget>
                </item>
                <item>
-                <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ResearchHubPanel1.ScrollTabWidget1.QScrollArea1.QWidget1.hint2">
-                 <!-- style name: hint -->
-                 <property name="text">
-                  <string>Installed as the Research edition, with the data on /tmp/bio_data_research. Choosing a larger profile here downloads the difference; nothing already present is fetched twice.</string>
-                 </property>
-                 <property name="minimumHeight">
-                  <number>18</number>
-                 </property>
-                 <property name="font">
-                  <font>
-                   <family>Segoe UI Variable Text</family>
-                   <bold>false</bold>
-                   <italic>false</italic>
-                  </font>
-                 </property>
-                </widget>
-               </item>
-               <item>
                 <widget class="QGroupBox" name="moduleSurface.moduleCard1.moduleScrollArea1.ResearchHubPanel1.ScrollTabWidget1.QScrollArea1.QWidget1.QGroupBox1">
                  <property name="text">
                   <string>Where it goes</string>
@@ -646,9 +628,6 @@
                      </property>
                      <item>
                       <widget class="QLineEdit" name="moduleSurface.moduleCard1.moduleScrollArea1.ResearchHubPanel1.ScrollTabWidget1.QScrollArea1.QWidget1.QGroupBox1.QWidget1.QLineEdit1">
-                       <property name="text">
-                        <string>/tmp/bio_data_research</string>
-                       </property>
                        <property name="minimumHeight">
                         <number>40</number>
                        </property>
@@ -982,7 +961,7 @@
                 </layout>
                </item>
                <item>
-                <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ResearchHubPanel1.ScrollTabWidget1.QScrollArea1.QWidget1.hint3">
+                <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ResearchHubPanel1.ScrollTabWidget1.QScrollArea1.QWidget1.hint2">
                  <!-- style name: hint -->
                  <property name="font">
                   <font>
@@ -1008,7 +987,7 @@
                 </widget>
                </item>
                <item>
-                <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ResearchHubPanel1.ScrollTabWidget1.QScrollArea1.QWidget1.hint4">
+                <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ResearchHubPanel1.ScrollTabWidget1.QScrollArea1.QWidget1.hint3">
                  <!-- style name: hint -->
                  <property name="text">
                   <string>Sources marked live are queried each time and never stored. Without an NCBI API key E-utilities allows three requests a second, which is why anything that loops is a download rather than a live query.</string>

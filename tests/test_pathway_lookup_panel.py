@@ -10,7 +10,7 @@ import os
 import pytest
 
 from biointel import core_pathway_db as pdb
-from tests.test_pathway_db import (
+from test_pathway_db import (
     REACTOME_MAPPING, REACTOME_PATHWAYS, REACTOME_RELATIONS,
     WIKIPATHWAYS_GMT, lines)
 
@@ -229,7 +229,7 @@ def panel_with_ids(qapp, store_path, tmp_path):
     """A panel whose NCBI gene table is loaded, as it is after a download."""
     from biointel import core_gene_ids as gene_ids
     from biointel.mod_pathway_lookup import GeneToPathwayTab
-    from tests.test_gene_ids import GENE_INFO
+    from test_gene_ids import GENE_INFO
 
     folder = os.path.dirname(store_path)
     with gene_ids.IdentifierIndex(

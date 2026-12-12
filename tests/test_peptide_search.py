@@ -41,7 +41,7 @@ class PeptideSearchTests(unittest.TestCase):
             src, out = Path(td) / "template.params", Path(td) / "out.params"
             src.write_text("database_name = old.fa\nnum_threads = 2\npeptide_mass_tolerance = 20\n")
             cs.patch_parameter_file(str(src), str(out), {"database_name": "new.fa", "num_threads": "8"})
-            text = out.read_text()
+            text = out.read_text(encoding="utf-8")
         self.assertIn("database_name = new.fa", text)
         self.assertIn("num_threads = 8", text)
         self.assertIn("peptide_mass_tolerance = 20", text)
@@ -51,7 +51,7 @@ class PeptideSearchTests(unittest.TestCase):
             template, out = Path(td) / "comet.params", Path(td) / "out.params"
             template.write_text("database_name = x\n")
             cs.build_comet_params(str(template), str(out), "/tmp/td.fa", 6)
-            text = out.read_text()
+            text = out.read_text(encoding="utf-8")
         self.assertIn("decoy_search = 0", text)
         self.assertIn("output_pepxmlfile = 1", text)
         self.assertIn("output_txtfile = 1", text)
@@ -61,7 +61,7 @@ class PeptideSearchTests(unittest.TestCase):
             template, out = Path(td) / "fragger.params", Path(td) / "out.params"
             template.write_text("database_name = old.fa\\nnum_threads = 2\\n")
             cs.build_msfragger_params(str(template), str(out), "/tmp/td.fa", 12, "DECOY_")
-            text = out.read_text()
+            text = out.read_text(encoding="utf-8")
         self.assertIn("num_threads = 12", text)
         self.assertIn("decoy_prefix = DECOY_", text)
         self.assertIn("output_format = tsv_pepXML", text)

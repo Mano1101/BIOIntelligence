@@ -86,7 +86,10 @@ def test_a_folder_that_does_not_exist_yet_names_the_disk_it_measured():
     disk = cat.inspect_disk("/nonexistent-folder-xyz/data")
     assert disk["exists"] is False
     assert disk["measured_at_is_the_folder"] is False
-    assert disk["measured_at"] == "/"
+    # The root of the disk the path lands on: "/" here, but on Windows a
+    # leading slash means the current drive's root, such as "D:\\".
+    root = os.path.splitdrive(os.path.abspath("/nonexistent-folder-xyz"))[0]
+    assert disk["measured_at"] == root + os.sep
 
 
 def test_an_unmounted_drive_letter_is_refused(monkeypatch):

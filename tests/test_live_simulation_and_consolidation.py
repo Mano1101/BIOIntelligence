@@ -131,7 +131,7 @@ def test_docking_is_offered_from_one_place():
     """It was a form on the Discovery Lab that needed Vina to do anything."""
     import ast
     import pathlib
-    source = pathlib.Path("biointel/mod_discovery.py").read_text()
+    source = pathlib.Path("biointel/mod_discovery.py").read_text(encoding="utf-8")
     tree = ast.parse(source)
     names = {node.name for node in ast.walk(tree)
              if isinstance(node, ast.FunctionDef)}
@@ -147,6 +147,6 @@ def test_the_pages_that_moved_something_say_where_it_went():
     for module, page in (("mod_assays.py", "Transcriptomics"),
                          ("mod_discovery.py", "Molecular Docking"),
                          ("mod_research_hub.py", "Simulation")):
-        source = pathlib.Path("biointel") .joinpath(module).read_text()
+        source = pathlib.Path("biointel") .joinpath(module).read_text(encoding="utf-8")
         assert "moved_notice" in source, module
         assert page in source, module
