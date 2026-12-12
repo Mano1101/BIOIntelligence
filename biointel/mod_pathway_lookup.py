@@ -701,10 +701,15 @@ class GeneToPathwayTab(QWidget, JobMixin):
             self.shell.set_status(f"Saved {os.path.basename(path)}.")
 
     def manage(self):
-        dialog = DatabaseManagerDialog(self, self.store_path)
-        dialog.exec()
+        # Close this tab's connection before the dialog can restore or
+        # rebuild the database. Windows will not replace a file that another
+        # connection still has open, so restoring a pack failed there with
+        # "Access is denied" while the same steps worked on Linux.
         if self.store is not None:
             self.store.close()
+            self.store = None
+        dialog = DatabaseManagerDialog(self, self.store_path)
+        dialog.exec()
         self._open_store()
 
 

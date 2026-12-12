@@ -163,10 +163,16 @@ def test_offtarget_scan_runs_on_a_pasted_sequence(panel, qapp):
     panel.ot_seq.setPlainText("TTTT" + guide + "TGG" + "AAAA" * 20)
     panel.ot_mm.setValue(0)
     panel.ot_scan()
-    for _ in range(200):
+    # The scan runs on a worker thread. Wait by the clock, not by a count of
+    # event loops: 200 loops took a few milliseconds, which was enough here
+    # but not on a slower Windows runner, where the box was still empty.
+    import time
+    deadline = time.monotonic() + 60
+    while time.monotonic() < deadline:
         qapp.processEvents()
         if "total_hits" in text(panel.ot_out):
             break
+        time.sleep(0.02)
     assert '"total_hits": 1' in text(panel.ot_out)
 
 
