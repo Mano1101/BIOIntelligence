@@ -4,6 +4,7 @@ Live connectors are deliberately modular and return source-attributed records.
 Unavailable data are reported as unavailable; missing values are never fabricated.
 """
 from __future__ import annotations
+from .core_resources import plain_failure
 import hashlib, json, re, sqlite3, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -365,6 +366,15 @@ CONNECTOR_NOTES = {
                      "licence": "CC0 1.0 for the platform data"},
 }
 
+def _takes_organism(fn) -> bool:
+    """Whether a connector takes the organism as its second argument."""
+    import inspect
+    try:
+        return len(inspect.signature(fn).parameters) >= 2
+    except (TypeError, ValueError):
+        return False
+
+
 def run_research(query: str, organism: str | None = None, online: bool = True,
                  cache_path: str | Path = "biointel_research_cache.sqlite",
                  selected_sources: list[str] | None = None) -> dict:
@@ -387,10 +397,11 @@ def run_research(query: str, organism: str | None = None, online: bool = True,
                 if cached is not None:
                     records.extend(cached); statuses[source]={"status":"cached","record_count":len(cached)}
                     continue
-                if source=="NCBI Gene": args=(query,organism)
-                elif source=="UniProt": args=(query,organism)
-                elif source=="Reactome": args=(query,organism)
-                else: args=(query,)
+                # Pass the organism to every connector that takes one. A list
+                # of names here left out Ensembl, STRING and Open Targets, so
+                # those three were called without it and failed every time
+                # with a TypeError, with or without a network.
+                args=(query,organism) if _takes_organism(fn) else (query,)
                 jobs[pool.submit(fn,*args)]=source
             for future in as_completed(jobs):
                 source=jobs[future]
@@ -398,7 +409,8 @@ def run_research(query: str, organism: str | None = None, online: bool = True,
                     result=future.result(); cache.put(source,query,result); records.extend(result)
                     statuses[source]={"status":"success" if result else "no_results","record_count":len(result)}
                 except Exception as exc:
-                    statuses[source]={"status":"unavailable","detail":f"{type(exc).__name__}: {exc}"}
+                    statuses[source]={"status":"unavailable","detail":plain_failure(source,exc),
+                                     "technical":f"{type(exc).__name__}: {exc}"}
     else:
         for source in sources:
             cached=cache.get(source,query,max_age_days=36500)

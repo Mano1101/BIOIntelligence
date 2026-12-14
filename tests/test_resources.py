@@ -74,6 +74,10 @@ def slept(log):
     ("https://alphafold.ebi.ac.uk/api/prediction/P00533", "alphafold"),
     ("https://data.rcsb.org/rest/v1/core/entry/1M17", "pdb"),
     ("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi", "taxonomy"),
+    # Four databases share www.ebi.ac.uk; the path says which one is called.
+    ("https://www.ebi.ac.uk/QuickGO/services/ontology/go/terms/GO:0005886", "go"),
+    ("https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=x", "europepmc"),
+    ("https://www.ebi.ac.uk/chembl/api/data/status.json", "chembl"),
 ])
 def test_a_registered_host_resolves_to_its_resource(url, key):
     assert res.check_url(url).key == key
@@ -432,3 +436,38 @@ def test_a_release_probe_that_fails_does_not_take_the_caller_down():
         raise res.Timeout("too slow", url=url)
 
     assert res.release("ensembl", fetcher=fetcher) == ""
+
+
+# ---------------------------------------------------- plain failure messages
+
+def test_a_failure_outside_fetch_is_explained_in_plain_words():
+    """Pages that call a database directly showed the raw exception, such as
+    "URLError: <urlopen error [Errno 11001] getaddrinfo failed>". The message
+    has to say whether to check the network, wait, or report the problem."""
+    import socket
+    import urllib.error
+    import requests
+
+    def http(code):
+        return urllib.error.HTTPError("https://x", code, "msg", {}, None)
+
+    offline = urllib.error.URLError(socket.gaierror(11001, "getaddrinfo failed"))
+    assert "Check the internet connection" in res.plain_failure("UniProt", offline)
+    assert "did not answer in time" in res.plain_failure(
+        "UniProt", urllib.error.URLError(socket.timeout("timed out")))
+    assert "did not answer in time" in res.plain_failure("STRING", TimeoutError())
+    assert "HTTP 404" in res.plain_failure("Ensembl", http(404))
+    assert "Wait a minute" in res.plain_failure("Ensembl", http(429))
+    assert "on its side (HTTP 503)" in res.plain_failure("Ensembl", http(503))
+    assert "Check the internet connection" in res.plain_failure(
+        "Reactome", requests.ConnectionError("refused"))
+    assert "did not answer in time" in res.plain_failure(
+        "Reactome", requests.Timeout("slow"))
+    import json
+    try:
+        json.loads("<html>")
+    except ValueError as error:
+        assert "cannot read" in res.plain_failure("ChEMBL", error)
+    for message in (res.plain_failure("UniProt", offline),
+                    res.plain_failure("Ensembl", http(503))):
+        assert "URLError" not in message and "<urlopen" not in message

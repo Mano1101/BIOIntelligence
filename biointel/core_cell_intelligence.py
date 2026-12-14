@@ -5,6 +5,7 @@ stimulus. Database associations are never silently converted into causal edges.
 Predictions are hypotheses until calibrated against the user's own data.
 """
 from __future__ import annotations
+from .core_resources import plain_failure
 from datetime import datetime, timezone
 from pathlib import Path
 import json, sqlite3, hashlib, html
@@ -123,7 +124,7 @@ def build_stimulation_graph(cell_line: str, stimulus: str, genes: list[str],
                     "resources":resources if isinstance(resources,list) else [str(resources)],
                     "raw":row})
         except Exception as exc:
-            warnings.append(f"OmniPath retrieval failed: {type(exc).__name__}: {exc}")
+            warnings.append(plain_failure("OmniPath",exc))
     return {"schema_version":"1.0","created_utc":_now(),
         "context":{"cell_line":cell,"stimulus":stim,"organism_taxon":int(organism),
                    "seed_genes":seeds},

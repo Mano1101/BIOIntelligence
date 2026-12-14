@@ -413,9 +413,21 @@ def check_url(url: str) -> Resource:
             f"Only HTTPS addresses are fetched; this one is "
             f"{parsed.scheme or 'missing a scheme'}.", url=text)
     host = (parsed.hostname or "").lower()
-    for item in RESOURCES:
-        if host in item.hosts:
-            return item
+    matches = [item for item in RESOURCES if host in item.hosts]
+    if matches:
+        # Several databases share one host: QuickGO, Europe PMC, ChEMBL and
+        # the Ontology Lookup Service all live on www.ebi.ac.uk. Matching on
+        # the host alone named every one of them "Ontology Lookup Service" in
+        # its error messages and paced them as one. The resource whose base
+        # path the address sits under is the one being called.
+        path = parsed.path or "/"
+        best, best_length = matches[0], -1
+        for item in matches:
+            prefix = urllib.parse.urlsplit(item.base).path.rstrip("/")
+            if prefix and (path == prefix or path.startswith(prefix + "/")):
+                if len(prefix) > best_length:
+                    best, best_length = item, len(prefix)
+        return best
     raise HostNotAllowed(
         f"{host or 'that address'} is not one of the databases this build "
         f"contacts. Supported: "
@@ -781,3 +793,63 @@ def health_report(keys: tuple[str, ...] = (), **kwargs) -> dict:
                         "there. This report is the first evidence that any "
                         "connector works."),
     }
+
+
+# ---------------------------------------------------------------------------
+# plain messages for failures that did not come through fetch()
+# ---------------------------------------------------------------------------
+
+def plain_failure(name: str, error: BaseException) -> str:
+    """Say in plain words why an online source failed.
+
+    Several pages call their databases directly rather than through
+    :func:`fetch`, and used to show the raw exception, such as
+    "URLError: <urlopen error [Errno 11001] getaddrinfo failed>". That tells a
+    user nothing about whether to check the network, wait, or report a bug.
+    This sorts the error into those cases. The technical text is kept by the
+    caller next to it, for a bug report.
+    """
+    import socket
+    if isinstance(error, ResourceError):
+        return str(error)
+    status = None
+    try:
+        import requests
+        if isinstance(error, requests.Timeout):
+            return f"{name} did not answer in time. Try again in a minute."
+        if isinstance(error, requests.ConnectionError):
+            return (f"Could not reach {name}. Check the internet connection, "
+                    f"then try again.")
+        if isinstance(error, requests.HTTPError) and error.response is not None:
+            status = int(error.response.status_code)
+    except ImportError:
+        pass
+    if isinstance(error, urllib.error.HTTPError):
+        status = int(getattr(error, "code", 0) or 0)
+    if status is not None:
+        if status == 404:
+            return f"{name} has no record for this search (HTTP 404)."
+        if status == 429:
+            return (f"{name} asked for fewer requests (HTTP 429). Wait a "
+                    f"minute and try again.")
+        if status >= 500:
+            return (f"{name} had a problem on its side (HTTP {status}). Try "
+                    f"again later.")
+        return f"{name} refused the request (HTTP {status})."
+    if isinstance(error, (TimeoutError, socket.timeout)):
+        return f"{name} did not answer in time. Try again in a minute."
+    if isinstance(error, urllib.error.URLError):
+        if isinstance(getattr(error, "reason", None), (TimeoutError, socket.timeout)):
+            return f"{name} did not answer in time. Try again in a minute."
+        return (f"Could not reach {name}. Check the internet connection, "
+                f"then try again.")
+    if isinstance(error, ConnectionError):
+        return (f"Could not reach {name}. Check the internet connection, "
+                f"then try again.")
+    if isinstance(error, (ValueError, KeyError)) and "JSON" in type(error).__name__ + str(error):
+        return (f"{name} sent an answer this version cannot read. The service "
+                f"may have changed; please report it.")
+    if isinstance(error, json.JSONDecodeError):
+        return (f"{name} sent an answer this version cannot read. The service "
+                f"may have changed; please report it.")
+    return f"{name} failed: {error}"
