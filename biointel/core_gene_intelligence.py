@@ -4,7 +4,7 @@ from .core_resources import plain_failure
 import json, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
-from .core_universal_research import _get_json, _record, ResearchCache
+from .core_universal_research import _get_json, _record, ResearchCache, reactome_entries
 
 GENE_ENGINE_VERSION = "0.1.0"
 SPECIES = {
@@ -75,7 +75,7 @@ def _reactome_gene_pathways(symbol, organism):
     species=organism or "Homo sapiens"
     params=urllib.parse.urlencode({"query":symbol,"species":species,"types":"Pathway","cluster":"true"})
     payload=_get_json("https://reactome.org/ContentService/search/query?"+params)
-    items=payload if isinstance(payload,list) else payload.get("results",[])
+    items=reactome_entries(payload)
     out=[]
     for item in items[:30]:
         rid=item.get("stId") or item.get("dbId")
@@ -163,11 +163,16 @@ def _string_expanded_network(symbol, organism, max_degree=1, interaction_limit=2
 def _clinvar_gene_variants(symbol, organism):
     if (organism or "").lower() not in ("human","homo sapiens"):
         raise ValueError("ClinVar connector currently supports human gene-symbol queries only.")
-    term=f'{symbol}[gene] AND human[orgn]'
+    # ClinVar holds human variants only; an organism term added nothing and
+    # may be why the first live run found no TP53 variants at all.
+    term=f'{symbol}[gene]'
     url="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?"+urllib.parse.urlencode(
         {"db":"clinvar","term":term,"retmax":100,"retmode":"json"})
     payload=_get_json(url)
-    ids=payload.get("esearchresult",{}).get("idlist",[])
+    result=payload.get("esearchresult",{})
+    if result.get("ERROR"):
+        raise ValueError(f"ClinVar did not accept the search: {result['ERROR']}")
+    ids=result.get("idlist",[])
     if not ids:return []
     summary_url="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?"+urllib.parse.urlencode(
         {"db":"clinvar","id":",".join(ids),"retmode":"json"})

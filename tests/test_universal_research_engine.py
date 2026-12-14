@@ -76,3 +76,49 @@ def test_gene_page_ensembl_lookups_reach_the_network(monkeypatch, tmp_path):
         except urllib.error.URLError:
             pass
     assert len(asked) == 2 and all("rest.ensembl.org" in url for url in asked)
+
+
+def test_reactome_clustered_search_answers_are_flattened():
+    """With cluster=true Reactome groups its hits by type under "entries";
+    reading the groups as hits reported no pathways for TP53."""
+    from biointel.core_universal_research import reactome_entries
+    clustered = {"results": [{"typeName": "Pathway", "rowCount": 2, "entries": [
+        {"stId": "R-HSA-69541", "name": "Stabilization of p53"},
+        {"stId": "R-HSA-5633007", "name": "Regulation of TP53 Activity"}]}]}
+    assert [e["stId"] for e in reactome_entries(clustered)] == [
+        "R-HSA-69541", "R-HSA-5633007"]
+    flat = [{"stId": "R-HSA-1"}]
+    assert reactome_entries(flat) == flat
+    assert reactome_entries({}) == []
+
+
+def test_uniprot_search_asks_only_for_fields_uniprot_has(monkeypatch):
+    """"organism" is not a UniProt return field; asking for it made UniProt
+    answer HTTP 400 to every search on the first live run."""
+    import urllib.parse
+    from biointel import core_universal_research as engine
+    asked = []
+    monkeypatch.setattr(engine, "_get_json", lambda url, **k: asked.append(url) or {"results": []})
+    engine._uniprot("TP53", "Homo sapiens")
+    fields = urllib.parse.parse_qs(urllib.parse.urlsplit(asked[0]).query)["fields"][0].split(",")
+    assert "organism" not in fields and "organism_name" in fields
+
+
+def test_ncbi_calls_from_several_threads_are_spaced(monkeypatch):
+    """GEO, SRA and Gene searches ran at once and all got HTTP 429."""
+    from biointel import core_resources as res
+    res.PACE.forget("ncbi_eutils")
+    clock = [0.0]
+    waits = []
+
+    def sleep(seconds):
+        waits.append(seconds)
+        clock[0] += seconds
+
+    url = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=gene"
+    for _ in range(3):
+        res.pace_host(url, sleep=sleep, now=lambda: clock[0])
+    assert len(waits) == 2 and all(w >= 1 / res.NCBI_PER_SECOND - 1e-9 for w in waits)
+    assert res.pace_host("https://rest.uniprot.org/x", sleep=sleep,
+                         now=lambda: clock[0]) == 0.0
+    res.PACE.forget("ncbi_eutils")

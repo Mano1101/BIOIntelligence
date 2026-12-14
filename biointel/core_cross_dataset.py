@@ -53,6 +53,8 @@ PORTAL_SOURCES = {
 }
 
 def _get_json(url: str, timeout: int = 22) -> Any:
+    from .core_resources import pace_host
+    pace_host(url)
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept":"application/json"})
     with urllib.request.urlopen(req, timeout=timeout) as response:
         return json.loads(response.read(16 * 1024 * 1024).decode("utf-8", "replace"))

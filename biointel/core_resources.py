@@ -474,6 +474,24 @@ class _Pace:
 
 PACE = _Pace()
 
+#: NCBI E-utilities allow three requests a second without an API key, per
+#: user, across every page. The dataset search sends GEO, SRA and Gene
+#: searches at once from separate threads and got HTTP 429 for all three on
+#: its first live run. Every call to eutils waits its turn here.
+NCBI_HOST = "eutils.ncbi.nlm.nih.gov"
+NCBI_PER_SECOND = 2.5
+_HOST_LOCK = __import__("threading").Lock()
+
+
+def pace_host(url: str, sleep: Callable[[float], None] = time.sleep,
+              now: Callable[[], float] = time.monotonic) -> float:
+    """Wait, if needed, before calling a host with a shared rate limit."""
+    host = (urllib.parse.urlsplit(url or "").hostname or "").lower()
+    if host != NCBI_HOST:
+        return 0.0
+    with _HOST_LOCK:
+        return PACE.wait("ncbi_eutils", NCBI_PER_SECOND, sleep=sleep, now=now)
+
 
 def _retry_after(headers: Any) -> float | None:
     """Seconds a server asked us to wait, if it asked in a form we can read."""
@@ -726,7 +744,8 @@ def health(key: str, *, timeout: int = 10,
 
     call = fetcher or fetch
     try:
-        envelope = call(item.health_url, timeout=timeout, attempts=1)
+        envelope = call(item.health_url, timeout=timeout, attempts=1,
+                        accept="application/json, text/plain;q=0.9")
     except ResourceError as error:
         report["detail"] = str(error)
         report["kind_of_problem"] = error.kind
