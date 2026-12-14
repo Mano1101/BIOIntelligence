@@ -49,4 +49,4 @@ def test_virtual_cell_output_is_explicitly_uncalibrated():
 def test_3d_cell_scene_is_generated(tmp_path):
     p=render_virtual_cell_3d(str(tmp_path/'cell.html'),'RAW 264.7')
     assert Path(p).is_file()
-    assert 'RAW 264.7' in Path(p).read_text()
+    assert 'RAW 264.7' in Path(p).read_text(encoding="utf-8")

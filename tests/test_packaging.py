@@ -326,7 +326,7 @@ def test_the_entry_point_and_module_launch_both_exist():
 
 def test_requirements_do_not_list_a_package_with_no_windows_build():
     lines = [line.split("#")[0].strip()
-             for line in (ROOT / "requirements.txt").read_text().splitlines()]
+             for line in (ROOT / "requirements.txt").read_text(encoding="utf-8").splitlines()]
     for line in filter(None, lines):
         assert not line.lower().startswith("pysam"), (
             "pysam has no Windows wheel; it belongs in the conda note, not "
@@ -348,7 +348,7 @@ def test_the_github_workflow_builds_checks_and_packages():
     candidates = sorted((ROOT / ".github" / "workflows").glob("*windows*.yml"))
     assert len(candidates) == 1, [p.name for p in candidates]
     yaml = pytest.importorskip("yaml")
-    spec = yaml.safe_load(candidates[0].read_text())
+    spec = yaml.safe_load(candidates[0].read_text(encoding="utf-8"))
     jobs = spec["jobs"]
     assert set(jobs) == {"build", "test"}, list(jobs)
 
@@ -367,14 +367,14 @@ def test_the_github_workflow_builds_checks_and_packages():
 
     test = jobs["test"]
     assert test["runs-on"].startswith("windows")
-    assert "run_tests.py" in candidates[0].read_text()
+    assert "run_tests.py" in candidates[0].read_text(encoding="utf-8")
     assert test["timeout-minutes"] >= build["timeout-minutes"], \
         "the suite is the slow job; it needs at least as long as the build"
 
 
 def test_the_workflow_gives_each_test_chunk_a_time_limit():
     """A chunk that never returns used to burn the whole job."""
-    body = (ROOT / ".github" / "workflows" / "windows-build.yml").read_text()
+    body = (ROOT / ".github" / "workflows" / "windows-build.yml").read_text(encoding="utf-8")
     assert "--timeout" in body
     runner = (ROOT / "tools" / "run_tests.py").read_text(encoding="utf-8")
     assert "TimeoutExpired" in runner
@@ -384,7 +384,7 @@ def test_the_workflow_gives_each_test_chunk_a_time_limit():
 def test_the_cloud_build_uses_the_same_chain_as_the_local_one():
     """Two chains drift, and the one nobody runs locally is the one that
     breaks."""
-    body = (ROOT / ".github" / "workflows" / "windows-build.yml").read_text()
+    body = (ROOT / ".github" / "workflows" / "windows-build.yml").read_text(encoding="utf-8")
     assert "packaging/BIOINTELLIGENCE.spec" in body
     assert "tools/run_tests.py" in body
     assert "install_optional.py" in body
@@ -506,7 +506,7 @@ def test_the_windows_checks_wait_for_a_windowed_executable():
     starting. Four CI runs failed that way with nothing wrong with the
     build.
     """
-    workflow = (ROOT / ".github" / "workflows" / "windows-build.yml").read_text()
+    workflow = (ROOT / ".github" / "workflows" / "windows-build.yml").read_text(encoding="utf-8")
     assert "Start-Process" in workflow and "WaitForExit" in workflow, \
         "the workflow does not wait for the application it is checking"
     assert '& "dist\\BIOINTELLIGENCE\\BIOINTELLIGENCE.exe" --self-check' not in workflow

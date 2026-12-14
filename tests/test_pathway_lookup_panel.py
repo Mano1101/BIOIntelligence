@@ -10,7 +10,7 @@ import os
 import pytest
 
 from biointel import core_pathway_db as pdb
-from tests.test_pathway_db import (
+from test_pathway_db import (
     REACTOME_MAPPING, REACTOME_PATHWAYS, REACTOME_RELATIONS,
     WIKIPATHWAYS_GMT, lines)
 
@@ -229,7 +229,7 @@ def panel_with_ids(qapp, store_path, tmp_path):
     """A panel whose NCBI gene table is loaded, as it is after a download."""
     from biointel import core_gene_ids as gene_ids
     from biointel.mod_pathway_lookup import GeneToPathwayTab
-    from tests.test_gene_ids import GENE_INFO
+    from test_gene_ids import GENE_INFO
 
     folder = os.path.dirname(store_path)
     with gene_ids.IdentifierIndex(
@@ -410,8 +410,11 @@ def test_the_round_trip_restores_onto_a_panel_that_had_nothing(
                              store_path=str(fresh / "pathways.sqlite"))
     try:
         assert "No pathway database is loaded yet" in empty.status.toPlainText()
-        pack.import_pack(target, empty.store_path, empty.ids_path)
+        # As manage() does: the tab lets go of the file first, because
+        # Windows cannot replace a database that is still open.
         empty.store.close()
+        empty.store = None
+        pack.import_pack(target, empty.store_path, empty.ids_path)
         empty._open_store()
         text = empty.status.toPlainText()
         assert "Reactome" in text and "WikiPathways" in text
@@ -438,8 +441,11 @@ def test_a_newly_arrived_database_is_ticked_so_the_search_can_see_it(
                              store_path=str(fresh / "pathways.sqlite"))
     try:
         assert not any(b.isChecked() for b in panel.source_boxes.values())
-        pack.import_pack(target, panel.store_path, panel.ids_path)
+        # As manage() does: the tab lets go of the file first, because
+        # Windows cannot replace a database that is still open.
         panel.store.close()
+        panel.store = None
+        pack.import_pack(target, panel.store_path, panel.ids_path)
         panel._open_store()
         assert panel.source_boxes["Reactome"].isChecked()
         assert panel.source_boxes["WikiPathways"].isChecked()

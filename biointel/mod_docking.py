@@ -288,6 +288,9 @@ class DockingPanel(QWidget, JobMixin):
 
         source = QGroupBox("1 · Protein conformation ensemble")
         sf = QFormLayout(source)
+        # Rows of a text box beside a taller button: with Windows' font
+        # metrics the default 8 px left a button 6 px over the next row.
+        sf.setSpacing(16)
         folderrow = QHBoxLayout()
         self.ensemble_folder = QLineEdit()
         self.ensemble_folder.setPlaceholderText("Folder containing multiple PDB / PDBQT models")
@@ -305,6 +308,7 @@ class DockingPanel(QWidget, JobMixin):
 
         ligand = QGroupBox("2 · Shared ligand and docking settings")
         lf = QFormLayout(ligand)
+        lf.setSpacing(16)
         ligrow = QHBoxLayout(); self.ensemble_ligand = QLineEdit()
         self.ensemble_ligand.setPlaceholderText("Prepared ligand .pdbqt")
         ligbrowse = QPushButton("Browse")

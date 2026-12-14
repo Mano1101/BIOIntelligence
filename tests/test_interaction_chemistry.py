@@ -60,6 +60,10 @@ def test_each_geometry_matches_what_was_built(report, kind):
 
 
 def test_the_hydrogen_bond_used_a_real_hydrogen(report):
+    # Hydrogens are placed by Open Babel, which installs from conda only. A
+    # pip-only environment -- the Windows runner -- has none to place, and
+    # the detector then says so in the report rather than inventing one.
+    pytest.importorskip("openbabel")
     record = _of(report, "hydrogen_bond")[0]
     assert "donor_hydrogen_acceptor_angle_deg" in record
     assert record["donor_hydrogen_acceptor_angle_deg"] >= chem.HBOND_DHA_MIN

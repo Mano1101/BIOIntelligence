@@ -1,0 +1,45 @@
+name: Online databases
+
+# Calls every online database the application uses, once, from a Windows
+# machine with a network, and lists which answered. The build environment
+# cannot reach any of them, so this is the only place the links are tested
+# for real. tools/check_online_links.py does the work; run it on your own
+# machine to check from there.
+#
+# It is red when any source could not be used. That can be the database's
+# fault rather than this code's, so read the list before changing anything:
+# each failed line gives the message the application shows and the error
+# behind it.
+
+on:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 3 * * 1"     # Mondays, 09:00 in India
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    name: Check every online database
+    runs-on: windows-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install requirements
+        run: |
+          python -m pip install --upgrade pip wheel
+          python -m pip install -r requirements.txt
+
+      - name: Call each database
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python tools/check_online_links.py

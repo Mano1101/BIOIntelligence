@@ -30,9 +30,20 @@ def test_blast_rejects_protein_letters_for_blastn():
         core_blast.remote_blast("MKWVTFISLL", "blastn", "nt", "a@b.co")
 
 
-def test_blast_accepts_the_same_letters_for_blastp():
-    """A protein query is valid for blastp; it fails later, at the network."""
-    with pytest.raises(Exception) as exc:
+def test_blast_accepts_the_same_letters_for_blastp(monkeypatch):
+    """A protein query is valid for blastp; it fails later, at the network.
+
+    The network step is replaced so that nothing is sent. Where the network
+    works -- a GitHub runner -- the real call submitted a blastp search of
+    nr and waited for NCBI's queue, which is what made a test chunk time out.
+    """
+    from Bio.Blast import NCBIWWW
+
+    def offline(*args, **kwargs):
+        raise ConnectionError("network replaced in this test")
+
+    monkeypatch.setattr(NCBIWWW, "qblast", offline)
+    with pytest.raises(ConnectionError) as exc:
         core_blast.remote_blast("MKWVTFISLL", "blastp", "nr", "a@b.co", max_hits=1)
     assert "invalid for" not in str(exc.value)
 

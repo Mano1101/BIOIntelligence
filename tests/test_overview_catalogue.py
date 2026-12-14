@@ -61,7 +61,7 @@ def test_the_overview_counters_come_from_real_data():
 
 def test_every_group_has_an_icon_the_chrome_can_draw():
     from biointel import ui_chrome
-    source = pathlib.Path(ui_chrome.__file__).read_text()
+    source = pathlib.Path(ui_chrome.__file__).read_text(encoding="utf-8")
     body = source[source.index("def draw_icon"):source.index("class Icon(")]
     drawable = set(re.findall(r'name == "([a-z_0-9]+)"', body))
     for names in re.findall(r'name in \(([^)]*)\)', body):
@@ -138,7 +138,7 @@ def test_no_label_contains_a_stray_mnemonic_ampersand(path):
     a typo in the shipped application. A literal ampersand has to be doubled.
     """
     bad = []
-    for line_number, line in enumerate(path.read_text().splitlines(), start=1):
+    for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
         for tab_label, widget_label in LABEL_CALLS.findall(line):
             text = tab_label or widget_label
             if not text:

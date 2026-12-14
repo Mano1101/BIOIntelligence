@@ -1,4 +1,5 @@
 import json
+import os
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -63,9 +64,12 @@ class ProteinAnnotationTests(unittest.TestCase):
             cp.fetch_uniprot_annotation("bad accession!")
 
     def test_annotation_export_preserves_provenance(self):
-        with tempfile.NamedTemporaryFile(suffix=".json") as tmp:
-            cp.export_annotation_json({"accession": "P04637", "source": "UniProtKB"}, [], tmp.name)
-            with open(tmp.name, encoding="utf-8") as handle:
+        # A folder, not NamedTemporaryFile: on Windows a NamedTemporaryFile
+        # cannot be opened a second time while it is still open.
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "annotation.json")
+            cp.export_annotation_json({"accession": "P04637", "source": "UniProtKB"}, [], path)
+            with open(path, encoding="utf-8") as handle:
                 saved = json.load(handle)
         self.assertEqual(saved["uniprot"]["source"], "UniProtKB")
         self.assertEqual(saved["interpro"], [])

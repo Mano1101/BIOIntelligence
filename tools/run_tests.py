@@ -138,6 +138,14 @@ def main():
         for line in tail.splitlines():
             if line.startswith("FAILED") or line.startswith("ERROR"):
                 print("   ", line)
+        # The summary keeps only the first line of each message, and some
+        # messages put the useful part on the lines after it (the overlap
+        # test lists the widgets there). pytest marks those lines "E ".
+        detail = [l for l in tail.splitlines() if l.startswith("E ")]
+        if detail:
+            print("    details:")
+            for line in detail[:60]:
+                print("     ", line)
         if not any(l.startswith(("FAILED", "ERROR")) for l in tail.splitlines()):
             print("    The process exited non-zero without naming a test. "
                   "Last lines:")

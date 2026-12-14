@@ -7,6 +7,7 @@ not cancel the other searches.
 """
 from __future__ import annotations
 
+from .core_resources import plain_failure
 import hashlib
 import json
 import sqlite3
@@ -52,6 +53,8 @@ PORTAL_SOURCES = {
 }
 
 def _get_json(url: str, timeout: int = 22) -> Any:
+    from .core_resources import pace_host
+    pace_host(url)
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept":"application/json"})
     with urllib.request.urlopen(req, timeout=timeout) as response:
         return json.loads(response.read(16 * 1024 * 1024).decode("utf-8", "replace"))
@@ -209,7 +212,8 @@ def search_cross_datasets(query: str, organism: str | None = None,
     if "imaging" in selected: jobs["IDR"]=lambda:search_idr(q,limit)
     # Reuse the tested, existing source adapters rather than duplicating them.
     if selected & {"genomics","proteins","pathways","networks","chemistry","disease","literature"}:
-        from .core_universal_research import CONNECTORS, ResearchCache
+        from .core_universal_research import (CONNECTORS, ResearchCache,
+                                              _takes_organism)
         mapping={
             "genomics":["NCBI Gene","Ensembl"],
             "proteins":["UniProt"],
@@ -223,7 +227,9 @@ def search_cross_datasets(query: str, organism: str | None = None,
             if category not in selected: continue
             for name in names:
                 fn=CONNECTORS[name]
-                if name in {"NCBI Gene","Ensembl","UniProt","Reactome"}:
+                # STRING and Open Targets take the organism too; a fixed list
+                # of names had left them out, so both failed every search.
+                if _takes_organism(fn):
                     jobs[name]=lambda fn=fn:fn(q,organism)
                 else:
                     jobs[name]=lambda fn=fn:fn(q)
@@ -254,7 +260,8 @@ def search_cross_datasets(query: str, organism: str | None = None,
                     statuses[name]={"status":"success" if rows else "no_results","record_count":len(rows)}
                 except Exception as exc:
                     statuses[name]={"status":"unavailable","record_count":0,
-                                    "detail":f"{type(exc).__name__}: {exc}"}
+                                    "detail":plain_failure(name,exc),
+                                    "technical":f"{type(exc).__name__}: {exc}"}
     if include_portals:
         records.extend(_search_portals(q))
     # Normalise legacy connector rows into the same navigation/result contract.

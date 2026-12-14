@@ -1,9 +1,10 @@
 """Gene-centric biological map assembly with explicit evidence provenance."""
 from __future__ import annotations
-import json, urllib.parse
+from .core_resources import plain_failure
+import json, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
-from .core_universal_research import _get_json, _record, ResearchCache
+from .core_universal_research import _get_json, _record, ResearchCache, reactome_entries
 
 GENE_ENGINE_VERSION = "0.1.0"
 SPECIES = {
@@ -23,7 +24,9 @@ def _ensembl_gene(symbol, organism):
         raise ValueError("Unsupported/ambiguous organism for Ensembl lookup. Use a supported species name.")
     url=f"https://rest.ensembl.org/lookup/symbol/{species}/{urllib.parse.quote(symbol)}?expand=1"
     req_url=url
-    import urllib.request
+    # urllib.request is imported with the module. Importing it here made
+    # "urllib" a local name for the whole function, so the quote() above
+    # raised UnboundLocalError and the Ensembl lookup never ran.
     req=urllib.request.Request(req_url,headers={"User-Agent":"BIOINTELLIGENCE-GeneIntelligence/0.1","Content-Type":"application/json"})
     with urllib.request.urlopen(req,timeout=20) as response:
         data=json.loads(response.read(12*1024*1024).decode("utf-8"))
@@ -72,7 +75,7 @@ def _reactome_gene_pathways(symbol, organism):
     species=organism or "Homo sapiens"
     params=urllib.parse.urlencode({"query":symbol,"species":species,"types":"Pathway","cluster":"true"})
     payload=_get_json("https://reactome.org/ContentService/search/query?"+params)
-    items=payload if isinstance(payload,list) else payload.get("results",[])
+    items=reactome_entries(payload)
     out=[]
     for item in items[:30]:
         rid=item.get("stId") or item.get("dbId")
@@ -160,11 +163,16 @@ def _string_expanded_network(symbol, organism, max_degree=1, interaction_limit=2
 def _clinvar_gene_variants(symbol, organism):
     if (organism or "").lower() not in ("human","homo sapiens"):
         raise ValueError("ClinVar connector currently supports human gene-symbol queries only.")
-    term=f'{symbol}[gene] AND human[orgn]'
+    # ClinVar holds human variants only; an organism term added nothing and
+    # may be why the first live run found no TP53 variants at all.
+    term=f'{symbol}[gene]'
     url="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?"+urllib.parse.urlencode(
         {"db":"clinvar","term":term,"retmax":100,"retmode":"json"})
     payload=_get_json(url)
-    ids=payload.get("esearchresult",{}).get("idlist",[])
+    result=payload.get("esearchresult",{})
+    if result.get("ERROR"):
+        raise ValueError(f"ClinVar did not accept the search: {result['ERROR']}")
+    ids=result.get("idlist",[])
     if not ids:return []
     summary_url="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?"+urllib.parse.urlencode(
         {"db":"clinvar","id":",".join(ids),"retmode":"json"})
@@ -206,7 +214,6 @@ def _ensembl_regulatory(gene_id, organism):
     species=SPECIES.get((organism or "human").lower())
     if not species: raise ValueError("Unsupported Ensembl species.")
     url=f"https://rest.ensembl.org/overlap/id/{urllib.parse.quote(gene_id)}?feature=regulatory;content-type=application/json"
-    import urllib.request
     req=urllib.request.Request(url,headers={"User-Agent":"BIOINTELLIGENCE-GeneIntelligence/0.1","Content-Type":"application/json"})
     with urllib.request.urlopen(req,timeout=20) as response:
         data=json.loads(response.read(8*1024*1024).decode("utf-8"))
@@ -238,7 +245,7 @@ def build_gene_intelligence(symbol: str, organism: str = "Homo sapiens",
         try:
             ensembl=_ensembl_gene(gene,org); records.extend(ensembl)
             statuses["Ensembl"]={"status":"success" if ensembl else "no_results","record_count":len(ensembl)}
-        except Exception as exc: statuses["Ensembl"]={"status":"unavailable","detail":f"{type(exc).__name__}: {exc}"}
+        except Exception as exc: statuses["Ensembl"]={"status":"unavailable","detail":plain_failure("Ensembl",exc),"technical":f"{type(exc).__name__}: {exc}"}
     else:
         ensembl=cache.get("Ensembl",org+"|"+gene,max_age_days=36500) or []
         records.extend(ensembl); statuses["Ensembl"]={"status":"offline_cache" if ensembl else "not_cached","record_count":len(ensembl)}
@@ -274,7 +281,8 @@ def build_gene_intelligence(symbol: str, organism: str = "Homo sapiens",
                         records.extend(result); cache.put(name,org+"|"+gene,result)
                         statuses[name]={"status":"success" if result else "no_results","record_count":len(result)}
                 except Exception as exc:
-                    statuses[name]={"status":"unavailable","detail":f"{type(exc).__name__}: {exc}"}
+                    statuses[name]={"status":"unavailable","detail":plain_failure(name,exc),
+                                   "technical":f"{type(exc).__name__}: {exc}"}
     else:
         for name in ["STRING","Reactome","ClinVar","GEO","Ensembl Regulation"]:
             if name in ("ClinVar",) and not include_variants:continue

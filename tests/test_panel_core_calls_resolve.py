@@ -24,7 +24,7 @@ PANELS = sorted(PACKAGE.glob("mod_*.py"))
 
 def _references(path: pathlib.Path):
     """(module, attribute, line) for every core_x.y / services.y in the file."""
-    tree = ast.parse(path.read_text())
+    tree = ast.parse(path.read_text(encoding="utf-8"))
     # Panels import these under short aliases -- `from . import core_protein as
     # cp` -- so the local name has to be mapped back to the real module.
     imported = {}

@@ -4,7 +4,8 @@ Live connectors are deliberately modular and return source-attributed records.
 Unavailable data are reported as unavailable; missing values are never fabricated.
 """
 from __future__ import annotations
-import hashlib, json, re, sqlite3, time, urllib.parse, urllib.request
+from .core_resources import plain_failure
+import hashlib, json, re, sqlite3, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
@@ -81,10 +82,20 @@ class ResearchCache:
                        (key, source, query, time.time(), json.dumps(payload, ensure_ascii=False)))
 
 def _get_json(url: str, timeout: int = 18) -> dict:
+    from .core_resources import pace_host
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=timeout) as response:
-        raw = response.read(8 * 1024 * 1024)
-        return json.loads(raw.decode("utf-8", errors="replace"))
+    for attempt in (1, 2):
+        pace_host(url)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as response:
+                raw = response.read(8 * 1024 * 1024)
+                return json.loads(raw.decode("utf-8", errors="replace"))
+        except urllib.error.HTTPError as error:
+            # One retry when a server asks us to slow down; a second 429
+            # goes to the page as "asked for fewer requests".
+            if error.code != 429 or attempt == 2:
+                raise
+            time.sleep(1.5)
 
 def _record(source, record_id, evidence, title, url, data, license_info="Not specified by API response",
             version=None, updated=None, grade="D"):
@@ -120,7 +131,9 @@ def _uniprot(query: str, organism: str | None):
     q = f"(gene_exact:{query} OR protein_name:{query})"
     if organism and organism.lower() in {"human","homo sapiens"}: q += " AND organism_id:9606"
     url="https://rest.uniprot.org/uniprotkb/search?" + urllib.parse.urlencode(
-        {"query":q,"format":"json","size":5,"fields":"accession,id,protein_name,gene_names,organism,length,cc_function,ft_domain,ft_act_site,xref_pdb"})
+        {"query":q,"format":"json","size":5,"fields":"accession,id,protein_name,gene_names,organism_name,length,cc_function,ft_domain,ft_act_site,xref_pdb"})
+    # "organism" is not a UniProt return field (organism_name is), and an
+    # unknown field makes UniProt answer HTTP 400 to the whole search.
     payload=_get_json(url)
     out=[]
     for d in payload.get("results",[]):
@@ -300,13 +313,31 @@ def _open_targets(query: str, organism: str | None):
     return parse_open_targets(payload, query)
 
 
+def reactome_entries(payload) -> list:
+    """The hits in a Reactome search answer, flattened.
+
+    With cluster=true Reactome groups hits by type: "results" holds one group
+    per type and the hits are under each group's "entries". Reading the
+    groups as hits found no stId on any of them, so every search reported
+    no pathways, even for TP53.
+    """
+    groups = payload if isinstance(payload, list) else (payload or {}).get("results", [])
+    flat = []
+    for group in groups or []:
+        if isinstance(group, dict) and isinstance(group.get("entries"), list):
+            flat.extend(e for e in group["entries"] if isinstance(e, dict))
+        elif isinstance(group, dict):
+            flat.append(group)
+    return flat
+
+
 def _reactome(query: str, organism: str | None):
     species = organism or "Homo sapiens"
     url="https://reactome.org/ContentService/search/query?" + urllib.parse.urlencode(
         {"query":query,"species":species,"types":"Pathway","cluster":"true"})
     payload=_get_json(url)
     out=[]
-    items=payload if isinstance(payload,list) else payload.get("results",[])
+    items=reactome_entries(payload)
     for d in items[:10]:
         rid=d.get("stId") or d.get("dbId")
         if rid:
@@ -365,6 +396,15 @@ CONNECTOR_NOTES = {
                      "licence": "CC0 1.0 for the platform data"},
 }
 
+def _takes_organism(fn) -> bool:
+    """Whether a connector takes the organism as its second argument."""
+    import inspect
+    try:
+        return len(inspect.signature(fn).parameters) >= 2
+    except (TypeError, ValueError):
+        return False
+
+
 def run_research(query: str, organism: str | None = None, online: bool = True,
                  cache_path: str | Path = "biointel_research_cache.sqlite",
                  selected_sources: list[str] | None = None) -> dict:
@@ -387,10 +427,11 @@ def run_research(query: str, organism: str | None = None, online: bool = True,
                 if cached is not None:
                     records.extend(cached); statuses[source]={"status":"cached","record_count":len(cached)}
                     continue
-                if source=="NCBI Gene": args=(query,organism)
-                elif source=="UniProt": args=(query,organism)
-                elif source=="Reactome": args=(query,organism)
-                else: args=(query,)
+                # Pass the organism to every connector that takes one. A list
+                # of names here left out Ensembl, STRING and Open Targets, so
+                # those three were called without it and failed every time
+                # with a TypeError, with or without a network.
+                args=(query,organism) if _takes_organism(fn) else (query,)
                 jobs[pool.submit(fn,*args)]=source
             for future in as_completed(jobs):
                 source=jobs[future]
@@ -398,7 +439,8 @@ def run_research(query: str, organism: str | None = None, online: bool = True,
                     result=future.result(); cache.put(source,query,result); records.extend(result)
                     statuses[source]={"status":"success" if result else "no_results","record_count":len(result)}
                 except Exception as exc:
-                    statuses[source]={"status":"unavailable","detail":f"{type(exc).__name__}: {exc}"}
+                    statuses[source]={"status":"unavailable","detail":plain_failure(source,exc),
+                                     "technical":f"{type(exc).__name__}: {exc}"}
     else:
         for source in sources:
             cached=cache.get(source,query,max_age_days=36500)
