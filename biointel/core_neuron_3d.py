@@ -5,7 +5,10 @@ identity, trace dendrites, or assign anatomical brain regions.
 """
 from __future__ import annotations
 import numpy as np
-from scipy import ndimage as ndi
+from .lazy_import import lazy_module
+
+# Loaded on first use: see lazy_import for why.
+ndi = lazy_module("scipy.ndimage")
 from skimage.morphology import skeletonize
 
 def _mask3d(value,name):

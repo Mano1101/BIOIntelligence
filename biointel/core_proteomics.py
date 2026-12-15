@@ -10,8 +10,11 @@ from pathlib import Path
 import csv
 import numpy as np
 import pandas as pd
-from scipy import stats
-from statsmodels.stats.multitest import multipletests
+from .lazy_import import lazy_attr, lazy_module
+
+# Loaded on first use: see lazy_import for why.
+stats = lazy_module("scipy.stats")
+multipletests = lazy_attr("statsmodels.stats.multitest", "multipletests")
 
 
 def read_quant_table(path: str, feature_column: str | None = None) -> tuple[pd.DataFrame, dict]:

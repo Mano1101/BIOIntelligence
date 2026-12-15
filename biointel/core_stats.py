@@ -15,10 +15,14 @@ import math
 from dataclasses import dataclass, field
 
 import numpy as np
-from scipy import stats
-from scipy.optimize import curve_fit
-from statsmodels.stats.multitest import multipletests
-from statsmodels.stats.power import TTestIndPower, FTestAnovaPower
+from .lazy_import import lazy_attr, lazy_module
+
+# Loaded on first use: see lazy_import for why.
+stats = lazy_module("scipy.stats")
+curve_fit = lazy_attr("scipy.optimize", "curve_fit")
+multipletests = lazy_attr("statsmodels.stats.multitest", "multipletests")
+TTestIndPower = lazy_attr("statsmodels.stats.power", "TTestIndPower")
+FTestAnovaPower = lazy_attr("statsmodels.stats.power", "FTestAnovaPower")
 
 
 # ===================================================================== helpers

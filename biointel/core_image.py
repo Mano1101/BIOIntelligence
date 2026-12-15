@@ -10,7 +10,10 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 import numpy as np
-from scipy import ndimage as ndi
+from .lazy_import import lazy_module
+
+# Loaded on first use: see lazy_import for why.
+ndi = lazy_module("scipy.ndimage")
 from skimage import color, exposure, feature, filters, measure, morphology, segmentation, util
 
 THRESHOLD_METHODS = ["Otsu", "Li", "Yen", "Triangle", "Mean", "Local (adaptive)", "Manual"]

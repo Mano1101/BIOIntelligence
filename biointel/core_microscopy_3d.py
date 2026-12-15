@@ -7,7 +7,10 @@ from __future__ import annotations
 import hashlib
 from pathlib import Path
 import numpy as np
-from scipy import ndimage as ndi
+from .lazy_import import lazy_module
+
+# Loaded on first use: see lazy_import for why.
+ndi = lazy_module("scipy.ndimage")
 from skimage import filters, measure
 
 def _stack(a, name="stack"):

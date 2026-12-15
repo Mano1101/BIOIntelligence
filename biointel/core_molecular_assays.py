@@ -2,8 +2,11 @@
 from __future__ import annotations
 import math
 import numpy as np
-from scipy.optimize import curve_fit
-from scipy import stats
+from .lazy_import import lazy_attr, lazy_module
+
+# Loaded on first use: see lazy_import for why.
+curve_fit = lazy_attr("scipy.optimize", "curve_fit")
+stats = lazy_module("scipy.stats")
 
 
 def qpcr_delta_delta_ct(rows, reference_gene: str, control_group: str):
