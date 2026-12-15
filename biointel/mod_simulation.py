@@ -1149,7 +1149,9 @@ class SimulationPanel(QWidget, JobMixin):
         note.setWordWrap(True)
         lay.addWidget(note)
         self.val_status = QTextBrowser()
-        self.val_status.setMinimumHeight(220)
+        # It stretches into whatever height is left. A larger floor squeezed
+        # the control rows above it on Windows, where text is taller.
+        self.val_status.setMinimumHeight(140)
         lay.addWidget(self.val_status, 1)
         self.val_dataset = None
         self.val_result = None
