@@ -697,7 +697,7 @@ class ResearchHubPanel(QWidget, JobMixin):
 
     def _techniques(self):
         w=QWidget(); l=QVBoxLayout(w); row=QHBoxLayout(); self.tech_query=QLineEdit(); self.tech_query.setPlaceholderText("e.g. Golgi-Cox, ELISA, flow cytometry, confocal")
-        b=QPushButton("Search technique catalogue"); b.clicked.connect(self.run_techniques); row.addWidget(self.tech_query,1); row.addWidget(b); l.addLayout(row)
+        b=QPushButton("Search technique catalogue"); b.setObjectName("primary"); b.clicked.connect(self.run_techniques); row.addWidget(self.tech_query,1); row.addWidget(b); l.addLayout(row)
         self.tech_out=self._output(); l.addWidget(self.tech_out,1); return w
     def run_techniques(self):
         try: self.tech_out.setPlainText(json.dumps(search_techniques(self.tech_query.text().strip()),indent=2,default=str))
@@ -738,7 +738,7 @@ class ResearchHubPanel(QWidget, JobMixin):
         self.se_target.setToolTip("A product name. Routes are published knowledge; unheld targets are refused, not invented.")
         f2.addRow("Target product", self.se_target)
         l.addWidget(box2)
-        d=QPushButton("Find routes to this product"); d.clicked.connect(self.run_strain_route); l.addWidget(d)
+        d=QPushButton("Find routes to this product"); d.setObjectName("primary"); d.clicked.connect(self.run_strain_route); l.addWidget(d)
         self.se_out=self._output(); l.addWidget(self.se_out,1); return w
 
     def run_strain_check(self):

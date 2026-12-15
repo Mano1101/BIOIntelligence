@@ -1245,7 +1245,7 @@
                     </widget>
                    </item>
                    <item>
-                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1.QPushButton1">
+                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1.primary1">
                      <property name="text">
                       <string>Align sequences</string>
                      </property>
@@ -1313,7 +1313,7 @@ Paste a second sequence here</string>
                   </widget>
                  </item>
                  <item>
-                  <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1.QPushButton2">
+                  <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1.QPushButton1">
                    <property name="text">
                     <string>Export alignment (TXT)</string>
                    </property>
@@ -1416,7 +1416,7 @@ Paste a second sequence here</string>
                     </widget>
                    </item>
                    <item>
-                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea6.QWidget1.QPushButton1">
+                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea6.QWidget1.primary1">
                      <property name="text">
                       <string>Search motif</string>
                      </property>
@@ -1464,7 +1464,7 @@ Paste a second sequence here</string>
                   </widget>
                  </item>
                  <item>
-                  <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea6.QWidget1.QPushButton2">
+                  <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea6.QWidget1.QPushButton1">
                    <property name="text">
                     <string>Export motif hits (CSV)</string>
                    </property>
@@ -1711,7 +1711,7 @@ Paste a second sequence here</string>
                     </widget>
                    </item>
                    <item>
-                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea8.QWidget1.QPushButton1">
+                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea8.QWidget1.primary1">
                      <property name="text">
                       <string>Find sites</string>
                      </property>
@@ -1741,7 +1741,7 @@ Paste a second sequence here</string>
                   </widget>
                  </item>
                  <item>
-                  <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea8.QWidget1.QPushButton2">
+                  <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea8.QWidget1.QPushButton1">
                    <property name="text">
                     <string>Export table (CSV)</string>
                    </property>
@@ -2123,7 +2123,7 @@ Paste a second sequence here</string>
                     </widget>
                    </item>
                    <item>
-                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea9.QWidget1.QPushButton1">
+                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea9.QWidget1.primary1">
                      <property name="text">
                       <string>Find ORFs</string>
                      </property>

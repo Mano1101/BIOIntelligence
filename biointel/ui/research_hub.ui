@@ -2015,7 +2015,7 @@
                 </widget>
                </item>
                <item>
-                <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.ResearchHubPanel1.ScrollTabWidget1.QScrollArea4.QWidget1.QPushButton3">
+                <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.ResearchHubPanel1.ScrollTabWidget1.QScrollArea4.QWidget1.primary1">
                  <property name="text">
                   <string>Find routes to this product</string>
                  </property>
@@ -2376,7 +2376,7 @@
                   </widget>
                  </item>
                  <item>
-                  <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.ResearchHubPanel1.ScrollTabWidget1.QScrollArea7.QWidget1.QPushButton1">
+                  <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.ResearchHubPanel1.ScrollTabWidget1.QScrollArea7.QWidget1.primary1">
                    <property name="text">
                     <string>Search technique catalogue</string>
                    </property>

@@ -2157,7 +2157,7 @@
                   </widget>
                  </item>
                  <item>
-                  <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.DockingPanel1.ScrollTabWidget1.QScrollArea4.QWidget1.QPushButton3">
+                  <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.DockingPanel1.ScrollTabWidget1.QScrollArea4.QWidget1.primary1">
                    <property name="text">
                     <string>Run Vina</string>
                    </property>
@@ -2430,7 +2430,7 @@
                   <number>6</number>
                  </property>
                  <item>
-                  <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.DockingPanel1.ScrollTabWidget1.QScrollArea5.QWidget1.QPushButton1">
+                  <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.DockingPanel1.ScrollTabWidget1.QScrollArea5.QWidget1.primary1">
                    <property name="text">
                     <string>Start</string>
                    </property>
@@ -2447,7 +2447,7 @@
                   </widget>
                  </item>
                  <item>
-                  <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.DockingPanel1.ScrollTabWidget1.QScrollArea5.QWidget1.QPushButton2">
+                  <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.DockingPanel1.ScrollTabWidget1.QScrollArea5.QWidget1.QPushButton1">
                    <property name="text">
                     <string>Stop</string>
                    </property>
@@ -2467,7 +2467,7 @@
                   </widget>
                  </item>
                  <item>
-                  <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.DockingPanel1.ScrollTabWidget1.QScrollArea5.QWidget1.QPushButton3">
+                  <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.DockingPanel1.ScrollTabWidget1.QScrollArea5.QWidget1.QPushButton2">
                    <property name="text">
                     <string>Save the frames as PDB</string>
                    </property>
@@ -2710,7 +2710,7 @@
                 </widget>
                </item>
                <item>
-                <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.DockingPanel1.ScrollTabWidget1.QScrollArea6.QWidget1.QPushButton1">
+                <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.DockingPanel1.ScrollTabWidget1.QScrollArea6.QWidget1.primary1">
                  <property name="text">
                   <string>Test the chosen pose</string>
                  </property>
@@ -4508,7 +4508,7 @@ A line with no name is numbered.</string>
                   <number>6</number>
                  </property>
                  <item>
-                  <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.DockingPanel1.ScrollTabWidget1.QScrollArea9.QWidget1.QPushButton1">
+                  <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.DockingPanel1.ScrollTabWidget1.QScrollArea9.QWidget1.primary1">
                    <property name="text">
                     <string>Dock</string>
                    </property>
@@ -4525,7 +4525,7 @@ A line with no name is numbered.</string>
                   </widget>
                  </item>
                  <item>
-                  <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.DockingPanel1.ScrollTabWidget1.QScrollArea9.QWidget1.QPushButton2">
+                  <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.DockingPanel1.ScrollTabWidget1.QScrollArea9.QWidget1.QPushButton1">
                    <property name="text">
                     <string>Stop</string>
                    </property>
@@ -4545,7 +4545,7 @@ A line with no name is numbered.</string>
                   </widget>
                  </item>
                  <item>
-                  <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.DockingPanel1.ScrollTabWidget1.QScrollArea9.QWidget1.QPushButton3">
+                  <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.DockingPanel1.ScrollTabWidget1.QScrollArea9.QWidget1.QPushButton2">
                    <property name="text">
                     <string>Save the chosen pose</string>
                    </property>
@@ -4562,7 +4562,7 @@ A line with no name is numbered.</string>
                   </widget>
                  </item>
                  <item>
-                  <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.DockingPanel1.ScrollTabWidget1.QScrollArea9.QWidget1.QPushButton4">
+                  <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.DockingPanel1.ScrollTabWidget1.QScrollArea9.QWidget1.QPushButton3">
                    <property name="text">
                     <string>Send the complex to Structure</string>
                    </property>

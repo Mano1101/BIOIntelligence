@@ -1137,9 +1137,9 @@ class SimulationPanel(QWidget, JobMixin):
         row.addWidget(self.btn_val_export)
         lay.addLayout(row)
 
-        self.val_status = QTextBrowser()
-        self.val_status.setMinimumHeight(220)
-        lay.addWidget(self.val_status, 1)
+        # The file's requirements sit with the controls that use it, above the
+        # results. Below a stretching results box the wrapped text was given
+        # one line's height and the box was drawn over the rest of it.
         note = QLabel(
             "Required CSV columns: time, species, condition, value. Optional: replicate. "
             "Use two condition labels consistently. All observations are retained. This is "
@@ -1148,6 +1148,9 @@ class SimulationPanel(QWidget, JobMixin):
         note.setObjectName("hint")
         note.setWordWrap(True)
         lay.addWidget(note)
+        self.val_status = QTextBrowser()
+        self.val_status.setMinimumHeight(220)
+        lay.addWidget(self.val_status, 1)
         self.val_dataset = None
         self.val_result = None
         return w
