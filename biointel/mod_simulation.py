@@ -1107,16 +1107,22 @@ class SimulationPanel(QWidget, JobMixin):
                                    "species_initial_scale", "parameter_set",
                                    "species_initial_set"])
         row.addWidget(self.val_mapping)
-        row.addWidget(QLabel("Model element"))
-        self.val_element = QComboBox()
-        self.val_element.setEditable(True)
-        row.addWidget(self.val_element, 1)
         row.addWidget(QLabel("Magnitude"))
         self.val_magnitude = QDoubleSpinBox()
         self.val_magnitude.setRange(0, 1e9)
         self.val_magnitude.setDecimals(6)
         self.val_magnitude.setValue(0.5)
         row.addWidget(self.val_magnitude)
+        row.addStretch(1)
+        lay.addLayout(row)
+
+        # The model element and its loader get their own row: on one row with
+        # the perturbation settings it was wider than the window on Windows.
+        row = QHBoxLayout()
+        row.addWidget(QLabel("Model element"))
+        self.val_element = QComboBox()
+        self.val_element.setEditable(True)
+        row.addWidget(self.val_element, 1)
         refresh = QPushButton("Load model elements")
         refresh.clicked.connect(self._refresh_validation_model_elements)
         row.addWidget(refresh)
@@ -1137,21 +1143,17 @@ class SimulationPanel(QWidget, JobMixin):
         row.addWidget(self.btn_val_export)
         lay.addLayout(row)
 
-        # The file's requirements sit with the controls that use it, above the
-        # results. Below a stretching results box the wrapped text was given
-        # one line's height and the box was drawn over the rest of it.
-        note = QLabel(
-            "Required CSV columns: time, species, condition, value. Optional: replicate. "
-            "Use two condition labels consistently. All observations are retained. This is "
-            "not a substitute for biological replicate-aware statistical analysis or an "
-            "independent validation cohort.")
-        note.setObjectName("hint")
-        note.setWordWrap(True)
-        lay.addWidget(note)
+        # What the file needs is shown in the results box until there are
+        # results. As a wrapped label beside a stretching box it was given too
+        # little height on Windows and the rows above were drawn over it.
         self.val_status = QTextBrowser()
-        # It stretches into whatever height is left. A larger floor squeezed
-        # the control rows above it on Windows, where text is taller.
         self.val_status.setMinimumHeight(140)
+        self.val_status.setHtml(
+            "<p><b>Required CSV columns:</b> time, species, condition, value. "
+            "Optional: replicate.</p><p>Use two condition labels consistently. All "
+            "observations are retained. This is not a substitute for biological "
+            "replicate-aware statistical analysis or an independent validation "
+            "cohort.</p>")
         lay.addWidget(self.val_status, 1)
         self.val_dataset = None
         self.val_result = None
