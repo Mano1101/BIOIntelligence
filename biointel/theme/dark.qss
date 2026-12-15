@@ -105,6 +105,19 @@ QMenu::item { padding: 6px 24px 6px 18px; border-radius: 5px; }
 QMenu::item:selected { background: #1b4260; color: #ffffff; }
 QMenu::item:disabled { color: #7d93a6; }
 QMenu::separator { height: 1px; background: #27506d; margin: 5px 8px; }
+/* Arrows for drop-downs and number boxes (shapes are in the polish sheet). */
+QComboBox::down-arrow { image: url(biointel:ui/chevron-down_dark.png); }
+QComboBox::down-arrow:disabled { image: url(biointel:ui/chevron-down_disabled.png); }
+QSpinBox::up-arrow, QDoubleSpinBox::up-arrow { image: url(biointel:ui/chevron-up_dark.png); }
+QSpinBox::down-arrow, QDoubleSpinBox::down-arrow { image: url(biointel:ui/chevron-down_dark.png); }
+QSpinBox::up-arrow:disabled, QDoubleSpinBox::up-arrow:disabled { image: url(biointel:ui/chevron-up_disabled.png); }
+QSpinBox::down-arrow:disabled, QDoubleSpinBox::down-arrow:disabled { image: url(biointel:ui/chevron-down_disabled.png); }
+QSpinBox::up-button:hover, QDoubleSpinBox::up-button:hover,
+QSpinBox::down-button:hover, QDoubleSpinBox::down-button:hover,
+QComboBox::drop-down:hover { background: #1d4560; }
+QTabBar QToolButton { background: #0f2a40; border: 1px solid #27506d; }
+QTabBar QToolButton:hover { background: #1d4560; border-color: #3fd0f5; }
+QTabBar QToolButton:disabled { background: #0b2033; }
 QComboBox QAbstractItemView {
     background: #0e2b42; color: #dceaf4;
     border: 1px solid #27506d; border-radius: 8px;

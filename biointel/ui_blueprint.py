@@ -102,6 +102,25 @@ LEAVES = {"Plot", "FigureCanvasQTAgg", "FigureCanvas", "QWebEngineView",
           "NavigationToolbar2QT", "QComboBox"}
 
 
+def class_name(item) -> str:
+    """The class an item is known by in the files.
+
+    A class can say it stands in for a Qt class (``BLUEPRINT_CLASS``) when it
+    only changes how something is sized, so swapping it in does not change a
+    single key in the files people have edited.
+    """
+    return getattr(type(item), "BLUEPRINT_CLASS", None) or type(item).__name__
+
+
+def passed_through(layout: QLayout) -> bool:
+    """A layout added only to arrange controls -- a row that wraps, say.
+
+    Named ``qt_...`` like Qt's own viewports and looked through the same way:
+    it gets no key of its own, and the controls in it keep theirs.
+    """
+    return layout.objectName().startswith("qt_")
+
+
 def _is_leaf(widget: QWidget) -> bool:
     return any(klass.__name__ in LEAVES for klass in type(widget).__mro__)
 
@@ -156,7 +175,7 @@ def assign_names(root: QWidget) -> dict[str, QWidget]:
     def _step(item, taken: dict[str, int]) -> str:
         base = item.objectName()
         if not base or base.startswith("qt_"):
-            base = type(item).__name__
+            base = class_name(item)
         taken[base] = taken.get(base, 0) + 1
         return f"{base}{taken[base]}"
 
@@ -164,7 +183,7 @@ def assign_names(root: QWidget) -> dict[str, QWidget]:
         taken: dict[str, int] = {}
         for index in range(layout.count()):
             child = layout.itemAt(index).layout()
-            if child is None:
+            if child is None or passed_through(child):
                 continue
             key = f"{prefix}.{_step(child, taken)}"
             found[key] = child
@@ -312,7 +331,7 @@ def _property_element(parent: ET.Element, name: str, kind: str, value) -> None:
 
 def _widget_element(widget: QWidget, custom: dict[str, str],
                     key: str) -> ET.Element:
-    klass = type(widget).__name__
+    klass = class_name(widget)
     if klass not in KNOWN_BASES:
         custom[klass] = _base_class(widget)
     element = ET.Element("widget", {"class": klass, "name": key})
@@ -363,7 +382,7 @@ def _widget_element(widget: QWidget, custom: dict[str, str],
 
 
 def _layout_element(layout: QLayout, key: str) -> ET.Element:
-    element = ET.Element("layout", {"class": type(layout).__name__,
+    element = ET.Element("layout", {"class": class_name(layout),
                                     "name": key})
     for name, (read, _, kind) in LAYOUT_PROPERTIES.items():
         try:
@@ -396,9 +415,17 @@ def export_page(page: QWidget, title: str = "") -> str:
         not edited in the file.
         """
         element = _layout_element(layout, keys[id(layout)])
+        _fill_layout(element, layout, placed)
+        return element
+
+    def _fill_layout(element: ET.Element, layout: QLayout, placed: set) -> None:
         for index in range(layout.count()):
             item = layout.itemAt(index)
             child_layout = item.layout()
+            if child_layout is not None and passed_through(child_layout):
+                # Its controls are written where the layout stands.
+                _fill_layout(element, child_layout, placed)
+                continue
             if child_layout is not None and id(child_layout) in keys:
                 node = ET.SubElement(element, "item")
                 node.append(_build_layout(child_layout, placed))
@@ -408,7 +435,6 @@ def export_page(page: QWidget, title: str = "") -> str:
                 placed.add(id(child_widget))
                 node = ET.SubElement(element, "item")
                 node.append(_build(child_widget))
-        return element
 
     def _build(widget: QWidget) -> ET.Element:
         element = _widget_element(widget, custom, keys[id(widget)])

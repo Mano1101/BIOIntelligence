@@ -18,6 +18,7 @@ from PySide6.QtWidgets import (QAbstractItemView, QFileDialog, QFrame, QGridLayo
 
 from .widgets import nav_icon, resource_path
 from .ui_tabs import ScrollTabWidget
+from .ui_flow import FlowLayout
 
 
 # Picture slots -------------------------------------------------------------
@@ -400,9 +401,11 @@ class HomePage(QWidget):
         left.setSpacing(2)
         t = QLabel("Welcome to <b>BIOINTELLIGENCE</b>")
         t.setObjectName("hero")
+        t.setWordWrap(True)
         left.addWidget(t)
         s = QLabel("A unified platform for molecular, cellular and experimental research.")
         s.setObjectName("hint")
+        s.setWordWrap(True)
         left.addWidget(s)
         row.addLayout(left, 1)
 
@@ -422,7 +425,9 @@ class HomePage(QWidget):
         atom = QLabel()
         atom.setPixmap(nav_icon("atom", "#2b6c97", 26).pixmap(26, 26))
         cl.addWidget(atom)
-        cl.addWidget(QLabel("Explore  \u00b7  Analyse  \u00b7  Discover"))
+        motto = QLabel("Explore  \u00b7  Analyse  \u00b7  Discover")
+        motto.setWordWrap(True)
+        cl.addWidget(motto)
         row.addWidget(chip, 0, Qt.AlignRight)
         return row
 
@@ -435,16 +440,20 @@ class HomePage(QWidget):
         h = QLabel(title)
         h.setObjectName("groupTitle")
         lay.addWidget(h)
+        # The cards wrap onto a second line when the window is narrow, so a
+        # group never runs off the right edge on a laptop screen.
         row = QHBoxLayout()
         row.setSpacing(10)
+        cards = FlowLayout(h_spacing=10, v_spacing=10)
+        cards.setObjectName("qt_cardFlow")    # invisible to the .ui file keys
+        row.addLayout(cards)
         for entry in items:
             card = ModuleCard(entry)
             card.clicked.connect(self.select)
             card.opened.connect(self.open_entry)
             card.picture_changed.connect(lambda: self.select(self.current))
             self.cards.append(card)
-            row.addWidget(card)
-        row.addStretch(1)
+            cards.addWidget(card)
         lay.addLayout(row)
         return box
 
