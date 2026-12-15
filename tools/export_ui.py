@@ -51,7 +51,10 @@ def main(argv: list[str] | None = None) -> int:
             # displayed; exporting those would put names in the file that are
             # not there when the application reads it back, and every key
             # after them would shift onto the wrong widget.
-            page = window.pages.widget(index)
+            # Pages are built the first time they are opened, so ask for
+            # this one; until then the stack holds an empty stand-in.
+            window.panel(index)
+            page = window.module_frames.get(index) or window.pages.widget(index)
             if page is None:
                 skipped.append((title, "the page has not been built"))
                 continue

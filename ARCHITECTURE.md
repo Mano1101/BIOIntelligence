@@ -118,10 +118,13 @@ currently flat. Moving them is a large mechanical change touching every
 import and every test while changing no behaviour, and the honest judgement is
 that it should happen incrementally, as modules are edited for other reasons.
 
-What is genuinely missing rather than differently arranged is: the analysis
-manifest described above, a workflow engine, cancellation on every long job
-rather than some, and a central external-tool registry. Those are features,
-and they are in the roadmap.
+A workflow engine with an analysis manifest now exists, as one flat module
+like the rest: `core_workflow.py`, with its page in `mod_workflow.py`. It
+covers analyses run as workflows; analyses run on the other pages still
+record a provenance sentence rather than a manifest. What is still missing
+is a manifest for those, cancellation on every long job rather than some,
+and a central external-tool registry. Those are features, and they are in
+the roadmap.
 
 ## Dependency direction
 

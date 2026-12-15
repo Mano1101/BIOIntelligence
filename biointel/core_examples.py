@@ -542,6 +542,12 @@ EXAMPLES: dict[str, dict] = {
                 "from the servers before anything is written.",
         "fields": {"preset": "essential"},
     },
+    "WorkflowPanel": {
+        "what": "The RNA-seq quick look template on a bulk count table "
+                "(3 control, 3 treated). Open the Run tab and press "
+                "Run workflow.",
+        "load": {"load_example": counts_csv},
+    },
     "CellViewerPanel": {
         "what": "A disk budget for the dataset planner. The cell model is "
                 "already drawn when the page opens.",

@@ -12,7 +12,7 @@ Version 1.0.0. Windows 11 x64, Python 3.11+, PySide6, CPU only.
 `requirements.txt` holds the fourteen packages the application imports in
 order to open. That is measured rather than judged: run
 `python tools/probe_startup_imports.py` and it launches the application,
-opens all 34 pages, and prints what was imported. The other seventeen are in
+opens all 35 pages, and prints what was imported. The other seventeen are in
 `requirements-optional.txt`, imported only by the page that uses them, and
 each page says so when its package is absent.
 
@@ -134,7 +134,7 @@ A full PyInstaller build was run here and the result was started:
     self-check passed
 
 That is `BIOINTELLIGENCE --self-check` inside the frozen application, not
-from source: it builds both windows, loads the catalogue, opens all 34 pages
+from source: it builds both windows, loads the catalogue, opens all 35 pages
 and checks the asset files are there. It is the first time anything in this
 project has been verified as a built application. The build script and the
 GitHub workflow both run it now, so a build that packages without its data

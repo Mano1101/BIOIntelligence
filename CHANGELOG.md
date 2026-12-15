@@ -71,6 +71,21 @@ Each fault has a test in `tests/test_packaging.py`.
 
 ### Latest changes in this release
 
+* **A Workflows page, and the engine behind it** (`core_workflow.py`,
+  `mod_workflow.py`). It covers the eight methods of catalogue section 11.1,
+  which had no page before. Steps are joined into a graph that is checked
+  for missing inputs and loops before it runs. Steps that do not depend on
+  each other run side by side within the processor and memory budget set on
+  the page. A run can be paused, resumed or cancelled between steps, and a
+  failed step is retried as often as its setting allows. Every run writes a
+  manifest (input files with SHA-256, every setting, every output's SHA-256,
+  software versions) and a W3C PROV provenance graph. A re-run reuses each
+  step whose settings and inputs are unchanged and warns when an input file
+  has changed. A run can be shared as a zip bundle or as an RO-Crate 1.1
+  folder. Three templates ship with it, and earlier runs are listed. The
+  operations are the application's own calculations from `core_stats`;
+  a workflow file can only name them, never run code of its own.
+  `tests/test_workflow_engine.py` covers each of the eight methods.
 * **The dashboard header no longer follows you into a method.** The full
   114-pixel band with the artwork belongs to the overview; opening a category
   or a method drops it to a 56-pixel bar, so the workspace gets the height

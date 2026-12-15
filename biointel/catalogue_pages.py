@@ -1,6 +1,6 @@
 """Which catalogue subcategories already have a working page, and which do not.
 
-The catalogue describes 326 methods. The application implements 34 pages. Those
+The catalogue describes 326 methods. The application implements 35 pages. Those
 are different numbers for a reason: a catalogue entry is a description of a
 technique, and a page is code that runs. This module is the join between them,
 and it is deliberately explicit rather than computed, because a wrong guess
@@ -93,6 +93,7 @@ PAGE_FOR_SUBCATEGORY: dict[str, str] = {
     "10.2 Cloud, Compute & Acquisition": "Packages",
 
     # 11 Workflow & Reproducibility Center
+    "11.1 Workflows & Provenance": "Workflows",
     "11.2 Reports & Figures": "Build Status",
 
     # 12 System & Tool Management
@@ -106,8 +107,6 @@ PAGE_FOR_SUBCATEGORY: dict[str, str] = {
 NO_PAGE_REASON: dict[str, str] = {
     "9.3 ML & Model Workbench":
         "no model-training workbench is implemented in this application",
-    "11.1 Workflows & Provenance":
-        "no workflow engine is implemented",
     "12.3 AI Governance (platform-wide)":
         "no governance page is implemented",
 }

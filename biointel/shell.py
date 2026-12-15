@@ -59,6 +59,7 @@ _PAGE_CLASSES = {
     "StructurePanel": "mod_structure",
     "TranscriptomicsPanel": "mod_transcriptomics",
     "ProteomicsPanel": "mod_proteomics",
+    "WorkflowPanel": "mod_workflow",
 }
 
 
@@ -88,7 +89,7 @@ NAV_TREE = [
     ("AI", "ai", ["BiOmni AI"]),
     ("Discovery", "discovery", ["Molecular Docking", "Discovery Lab", "Literature",
                                 "Experimental Design", "Research Hub", "Cell Viewer"]),
-    ("Projects", "projects", []),
+    ("Projects", "projects", ["Workflows"]),
     ("Data", "data", ["Packages"]),
     ("Help", "help", ["Build Status", "Help"]),
 ]
@@ -105,6 +106,7 @@ NAV_ITEMS = [
     "Discovery Lab", "Literature", "Experimental Design",
     "Build Status", "Help", "Experiment AI", "Research Hub", "Cell Viewer",
     "Molecular Biology", "Molecular Docking", "BiOmni AI", "Packages",
+    "Workflows",
 ]
 PAGE_INDEX = {name: i for i, name in enumerate(NAV_ITEMS)}
 
@@ -119,7 +121,7 @@ NAV_LAYOUT = ([(label, True) for label, _, _ in NAV_TREE]
  PAGE_DISCOVERY, PAGE_LITERATURE, PAGE_DESIGN, PAGE_STATUS,
  PAGE_HELP, PAGE_EXPERIMENT, PAGE_RESEARCH_HUB,
  PAGE_CELL_VIEWER, PAGE_MOLBIO, PAGE_DOCKING,
- PAGE_BIOMNI, PAGE_PACKAGES) = range(len(NAV_ITEMS))
+ PAGE_BIOMNI, PAGE_PACKAGES, PAGE_WORKFLOWS) = range(len(NAV_ITEMS))
 
 
 # ---------------------------------------------------------------------------
@@ -282,6 +284,9 @@ UTILITY_PAGES = [
     # Housekeeping rather than a scientific module: the Overview should not
     # present a downloader as something to analyse data with.
     ("page:Packages", "folder", "Packages"),
+    # Runs other modules' analyses in order and records them; it is how
+    # work is repeated and shared, not an analysis of its own.
+    ("page:Workflows", "network", "Workflows"),
 ]
 
 GROUP_BY_KEY = {g["key"]: g for g in MODULE_GROUPS}
@@ -579,10 +584,10 @@ class Shell(QMainWindow):
         self.file_table = self.dashboard.file_table
         # -- the working pages, built when they are first opened ----------
         #
-        # These used to be built here, all thirty-four of them, before the
+        # These used to be built here, all thirty-four of them (thirty-five now), before the
         # window appeared. That cost about fifteen seconds, and it was paid
         # again by every test that makes a window. Nobody opens
-        # thirty-four pages; most sessions open one or two.
+        # thirty-five pages; most sessions open one or two.
         #
         # So each is a factory now, called the first time its page is
         # asked for. The order matches NAV_ITEMS and the assert below
@@ -625,6 +630,7 @@ class Shell(QMainWindow):
             ("docking_panel", lambda: _page_class("DockingPanel")(self)),
             ("biomni_panel", lambda: _page_class("BiOmniPanel")(self)),
             ("packages_panel", lambda: _page_class("PackagesPanel")(self)),
+            ("workflow_panel", lambda: _page_class("WorkflowPanel")(self)),
         ]
         #: Attribute name -> its page index, for __getattr__.
         self._index_for_attr = {name: index
