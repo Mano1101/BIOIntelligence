@@ -23,6 +23,7 @@ from PySide6.QtWidgets import (
 
 from . import core_workflow as cw
 from .ui_tabs import ScrollSplitter, ScrollTabWidget
+from .widgets import explain_error
 
 STATE_COLOURS = {
     cw.DONE: "#2e9e5b", cw.CACHED: "#2e7d9e", cw.RUNNING: "#d08a00",
@@ -465,7 +466,7 @@ class WorkflowPanel(QWidget):
         try:
             self.workflow.remove(step.id)
         except cw.WorkflowError as error:
-            QMessageBox.information(self, "Workflows", str(error))
+            QMessageBox.information(self, "Workflows", explain_error(error))
             return
         self._refresh_steps()
 
@@ -580,7 +581,7 @@ class WorkflowPanel(QWidget):
         try:
             self.set_workflow(cw.Workflow.load(path))
         except (OSError, ValueError, KeyError) as error:
-            QMessageBox.warning(self, "Workflows", f"Could not open it: {error}")
+            QMessageBox.warning(self, "Workflows", f"Could not open it: {explain_error(error)}")
 
     def _save_workflow(self):
         self._name_changed()
@@ -595,7 +596,7 @@ class WorkflowPanel(QWidget):
         try:
             self.templates.save(self.workflow)
         except cw.WorkflowError as error:
-            QMessageBox.information(self, "Workflows", str(error))
+            QMessageBox.information(self, "Workflows", explain_error(error))
             return
         self._fill_templates()
         self.wf_template.setCurrentText(self.workflow.name)
@@ -637,7 +638,7 @@ class WorkflowPanel(QWidget):
                                     reuse=self.reuse.isChecked(),
                                     on_event=self._events.event.emit)
         except cw.WorkflowError as error:
-            QMessageBox.information(self, "Workflows", str(error))
+            QMessageBox.information(self, "Workflows", explain_error(error))
             return
         self._launch(self.runner.run)
 
@@ -657,7 +658,7 @@ class WorkflowPanel(QWidget):
                 outcome = job()
                 self._events.finished.emit(outcome, "")
             except Exception as error:          # noqa: BLE001 - shown
-                self._events.finished.emit(None, f"{type(error).__name__}: {error}")
+                self._events.finished.emit(None, explain_error(error))
 
         self._thread = threading.Thread(target=work, daemon=True)
         self._thread.start()
@@ -755,7 +756,7 @@ class WorkflowPanel(QWidget):
         try:
             manifest = cw.load_manifest(path)
         except (OSError, ValueError, cw.WorkflowError) as error:
-            QMessageBox.warning(self, "Workflows", f"Not a manifest: {error}")
+            QMessageBox.warning(self, "Workflows", f"Not a manifest: {explain_error(error)}")
             return
         self.manifest_path = path
         self._manifest = manifest
@@ -807,7 +808,7 @@ class WorkflowPanel(QWidget):
                                     memory_budget_mb=self.memory.value(),
                                     on_event=self._events.event.emit)
         except (cw.WorkflowError, OSError, ValueError) as error:
-            QMessageBox.warning(self, "Workflows", f"Could not re-run it: {error}")
+            QMessageBox.warning(self, "Workflows", f"Could not re-run it: {explain_error(error)}")
             return
         self.workflow = workflow
         self._refresh_steps()
@@ -872,7 +873,7 @@ class WorkflowPanel(QWidget):
         try:
             self.templates.delete(item.text())
         except cw.WorkflowError as error:
-            QMessageBox.information(self, "Workflows", str(error))
+            QMessageBox.information(self, "Workflows", explain_error(error))
             return
         self._fill_templates()
 
