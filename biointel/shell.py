@@ -71,7 +71,7 @@ def _page_class(name):
 from .mod_home import HomePage
 from . import ui_chrome
 from .widgets import apply_theme, nav_icon, resource_path, safe_name
-from .ui_polish import polish_module, make_module_scroll_area
+from .ui_polish import polish_module, make_module_scroll_area, settle_after_interface
 
 # (label, is_header). Headers are shown but cannot be selected.
 # Sidebar: a category per row, with its modules underneath. Collapsed it reads
@@ -322,8 +322,6 @@ class ModuleFrame(QWidget):
             trail.append(f'<span style="color:#0a1230;">{group["title"].upper()}</span>')
         trail.append(f'<span style="color:#0a1230;">{page_name.upper()}</span>')
         crumb.setText("&nbsp;&nbsp;/&nbsp;&nbsp;".join(trail))
-        bar.addWidget(crumb)
-        bar.addStretch(1)
         back = QPushButton("\u2039  " + (group["title"].replace("&", "&&")
                                           if group is not None else "Overview"))
         back.setObjectName("backChip")
@@ -332,7 +330,11 @@ class ModuleFrame(QWidget):
             back.clicked.connect(lambda: shell._group_selected(f"group:{group['key']}"))
         else:
             back.clicked.connect(lambda: shell.go(PAGE_OVERVIEW))
+        # Back first, then where you are: the same order as the category
+        # pages, so the way back is always in the top left corner.
         bar.addWidget(back)
+        bar.addWidget(crumb)
+        bar.addStretch(1)
         lay.addLayout(bar)
 
         card = QFrame()
@@ -796,6 +798,7 @@ class Shell(QMainWindow):
         else:
             self.pages.addWidget(frame)
         self._apply_interface_file(page_name, frame)
+        settle_after_interface(frame)
         return widget
 
     def frame(self, index: int):

@@ -21,7 +21,7 @@ from PySide6.QtGui import (
 )
 from PySide6.QtWidgets import (
     QApplication, QWidget, QHBoxLayout, QVBoxLayout, QGridLayout, QLabel,
-    QGraphicsDropShadowEffect, QSizePolicy,
+    QGraphicsDropShadowEffect, QSizePolicy, QBoxLayout,
 )
 
 # --------------------------------------------------------------------------
@@ -7964,7 +7964,11 @@ class StatChip(QWidget):
     def __init__(self, icon, value, caption, width, parent=None):
         super().__init__(parent)
         self.icon, self.value, self.caption = icon, value, caption
-        self.setFixedSize(width, 72)
+        # Wide enough for its own words: "12 Categories" was cut to
+        # "Categorie" in the fixed 150 px it was given.
+        need = 73 + max(QFontMetrics(font(27, QFont.Bold)).horizontalAdvance(value),
+                        QFontMetrics(font(16, QFont.Normal)).horizontalAdvance(caption)) + 22
+        self.setFixedSize(max(width, need), 72)
         shadow(self, 24, 5, 55)
 
     def paintEvent(self, _):
@@ -7992,7 +7996,9 @@ class ModuleTile(QWidget):
         super().__init__(parent)
         self.img, self.text = img, text
         self.hover = False
-        self.setFixedSize(112, 142)
+        # One size for every tile, wide enough for the longest caption
+        # ("Transcriptomics"), so no card needs tiles of its own size.
+        self.setFixedSize(116, 142)
         self.setCursor(Qt.PointingHandCursor)
 
     def enterEvent(self, e):
@@ -8286,6 +8292,13 @@ class TipBar(QWidget):
                    f"BIOINTELLIGENCE {APP_VERSION}")
 
 
+class _FieldPage(QWidget):
+    """The overview's scrolling page, on the overview's own light field."""
+
+    def paintEvent(self, _):
+        Content._paint_field(self)
+
+
 class Content(QWidget):
     """The overview.
 
@@ -8312,8 +8325,9 @@ class Content(QWidget):
         outer.setContentsMargins(0, 0, 0, 0)
         outer.setSpacing(0)
 
-        body = QWidget()
-        body.setAttribute(Qt.WA_TranslucentBackground)
+        # The page scrolls (see below), so it paints the light field itself:
+        # a scroll area does not show its parent's painting through.
+        body = _FieldPage()
         bl = QVBoxLayout(body)
         bl.setContentsMargins(23, 16, 22, 14)
         bl.setSpacing(0)
@@ -8377,7 +8391,7 @@ class Content(QWidget):
             ("dyn", "Dynamics")], index=3)
         c3 = CategoryCard("db", card_name(4, "Omics Analysis"), [
             ("trans", "Transcriptomics"), ("multi", "Multi-omics")],
-            wide_tiles=True, index=4)
+            index=4)
         c4 = CategoryCard("microscope", card_name(5, "Imaging & Experimental"), [
             ("img", "Cell\nImaging"), ("expr", "Expression\nAnalysis"),
             ("cyto", "Cytometry")], index=5)
@@ -8394,24 +8408,63 @@ class Content(QWidget):
         # pixels plus spacing, and the content area is narrower than that
         # once the navigation is on the left -- so they were drawn on top of
         # one another. The grid shares whatever width there is instead.
+        # Each card is at least as wide as its own heading and tiles, and the
+        # grid has three columns when three such cards fit and two when they
+        # do not (see resizeEvent). With a fixed three columns and a 320 px
+        # floor, a 1366-wide screen drew the tiles over one another and cut
+        # the card titles short.
         for card in self._cards:
-            card.setMinimumWidth(320)
             card.setMinimumHeight(238)
             card.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Preferred)
-
-        grid.addWidget(c1, 0, 0)
-        grid.addWidget(c2, 0, 1)
-        grid.addWidget(c3, 0, 2)
-        grid.addWidget(c4, 1, 0, Qt.AlignTop)
-        grid.addWidget(c5, 1, 1, Qt.AlignTop)
-        for column in (0, 1, 2):
-            grid.setColumnStretch(column, 1)
+        self._grid = grid
+        self._columns = 0
+        self._top = top
+        self._top_left = left
+        self._stats = stats
         grid.setContentsMargins(0, 0, 0, 0)
+        self._place_cards(3)
         bl.addLayout(grid)
         bl.addStretch(1)
 
-        outer.addWidget(body, 1)
+        # On a short screen two columns of cards are taller than the window,
+        # so the page scrolls rather than squeezing the cards flat.
+        from PySide6.QtWidgets import QFrame, QScrollArea
+        scroll = QScrollArea()
+        scroll.setObjectName("overviewScroll")
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QFrame.NoFrame)
+        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        # The light field is painted by the scrolling page itself; a scroll
+        # area does not show its parent's painting through.
+        body.paintEvent = lambda _e, w=body: self._paint_field(w)
+        scroll.setWidget(body)
+        outer.addWidget(scroll, 1)
         outer.addWidget(TipBar())
+
+    def _place_cards(self, columns):
+        if columns == self._columns:
+            return
+        self._columns = columns
+        for card in self._cards:
+            self._grid.removeWidget(card)
+        for column in range(3):
+            self._grid.setColumnStretch(column, 1 if column < columns else 0)
+        for i, card in enumerate(self._cards):
+            self._grid.addWidget(card, i // columns, i % columns)
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        width = event.size().width() - 45          # the page's side margins
+        card = max(c.minimumSizeHint().width() for c in self._cards)
+        self._place_cards(3 if width >= 3 * card + 2 * 20 else 2)
+        # The counts sit beside the greeting when there is room for both,
+        # and under it when there is not, instead of on top of it.
+        need = (self._top_left.sizeHint().width()
+                + self._stats.sizeHint().width() + 24)
+        side_by_side = width >= need
+        self._top.setDirection(QBoxLayout.LeftToRight if side_by_side
+                               else QBoxLayout.TopToBottom)
+        self._top.setSpacing(0 if side_by_side else 16)
 
     def _subcount(self, index):
         if 0 <= index < len(self._categories):
@@ -8419,9 +8472,13 @@ class Content(QWidget):
         return 0
 
     def paintEvent(self, _):
-        p = QPainter(self)
+        self._paint_field(self)
+
+    @staticmethod
+    def _paint_field(widget):
+        p = QPainter(widget)
         p.setRenderHint(QPainter.Antialiasing)
-        r = self.rect()
+        r = widget.rect()
         g = QLinearGradient(QPointF(0, 0), QPointF(r.width(), r.height()))
         g.setColorAt(0.0, QColor("#c6e5fd"))
         g.setColorAt(0.5, QColor("#cde9fe"))
@@ -8820,7 +8877,9 @@ class BackButton(QWidget):
         super().__init__(parent)
         self.text = text
         self.hover = False
-        self.setFixedSize(104, 36)
+        # Sized to its label: the fixed 104 px cut "Overview" to "Overviev".
+        need = 34 + QFontMetrics(font(15, QFont.DemiBold)).horizontalAdvance(text) + 16
+        self.setFixedSize(max(104, need), 36)
         self.setCursor(Qt.PointingHandCursor)
 
     def enterEvent(self, e):
@@ -9334,6 +9393,16 @@ def app_icon():
     return icon
 
 
+class _FooterLabel(QLabel):
+    """The footer's status text, which says when it changes."""
+
+    changed = Signal()
+
+    def setText(self, text):
+        super().setText(text)
+        self.changed.emit()
+
+
 class MainWindow(QWidget):
     """The original window, with the catalogue stacked behind the overview.
 
@@ -9348,7 +9417,10 @@ class MainWindow(QWidget):
         self.setWindowTitle(f"BIOINTELLIGENCE {APP_VERSION}")
         self.setWindowIcon(app_icon())
         self.resize(1672, 911)
-        self.setMinimumSize(1500, 860)
+        # Small enough for a 1366 x 768 laptop, or a 1920 x 1080 screen at
+        # 150 % scaling (1280 x 720 usable). At the old 1500 x 860 the window
+        # ran off the edge of both.
+        self.setMinimumSize(1200, 680)
 
         self.catalogue = Catalogue()
 
@@ -9384,10 +9456,14 @@ class MainWindow(QWidget):
         # A thin line under the stack: what a working page reports, and
         # what was narrowed down to get there. The shell's own status bar
         # is not on screen here.
-        footer = QHBoxLayout()
+        # It is hidden while empty: an empty line left a grey band across
+        # the bottom of every screen.
+        self.footer_bar = QWidget()
+        self.footer_bar.setObjectName("pageFooter")
+        footer = QHBoxLayout(self.footer_bar)
         footer.setContentsMargins(18, 4, 18, 6)
         footer.setSpacing(12)
-        self.page_status = QLabel("")
+        self.page_status = _FooterLabel("")
         self.page_status.setObjectName("hint")
         self.page_status.setWordWrap(True)
         footer.addWidget(self.page_status, 1)
@@ -9396,7 +9472,9 @@ class MainWindow(QWidget):
         self.show_all_button.clicked.connect(self.show_all_tools)
         self.show_all_button.setVisible(False)
         footer.addWidget(self.show_all_button, 0)
-        root.addLayout(footer)
+        root.addWidget(self.footer_bar)
+        self.page_status.changed.connect(self._sync_footer)
+        self._sync_footer()
 
         self.header.data_button.clicked.connect(self.show_reference_data)
 
@@ -9412,6 +9490,10 @@ class MainWindow(QWidget):
         self._report_state()
         if self.catalogue.error:
             print(self.catalogue.error)
+
+    def _sync_footer(self):
+        self.footer_bar.setVisible(bool(self.page_status.text())
+                                   or not self.show_all_button.isHidden())
 
     def _report_state(self):
         """What the sidebar button says, from what can actually be checked."""
@@ -9466,6 +9548,9 @@ class MainWindow(QWidget):
         if category is None:
             return
         self._current = index
+        # Light the category in the sidebar too. Opened from an overview
+        # card, the sidebar used to keep "Overview" lit.
+        self.sidebar.select_index(index)
         self._page_open = None
         self._came_from_method = None
         self.header.setVisible(True)
@@ -9594,6 +9679,9 @@ class MainWindow(QWidget):
             self.stack.addWidget(frame)          # this re-parents it here
             self._page_frames[frame] = page
         self._page_open = page
+        # The sidebar shows the category the method came from; a page
+        # opened from the header belongs to none, so nothing is lit.
+        self.sidebar.select_index(self._current if method else -2)
         # Compact, not hidden. Hiding it took the logo off every screen
         # where work actually happens.
         self.header.setVisible(True)
@@ -9631,6 +9719,7 @@ class MainWindow(QWidget):
         tab would be worse than the problem.
         """
         self.show_all_button.setVisible(False)
+        self._sync_footer()
         self._focused_tabs = None
         tabs = self._tab_widget(frame)
         if tabs is None or tabs.count() < 2:
@@ -9649,6 +9738,7 @@ class MainWindow(QWidget):
         tabs.tabBar().setVisible(False)
         self._focused_tabs = tabs
         self.show_all_button.setVisible(True)
+        self._sync_footer()
 
     def show_all_tools(self):
         """Put the rest of the page's tools back on screen."""
@@ -9656,6 +9746,7 @@ class MainWindow(QWidget):
             self._focused_tabs.tabBar().setVisible(True)
             self._focused_tabs = None
         self.show_all_button.setVisible(False)
+        self._sync_footer()
         self.page_status.setText("Showing every tool on this page.")
 
     def _show_record_instead(self, method, why):

@@ -7,7 +7,7 @@ import platform
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
-    QAbstractItemView, QDoubleSpinBox, QFileDialog, QHBoxLayout, QHeaderView, QLabel,
+    QAbstractItemView, QDoubleSpinBox, QFileDialog, QFormLayout, QHBoxLayout, QHeaderView, QLabel,
     QLineEdit, QMessageBox, QPushButton, QSpinBox, QSplitter, QTableWidget,
     QTableWidgetItem, QTabWidget, QTextBrowser, QVBoxLayout, QWidget,
 )
@@ -110,26 +110,29 @@ class GenomePanel(QWidget, JobMixin):
             row.addWidget(btn)
             ll.addLayout(row)
 
+        # One caption and field per line, captions in one column: the way
+        # the other parameter panels here (Docking, Molecular Biology) and
+        # desktop callers' settings dialogs read. Six fields in two wrapping
+        # rows came out ragged, and on Windows the last row ran into the
+        # button below it.
         ll.addWidget(QLabel("<b>Calling thresholds</b>"))
-        grid = QHBoxLayout()
+        grid = QFormLayout()
         self.min_depth = QSpinBox(); self.min_depth.setRange(1, 10000); self.min_depth.setValue(10)
         self.min_alt = QSpinBox(); self.min_alt.setRange(1, 10000); self.min_alt.setValue(3)
         self.min_af = QDoubleSpinBox(); self.min_af.setRange(0.01, 1.0)
         self.min_af.setSingleStep(0.05); self.min_af.setValue(0.20)
         for lbl, wid in (("Min depth", self.min_depth), ("Min alt reads", self.min_alt),
                          ("Min allele fraction", self.min_af)):
-            grid.addWidget(QLabel(lbl)); grid.addWidget(wid)
-        grid.addStretch(1)
+            grid.addRow(QLabel(lbl), wid)
         ll.addLayout(grid)
 
-        grid2 = QHBoxLayout()
+        grid2 = QFormLayout()
         self.min_bq = QSpinBox(); self.min_bq.setRange(0, 93); self.min_bq.setValue(20)
         self.min_mq = QSpinBox(); self.min_mq.setRange(0, 255); self.min_mq.setValue(20)
         self.sample = QLineEdit("sample")
         for lbl, wid in (("Min base quality", self.min_bq), ("Min mapping quality", self.min_mq),
                          ("Sample name", self.sample)):
-            grid2.addWidget(QLabel(lbl)); grid2.addWidget(wid)
-        grid2.addStretch(1)
+            grid2.addRow(QLabel(lbl), wid)
         ll.addLayout(grid2)
 
         self.btn_call = QPushButton("Call variants and write VCF")

@@ -277,19 +277,60 @@ class Card(QFrame):
 # ------------------------------------------------------------------ theme
 UI_POLISH_QSS = """
 /* Shared readability layer: consistent spacing, clear controls and tables. */
-QPushButton { min-height: 32px; padding: 7px 11px; }
-QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox { min-height: 30px; padding: 4px 7px; }
-QGroupBox { margin-top: 16px; padding: 12px 10px 10px 10px; }
-QGroupBox::title { padding: 0 6px; }
-QTabBar::tab { min-height: 27px; padding: 7px 13px; margin-right: 2px; }
+
+/* One control height everywhere: a button, a text field, a drop-down and a
+   number box are all 34 px tall, so a field and the button beside it sit on
+   the same line instead of the button standing 8 px proud of it. */
+QPushButton { min-height: 20px; padding: 6px 14px; border-radius: 8px; }
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox { min-height: 22px; max-height: 22px;
+                                                 padding: 5px 8px; }
+/* The one main action of a panel is a step taller (38 px), never more. */
+QPushButton#primary { min-height: 20px; padding: 8px 18px; border-radius: 8px; }
+
+/* Drop-downs and number boxes. Once a stylesheet gives these a border, Qt
+   stops drawing the platform arrow and leaves a bare box with a stray edge
+   on the right. These rules put a proper arrow back, in a fixed-width slot
+   that does not move the text. The arrow pictures themselves are named in
+   the light and dark sheets, because their colour belongs to the theme. */
+QComboBox { padding-right: 28px; }
+QComboBox::drop-down { subcontrol-origin: padding; subcontrol-position: center right;
+                       width: 26px; border: none; background: transparent; }
+QComboBox::down-arrow { width: 10px; height: 10px; }
+QSpinBox, QDoubleSpinBox { padding-right: 26px; }
+QSpinBox::up-button, QDoubleSpinBox::up-button {
+    subcontrol-origin: border; subcontrol-position: top right;
+    width: 24px; border: none; background: transparent;
+    margin: 3px 3px 0 0; border-top-right-radius: 6px; }
+QSpinBox::down-button, QDoubleSpinBox::down-button {
+    subcontrol-origin: border; subcontrol-position: bottom right;
+    width: 24px; border: none; background: transparent;
+    margin: 0 3px 3px 0; border-bottom-right-radius: 6px; }
+QSpinBox::up-arrow, QDoubleSpinBox::up-arrow,
+QSpinBox::down-arrow, QDoubleSpinBox::down-arrow { width: 9px; height: 9px; }
+
+/* Group boxes: the title sits on the frame at the same inset as the
+   contents below it, on every page. */
+QGroupBox { margin-top: 18px; padding: 14px 12px 12px 12px; }
+QGroupBox::title { subcontrol-origin: margin; subcontrol-position: top left;
+                   left: 12px; padding: 0 4px; }
+
+/* Tabs: the scroll arrows that appear when a page has more tabs than fit get
+   their own solid buttons, so they no longer sit on top of the last tab's
+   text. */
+QTabBar::tab { min-height: 20px; padding: 7px 14px; margin-right: 2px; }
+QTabBar::scroller { width: 52px; }
+QTabBar QToolButton { border-radius: 6px; margin: 3px 1px; }
+
 QHeaderView::section { padding: 7px 8px; min-height: 24px; }
 QTableWidget, QTableView { selection-background-color: #d8effb; }
 QScrollArea#moduleScrollArea { border: none; background: transparent; }
 QSplitter::handle { margin: 2px; }
+QAbstractScrollArea::corner { background: transparent; border: none; }
 """
 
 
 def apply_theme(app, dark: bool = True):
+    _register_theme_images()
     app.setStyle("Fusion")
     if dark:
         pal = QPalette()
@@ -315,6 +356,17 @@ def apply_theme(app, dark: bool = True):
                           + _sheet("command_center", COMMAND_CENTER_QSS)
                           + _sheet("ui_polish", UI_POLISH_QSS))
         _mpl_theme(dark=False)
+
+
+def _register_theme_images() -> None:
+    """Let the stylesheets name pictures as ``biointel:ui/NAME.png``.
+
+    A url in a stylesheet is otherwise read relative to the working folder,
+    which is wherever the application happened to be started from. The
+    search path points it at the package's own assets, frozen or not.
+    """
+    from PySide6.QtCore import QDir
+    QDir.setSearchPaths("biointel", [resource_path("assets")])
 
 
 def _sheet(name: str, fallback: str) -> str:
@@ -555,6 +607,19 @@ QMenu::item {{ padding: 6px 24px 6px 18px; border-radius: 5px; }}
 QMenu::item:selected {{ background: #1b4260; color: #ffffff; }}
 QMenu::item:disabled {{ color: #7d93a6; }}
 QMenu::separator {{ height: 1px; background: #27506d; margin: 5px 8px; }}
+/* Arrows for drop-downs and number boxes (shapes are in the polish sheet). */
+QComboBox::down-arrow {{ image: url(biointel:ui/chevron-down_dark.png); }}
+QComboBox::down-arrow:disabled {{ image: url(biointel:ui/chevron-down_disabled.png); }}
+QSpinBox::up-arrow, QDoubleSpinBox::up-arrow {{ image: url(biointel:ui/chevron-up_dark.png); }}
+QSpinBox::down-arrow, QDoubleSpinBox::down-arrow {{ image: url(biointel:ui/chevron-down_dark.png); }}
+QSpinBox::up-arrow:disabled, QDoubleSpinBox::up-arrow:disabled {{ image: url(biointel:ui/chevron-up_disabled.png); }}
+QSpinBox::down-arrow:disabled, QDoubleSpinBox::down-arrow:disabled {{ image: url(biointel:ui/chevron-down_disabled.png); }}
+QSpinBox::up-button:hover, QDoubleSpinBox::up-button:hover,
+QSpinBox::down-button:hover, QDoubleSpinBox::down-button:hover,
+QComboBox::drop-down:hover {{ background: #1d4560; }}
+QTabBar QToolButton {{ background: #0f2a40; border: 1px solid #27506d; }}
+QTabBar QToolButton:hover {{ background: #1d4560; border-color: #3fd0f5; }}
+QTabBar QToolButton:disabled {{ background: #0b2033; }}
 QComboBox QAbstractItemView {{
     background: #0e2b42; color: #dceaf4;
     border: 1px solid #27506d; border-radius: 8px;
@@ -798,6 +863,19 @@ QMenu::item { padding: 6px 24px 6px 18px; border-radius: 5px; }
 QMenu::item:selected { background: #e3f4fb; color: #0a1230; }
 QMenu::item:disabled { color: #93a6b6; }
 QMenu::separator { height: 1px; background: #dde8f0; margin: 5px 8px; }
+/* Arrows for drop-downs and number boxes (shapes are in the polish sheet). */
+QComboBox::down-arrow { image: url(biointel:ui/chevron-down.png); }
+QComboBox::down-arrow:disabled { image: url(biointel:ui/chevron-down_disabled.png); }
+QSpinBox::up-arrow, QDoubleSpinBox::up-arrow { image: url(biointel:ui/chevron-up.png); }
+QSpinBox::down-arrow, QDoubleSpinBox::down-arrow { image: url(biointel:ui/chevron-down.png); }
+QSpinBox::up-arrow:disabled, QDoubleSpinBox::up-arrow:disabled { image: url(biointel:ui/chevron-up_disabled.png); }
+QSpinBox::down-arrow:disabled, QDoubleSpinBox::down-arrow:disabled { image: url(biointel:ui/chevron-down_disabled.png); }
+QSpinBox::up-button:hover, QDoubleSpinBox::up-button:hover,
+QSpinBox::down-button:hover, QDoubleSpinBox::down-button:hover,
+QComboBox::drop-down:hover { background: #e3f4fb; }
+QTabBar QToolButton { background: #ffffff; border: 1px solid #d7e4ec; }
+QTabBar QToolButton:hover { background: #e3f4fb; border-color: #19c6f0; }
+QTabBar QToolButton:disabled { background: #f1f5f8; }
 QComboBox QAbstractItemView {
     background: #ffffff; color: #0a1230;
     border: 1px solid #c8d8e4; border-radius: 8px;

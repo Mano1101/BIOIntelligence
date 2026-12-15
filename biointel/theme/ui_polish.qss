@@ -13,12 +13,52 @@
  */
 
 /* Shared readability layer: consistent spacing, clear controls and tables. */
-QPushButton { min-height: 32px; padding: 7px 11px; }
-QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox { min-height: 30px; padding: 4px 7px; }
-QGroupBox { margin-top: 16px; padding: 12px 10px 10px 10px; }
-QGroupBox::title { padding: 0 6px; }
-QTabBar::tab { min-height: 27px; padding: 7px 13px; margin-right: 2px; }
+
+/* One control height everywhere: a button, a text field, a drop-down and a
+   number box are all 34 px tall, so a field and the button beside it sit on
+   the same line instead of the button standing 8 px proud of it. */
+QPushButton { min-height: 20px; padding: 6px 14px; border-radius: 8px; }
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox { min-height: 22px; max-height: 22px;
+                                                 padding: 5px 8px; }
+/* The one main action of a panel is a step taller (38 px), never more. */
+QPushButton#primary { min-height: 20px; padding: 8px 18px; border-radius: 8px; }
+
+/* Drop-downs and number boxes. Once a stylesheet gives these a border, Qt
+   stops drawing the platform arrow and leaves a bare box with a stray edge
+   on the right. These rules put a proper arrow back, in a fixed-width slot
+   that does not move the text. The arrow pictures themselves are named in
+   the light and dark sheets, because their colour belongs to the theme. */
+QComboBox { padding-right: 28px; }
+QComboBox::drop-down { subcontrol-origin: padding; subcontrol-position: center right;
+                       width: 26px; border: none; background: transparent; }
+QComboBox::down-arrow { width: 10px; height: 10px; }
+QSpinBox, QDoubleSpinBox { padding-right: 26px; }
+QSpinBox::up-button, QDoubleSpinBox::up-button {
+    subcontrol-origin: border; subcontrol-position: top right;
+    width: 24px; border: none; background: transparent;
+    margin: 3px 3px 0 0; border-top-right-radius: 6px; }
+QSpinBox::down-button, QDoubleSpinBox::down-button {
+    subcontrol-origin: border; subcontrol-position: bottom right;
+    width: 24px; border: none; background: transparent;
+    margin: 0 3px 3px 0; border-bottom-right-radius: 6px; }
+QSpinBox::up-arrow, QDoubleSpinBox::up-arrow,
+QSpinBox::down-arrow, QDoubleSpinBox::down-arrow { width: 9px; height: 9px; }
+
+/* Group boxes: the title sits on the frame at the same inset as the
+   contents below it, on every page. */
+QGroupBox { margin-top: 18px; padding: 14px 12px 12px 12px; }
+QGroupBox::title { subcontrol-origin: margin; subcontrol-position: top left;
+                   left: 12px; padding: 0 4px; }
+
+/* Tabs: the scroll arrows that appear when a page has more tabs than fit get
+   their own solid buttons, so they no longer sit on top of the last tab's
+   text. */
+QTabBar::tab { min-height: 20px; padding: 7px 14px; margin-right: 2px; }
+QTabBar::scroller { width: 52px; }
+QTabBar QToolButton { border-radius: 6px; margin: 3px 1px; }
+
 QHeaderView::section { padding: 7px 8px; min-height: 24px; }
 QTableWidget, QTableView { selection-background-color: #d8effb; }
 QScrollArea#moduleScrollArea { border: none; background: transparent; }
 QSplitter::handle { margin: 2px; }
+QAbstractScrollArea::corner { background: transparent; border: none; }
