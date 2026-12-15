@@ -848,7 +848,7 @@
                      </widget>
                     </item>
                     <item>
-                     <layout class="QHBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.GenomePanel1.ScrollTabWidget1.QScrollArea2.QWidget1.ScrollSplitter1.QScrollArea2.QWidget1.QVBoxLayout1.QHBoxLayout3">
+                     <layout class="QFormLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.GenomePanel1.ScrollTabWidget1.QScrollArea2.QWidget1.ScrollSplitter1.QScrollArea2.QWidget1.QVBoxLayout1.QFormLayout1">
                       <property name="spacing">
                        <number>8</number>
                       </property>
@@ -951,7 +951,7 @@
                      </layout>
                     </item>
                     <item>
-                     <layout class="QHBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.GenomePanel1.ScrollTabWidget1.QScrollArea2.QWidget1.ScrollSplitter1.QScrollArea2.QWidget1.QVBoxLayout1.QHBoxLayout4">
+                     <layout class="QFormLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.GenomePanel1.ScrollTabWidget1.QScrollArea2.QWidget1.ScrollSplitter1.QScrollArea2.QWidget1.QVBoxLayout1.QFormLayout2">
                       <property name="spacing">
                        <number>8</number>
                       </property>
