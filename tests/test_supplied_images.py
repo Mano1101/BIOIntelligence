@@ -141,8 +141,8 @@ def test_an_item_with_nothing_is_reported_not_filled():
 # -- the installed set -----------------------------------------------------
 
 def test_every_item_has_a_picture():
-    """12 categories + 65 subcategories + 394 methods, after the 289-topic
-    map was merged in. Read from the unified catalogue rather than written
+    """12 categories + 53 subcategories + 326 methods, after the 289-topic
+    map was merged in and its duplicates folded. Read from the unified catalogue rather than written
     here, so the count follows the registry."""
     import json
     from pathlib import Path
@@ -175,7 +175,7 @@ def test_the_installed_counts_match_what_arrived():
 @pytest.mark.parametrize("key", [
     "01 Research Command Center",
     "7.1 Flow Cytometry",
-    "10.1 NCBI Resources",                # a subcategory the 289-map added
+    "10.1 Public Repositories",           # where the map's NCBI topics now sit
 ])
 def test_known_items_resolve_to_a_labelled_picture(key, qapp):
     found = pics.supplied_for(key)

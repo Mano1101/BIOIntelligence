@@ -40,6 +40,12 @@ def third_party_imports():
                 found |= {a.name.split(".")[0] for a in node.names}
             elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
                 found.add(node.module.split(".")[0])
+            # biointel.lazy_import defers an import until first use; the
+            # module it names is still one the code imports.
+            elif isinstance(node, ast.Call) and getattr(node.func, "id", "") in (
+                    "lazy_module", "lazy_attr") and node.args \
+                    and isinstance(node.args[0], ast.Constant):
+                found.add(str(node.args[0].value).split(".")[0])
     return {name for name in found
             if name not in standard and name not in local
             and name != "biointel"}

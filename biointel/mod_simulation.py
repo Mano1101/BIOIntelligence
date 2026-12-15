@@ -1107,16 +1107,22 @@ class SimulationPanel(QWidget, JobMixin):
                                    "species_initial_scale", "parameter_set",
                                    "species_initial_set"])
         row.addWidget(self.val_mapping)
-        row.addWidget(QLabel("Model element"))
-        self.val_element = QComboBox()
-        self.val_element.setEditable(True)
-        row.addWidget(self.val_element, 1)
         row.addWidget(QLabel("Magnitude"))
         self.val_magnitude = QDoubleSpinBox()
         self.val_magnitude.setRange(0, 1e9)
         self.val_magnitude.setDecimals(6)
         self.val_magnitude.setValue(0.5)
         row.addWidget(self.val_magnitude)
+        row.addStretch(1)
+        lay.addLayout(row)
+
+        # The model element and its loader get their own row: on one row with
+        # the perturbation settings it was wider than the window on Windows.
+        row = QHBoxLayout()
+        row.addWidget(QLabel("Model element"))
+        self.val_element = QComboBox()
+        self.val_element.setEditable(True)
+        row.addWidget(self.val_element, 1)
         refresh = QPushButton("Load model elements")
         refresh.clicked.connect(self._refresh_validation_model_elements)
         row.addWidget(refresh)
@@ -1137,17 +1143,18 @@ class SimulationPanel(QWidget, JobMixin):
         row.addWidget(self.btn_val_export)
         lay.addLayout(row)
 
+        # What the file needs is shown in the results box until there are
+        # results. As a wrapped label beside a stretching box it was given too
+        # little height on Windows and the rows above were drawn over it.
         self.val_status = QTextBrowser()
-        self.val_status.setMinimumHeight(220)
+        self.val_status.setMinimumHeight(140)
+        self.val_status.setHtml(
+            "<p><b>Required CSV columns:</b> time, species, condition, value. "
+            "Optional: replicate.</p><p>Use two condition labels consistently. All "
+            "observations are retained. This is not a substitute for biological "
+            "replicate-aware statistical analysis or an independent validation "
+            "cohort.</p>")
         lay.addWidget(self.val_status, 1)
-        note = QLabel(
-            "Required CSV columns: time, species, condition, value. Optional: replicate. "
-            "Use two condition labels consistently. All observations are retained. This is "
-            "not a substitute for biological replicate-aware statistical analysis or an "
-            "independent validation cohort.")
-        note.setObjectName("hint")
-        note.setWordWrap(True)
-        lay.addWidget(note)
         self.val_dataset = None
         self.val_result = None
         return w

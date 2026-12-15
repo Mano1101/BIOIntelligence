@@ -164,7 +164,10 @@ class TranscriptomicsPanel(QWidget, JobMixin):
             df=cd.load_table(path)
             cols=[str(c) for c in df.columns]
             self.sc_gene_col.clear()
-            self.sc_gene_col.addItems([c for c in cols if not np.issubdtype(df[c].dtype,np.number)] or cols[:1])
+            # pandas' own test: np.issubdtype cannot read pandas 3's string
+            # columns and raised on every table with a gene-name column.
+            from pandas.api.types import is_numeric_dtype
+            self.sc_gene_col.addItems([c for c in cols if not is_numeric_dtype(df[c])] or cols[:1])
             self.sc_path.setText(path)
             self.sc_df=df
             self.sc_status.setText(f"Loaded table: {len(df)} genes/rows and {len(cols)-1} candidate cell columns.")

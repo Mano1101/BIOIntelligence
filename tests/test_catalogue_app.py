@@ -1,6 +1,6 @@
 """Tests for the catalogue front door and its hand-off to the working pages.
 
-The thing being guarded here is the join between a catalogue of 394 described
+The thing being guarded here is the join between a catalogue of 326 described
 methods and an application that implements 34 pages. Two ways that join can
 lie:
 
@@ -51,8 +51,8 @@ def test_the_catalogue_is_installed():
 def test_the_catalogue_holds_what_was_reconciled(catalogue, methods):
     assert len(catalogue["categories"]) == 12
     assert len({(c["name"], s["name"]) for c in catalogue["categories"]
-                for s in c["subs"]}) == 65
-    assert len(methods) == 394
+                for s in c["subs"]}) == 53
+    assert len(methods) == 326
 
 
 def test_every_method_has_an_id_and_a_name(methods):
@@ -67,10 +67,17 @@ def test_method_ids_are_unique(methods):
 
 
 def test_the_v7_methods_kept_their_canonical_ids(methods):
-    """298 came from the workbook with an ID of their own; 96 are new."""
+    """298 came from the workbook with an ID of their own and 96 from the
+    topic map. 68 of those were the same job listed twice and are folded
+    (tools/fold_duplicate_methods.py): 294 workbook IDs and 32 new remain,
+    and every folded ID is still on the entry that took it in."""
     canonical = [m for m in methods if "-NEW-" not in m["id"]]
-    assert len(canonical) == 298
-    assert len(methods) - len(canonical) == 96
+    assert len(canonical) == 294
+    assert len(methods) - len(canonical) == 32
+    folded = [i for m in methods for i in m.get("folded_ids", [])]
+    assert len(folded) == 68
+    assert len(set(folded)) == 68
+    assert not set(folded) & {m["id"] for m in methods}
 
 
 def test_every_method_has_a_picture(methods):
@@ -120,8 +127,8 @@ def test_a_method_with_a_page_names_a_real_one(methods):
 
 def test_the_split_between_implemented_and_not_is_what_was_measured(methods):
     with_page = [m for m in methods if m["page"]]
-    assert len(with_page) == 340
-    assert len(methods) - len(with_page) == 54
+    assert len(with_page) == 309
+    assert len(methods) - len(with_page) == 17
 
 
 def test_reason_for_an_unknown_subcategory_is_still_a_reason():
@@ -134,8 +141,8 @@ def test_the_window_loads_the_catalogue(qapp):
     from biointel.catalogue_ui import MainWindow
     window = MainWindow()
     assert window.catalogue.error == ""
-    assert window.catalogue.counts == {"categories": 12, "subcategories": 65,
-                                       "methods": 394}
+    assert window.catalogue.counts == {"categories": 12, "subcategories": 53,
+                                       "methods": 326}
 
 
 def test_the_sidebar_lists_overview_plus_every_category(qapp):
@@ -174,8 +181,8 @@ def test_opening_a_method_goes_straight_to_the_page_that_runs_it(qapp):
     """Choosing a method is choosing to run it.
 
     It used to open the catalogue record -- seven tabs of specification --
-    with the page that does the work behind a further button. 340 of the
-    394 methods name a page, and for those the record was never what was
+    with the page that does the work behind a further button. 309 of the
+    326 methods name a page, and for those the record was never what was
     being asked for.
     """
     from biointel.catalogue_ui import MainWindow

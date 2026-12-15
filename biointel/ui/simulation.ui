@@ -1737,24 +1737,6 @@ k_deactivation</string>
                  </property>
                 </widget>
                </item>
-               <item>
-                <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SimulationPanel1.ScrollTabWidget1.QScrollArea3.QWidget1.hint2">
-                 <!-- style name: hint -->
-                 <property name="text">
-                  <string>Required CSV columns: time, species, condition, value. Optional: replicate. Use two condition labels consistently. All observations are retained. This is not a substitute for biological replicate-aware statistical analysis or an independent validation cohort.</string>
-                 </property>
-                 <property name="minimumHeight">
-                  <number>18</number>
-                 </property>
-                 <property name="font">
-                  <font>
-                   <family>Segoe UI Variable Text</family>
-                   <bold>false</bold>
-                   <italic>false</italic>
-                  </font>
-                 </property>
-                </widget>
-               </item>
               </layout>
              </widget>
             </widget>

@@ -2,6 +2,13 @@
 
 Written 9 December 2026, against the build in `build/windows-1.0.0`.
 
+> **Update, 15 December 2026.** The numbers below are from 9 December. Since
+> then 68 methods that were listed twice (FlowSOM, BLAST, FCS import,
+> Transformations and others) have been folded into the method they
+> duplicated, keeping their names as "also listed as", and the clashing
+> subcategory numbers were fixed. The catalogue now holds 326 methods in 53
+> subcategories. `tools/fold_duplicate_methods.py` lists every fold and why.
+
 MM's report: *"application is partly good and there's a lot in it, but it
 isn't organised. If I click one method, only that one should come up — but
 everything comes. Click ELISA and PCR is sitting right beside it."*

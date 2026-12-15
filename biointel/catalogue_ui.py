@@ -8674,7 +8674,11 @@ class MethodTile(QWidget):
         self.hover = False
         self.setFixedSize(196, 176)
         self.setCursor(Qt.PointingHandCursor)
-        self.setToolTip(method.get("principle") or method.get("name", ""))
+        tip = method.get("principle") or method.get("name", "")
+        # A method that absorbed a duplicate still answers to the other name.
+        if method.get("also_known_as"):
+            tip += "\nAlso listed as: " + "; ".join(method["also_known_as"])
+        self.setToolTip(tip)
 
     def enterEvent(self, e):
         self.hover = True
@@ -9002,8 +9006,8 @@ class Workspace(PageBase):
     #:
     #: Seven tabs of specification is what the catalogue record holds, and
     #: it was shown because it was there. But a method is chosen in order to
-    #: run it, and 340 of the 394 now open the page that runs them without
-    #: coming through here at all. What is left is the 54 with nothing to
+    #: run it, and 309 of the 326 now open the page that runs them without
+    #: coming through here at all. What is left is the 17 with nothing to
     #: open, and for those the useful answer is short: what the method is,
     #: what it would need, and why there is no page yet. The rest of the
     #: record is still here, on the third tab, for anyone building it.
@@ -9151,7 +9155,10 @@ class Workspace(PageBase):
     def _fields(self):
         m = self.method
         if self.tab == 0:
-            return [("Principle", m.get("principle"), ""),
+            # Only a method that absorbed a duplicate has another name.
+            aliases = ([("Also listed as", "; ".join(m["also_known_as"]), "")]
+                       if m.get("also_known_as") else [])
+            return [("Principle", m.get("principle"), "")] + aliases + [
                     ("Implementation status", m.get("status"), ""),
                     ("Known limits and failure modes", m.get("limits"), ""),
                     ("Nothing has been run here", "",
@@ -9562,11 +9569,11 @@ class MainWindow(QWidget):
     def open_method(self, method, prefer_page=True):
         """Open a method.
 
-        Straight to the page that does the work, when there is one. 340 of
-        the 394 methods name a page, and for those the specification was
+        Straight to the page that does the work, when there is one. 309 of
+        the 326 methods name a page, and for those the specification was
         never what was wanted on screen -- the point of choosing a method is
         to run it. The specification is still a click away, on the page
-        itself, for the 54 that have nothing to open and for anyone who
+        itself, for the 17 that have nothing to open and for anyone who
         wants to read it.
         """
         category = self.catalogue.category(self._current)

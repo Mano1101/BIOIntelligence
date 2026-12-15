@@ -2,7 +2,8 @@
 
 The problem
 -----------
-394 methods open 30 pages, and those pages hold 204 tabs between them. So
+Several hundred methods open 30 pages, and those pages hold 204 tabs
+between them. So
 choosing "Standard curve (ELISA)" opened the Lab Assays page with ELISA,
 Western blot, qPCR, enzyme kinetics and dose-response all side by side, and
 choosing qPCR opened exactly the same screen. The catalogue knew which
@@ -25,12 +26,13 @@ Three outcomes, and the interface says which it got:
 
 Why the matching alone is not enough
 ------------------------------------
-It was measured against the real catalogue before any of this was written.
-Of the 340 methods that open a page: 37 open a page with no tabs and are
-already one thing; 108 cover a tab's wording confidently; 25 cover one
-weakly; and 170 share nothing with any tab on their own page. So wording
-settles about a third of it, and the remaining 195 are decisions someone
-has to make and write down. :data:`TAB_FOR_METHOD` is where they go, and
+It was measured against the real catalogue before any of this was written,
+when it still listed 394 methods with their duplicates. Of the 340 that
+opened a page: 37 open a page with no tabs and are already one thing;
+108 cover a tab's wording confidently; 25 cover one weakly; and 170 share
+nothing with any tab on their own page. So wording settles about a third
+of it, and the remaining 195 are decisions someone has to make and write
+down. :data:`TAB_FOR_METHOD` is where they go, and
 :func:`coverage` reports how many are still outstanding.
 
 That number is meant to be read, not hidden. A mapping that guessed the

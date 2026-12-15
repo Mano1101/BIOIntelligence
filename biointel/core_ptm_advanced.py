@@ -9,8 +9,12 @@ from __future__ import annotations
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from scipy.stats import fisher_exact, ttest_ind
-from statsmodels.stats.multitest import multipletests
+from .lazy_import import lazy_attr, lazy_module
+
+# Loaded on first use: see lazy_import for why.
+fisher_exact = lazy_attr("scipy.stats", "fisher_exact")
+ttest_ind = lazy_attr("scipy.stats", "ttest_ind")
+multipletests = lazy_attr("statsmodels.stats.multitest", "multipletests")
 
 
 REQUIRED_QUANT = {"protein_id", "position", "modification", "sample", "intensity"}

@@ -330,8 +330,37 @@ QAbstractScrollArea::corner { background: transparent; border: none; }
 
 
 def apply_theme(app, dark: bool = True):
+    """Switch the whole application to the dark or the light theme.
+
+    Qt restyles every widget in the application when the stylesheet
+    changes, and calls back into Python for many of them on the way. If
+    Python's garbage collector ran during that walk it could delete a widget
+    -- a closed dialog, a window nobody holds any more -- that Qt was still
+    walking over, and the application crashed inside Qt with no Python error.
+    So the garbage is collected first, while nothing is being walked, and
+    collection waits until the restyle is over.
+    """
+    import gc
+    gc.collect()
+    was_enabled = gc.isenabled()
+    gc.disable()
+    try:
+        _apply_theme(app, dark)
+    finally:
+        if was_enabled:
+            gc.enable()
+
+
+def _apply_theme(app, dark: bool):
     _register_theme_images()
-    app.setStyle("Fusion")
+    # Set the base style once. Replacing it while windows are open deletes
+    # the style their stylesheets are still drawn through, and the next
+    # setStyleSheet then crashed inside Qt -- which is what switching the
+    # theme a second time did. Fusion is already in place after the first
+    # call, so changing theme only swaps palette and stylesheet.
+    if not app.property("biointelFusionSet"):
+        app.setStyle("Fusion")
+        app.setProperty("biointelFusionSet", True)
     if dark:
         pal = QPalette()
         pal.setColor(QPalette.Window, QColor(INK))

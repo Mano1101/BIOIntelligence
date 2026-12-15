@@ -8,8 +8,8 @@ from __future__ import annotations
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
-    QAbstractItemView, QComboBox, QHBoxLayout, QHeaderView, QLabel, QTableWidget,
-    QTableWidgetItem, QVBoxLayout, QWidget,
+    QAbstractItemView, QApplication, QComboBox, QHBoxLayout, QHeaderView, QLabel, QTableWidget,
+    QPushButton, QTableWidgetItem, QVBoxLayout, QWidget,
 )
 from PySide6.QtGui import QColor
 
@@ -431,6 +431,19 @@ class StatusPanel(QWidget):
         # pages. Done when the page is shown instead, by which time this
         # one exists.
         self.interface.setText("<b>Editable interface</b> \u2014 checking\u2026")
+        # Checking every page means building every page, which takes several
+        # seconds and froze this page the first time it was opened. So the
+        # report covers the pages already opened, and this button does the
+        # full check when someone actually wants it.
+        check_row = QHBoxLayout()
+        self.check_all = QPushButton("Check every page's interface file")
+        self.check_all.setToolTip(
+            "Builds every page so the report covers all of them. "
+            "Takes a few seconds the first time.")
+        self.check_all.clicked.connect(self._check_every_page)
+        check_row.addWidget(self.check_all)
+        check_row.addStretch(1)
+        lay.addLayout(check_row)
         self._fill()
 
     def showEvent(self, event):
@@ -439,7 +452,14 @@ class StatusPanel(QWidget):
             self._interface_checked = True
             self.refresh_interface()
 
-    def refresh_interface(self):
+    def _check_every_page(self):
+        QApplication.setOverrideCursor(Qt.WaitCursor)
+        try:
+            self.refresh_interface(every_page=True)
+        finally:
+            QApplication.restoreOverrideCursor()
+
+    def refresh_interface(self, every_page=False):
         """Say what the editable theme and interface files did to this launch.
 
         An edit that changed nothing should say so. Without this the user
@@ -457,11 +477,10 @@ class StatusPanel(QWidget):
             return
         from_file = [name for name, entry in theme["sheets"].items()
                      if entry["present"]]
-        # Every page, not just the ones opened so far: a page's file is
-        # applied when the page is built, and this report is read to find
-        # out whether an edit took effect.
+        # A page's file is applied when the page is built, so without
+        # every_page this covers the pages opened so far, and says so.
         gather = getattr(self.shell, "interface_report_all", None)
-        if callable(gather):
+        if every_page and callable(gather):
             reports = list(gather())
         else:
             reports = list(getattr(self.shell, "interface_reports", []) or [])
@@ -477,6 +496,8 @@ class StatusPanel(QWidget):
             f" Page files found: {interface['file_count']}"
             + (f", applied to {len(applied)} page(s) making {changes} changes"
                if applied else "")
+            + ("" if every_page else
+               " (pages opened so far; the button below checks every page)")
             + (f"; {unmatched} name(s) in those files matched nothing on the "
                "page and were skipped" if unmatched else "")
             + ".",

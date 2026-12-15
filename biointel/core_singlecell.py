@@ -7,10 +7,13 @@ for a validated Scanpy/Seurat workflow.
 from __future__ import annotations
 import numpy as np
 import pandas as pd
-from scipy import stats
-from statsmodels.stats.multitest import multipletests
-from sklearn.decomposition import PCA
-from sklearn.cluster import KMeans
+from .lazy_import import lazy_attr, lazy_module
+
+# Loaded on first use: see lazy_import for why.
+stats = lazy_module("scipy.stats")
+multipletests = lazy_attr("statsmodels.stats.multitest", "multipletests")
+PCA = lazy_attr("sklearn.decomposition", "PCA")
+KMeans = lazy_attr("sklearn.cluster", "KMeans")
 
 
 def counts_from_frame(df: pd.DataFrame, gene_col: str) -> tuple[list[str], list[str], np.ndarray]:

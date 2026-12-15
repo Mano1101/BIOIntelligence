@@ -239,6 +239,7 @@ class DockingPanel(QWidget, JobMixin):
 
         buttons = QHBoxLayout()
         self.btn_dock = QPushButton("Dock")
+        self.btn_dock.setObjectName("primary")
         self.btn_dock.clicked.connect(self.run_dock)
         self.btn_dock_stop = QPushButton("Stop")
         self.btn_dock_stop.clicked.connect(self.stop_dock)
@@ -1367,6 +1368,7 @@ class DockingPanel(QWidget, JobMixin):
         form.addRow("Rotation, standard deviation (rad)", self.st_turn)
         lay.addWidget(box)
         run = QPushButton("Test the chosen pose")
+        run.setObjectName("primary")
         run.clicked.connect(self.run_stability)
         lay.addWidget(run)
         self.st_out = QTextBrowser()
@@ -1411,6 +1413,7 @@ class DockingPanel(QWidget, JobMixin):
 
         buttons = QHBoxLayout()
         self.btn_mc = QPushButton("Start")
+        self.btn_mc.setObjectName("primary")
         self.btn_mc.clicked.connect(self.run_mc)
         self.btn_mc_stop = QPushButton("Stop")
         self.btn_mc_stop.clicked.connect(self.stop_mc)
@@ -1514,6 +1517,7 @@ class DockingPanel(QWidget, JobMixin):
         prepare = QPushButton("Prepare PDBQT from the Dock tab files")
         prepare.clicked.connect(self.prepare_pdbqt)
         self.btn_vina_run = QPushButton("Run Vina")
+        self.btn_vina_run.setObjectName("primary")
         self.btn_vina_run.clicked.connect(self.run_vina)
         buttons.addWidget(check)
         buttons.addWidget(prepare)
