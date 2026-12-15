@@ -107,21 +107,7 @@ SUBCATEGORY_TERMS: dict[str, str] = {
 
     "12.1 Tools, Compute & Security": "computer security server",
     "12.2 UI, Testing & Release": "software testing screen",
-    # --- subcategories the 289-topic map adds, where it divides ground the
-    # V7 workbook left in one piece (Data Integration Hub, System & Tools).
-    "6.3 Interoperability & Repositories": "scientific data archive",
-    "10.1 NCBI Resources": "DNA sequence database screen",
-    "10.2 EMBL-EBI Resources": "bioinformatics institute building",
-    "10.3 Other Scientific Databases": "database server storage",
-    "10.4 Cloud Storage": "cloud storage data centre",
-    "10.5 Institutional Compute": "supercomputer cluster room",
-    "10.6 Data Acquisition Engine": "network data transfer cables",
-    "10.7 Universal Import Centre": "file transfer computer screen",
-    "12.1 External Tool Registry": "software terminal command line",
-    "12.2 Compute Manager & Large Data Engine": "server rack processors",
-    "12.3 Security & Settings": "computer security padlock",
-    "12.4 UI Design System": "user interface design wireframe",
-    "12.6 AI Governance (platform-wide)": "document review signature",
+    "12.3 AI Governance (platform-wide)": "document review signature",
 }
 
 #: Ordered keyword rules for individual methods. First match wins, so the

@@ -1430,10 +1430,6 @@
    "image": "prompt-067-3d-scientific-studios.jpg",
    "source": "specific"
   },
-  "6.3 Interoperability & Repositories": {
-   "image": "archive.jpg",
-   "source": "subject"
-  },
   "6.4 Live-cell Dynamics & Signals": {
    "image": "prompt-068-live-cell-dynamics.jpg",
    "source": "specific"
@@ -1494,40 +1490,12 @@
    "image": "network.jpg",
    "source": "subject"
   },
-  "10.1 NCBI Resources": {
-   "image": "archive.jpg",
-   "source": "subject"
-  },
   "10.1 Public Repositories": {
    "image": "archive.jpg",
    "source": "subject"
   },
   "10.2 Cloud, Compute & Acquisition": {
    "image": "datacentre.jpg",
-   "source": "subject"
-  },
-  "10.2 EMBL-EBI Resources": {
-   "image": "workstation.jpg",
-   "source": "subject"
-  },
-  "10.3 Other Scientific Databases": {
-   "image": "storage.jpg",
-   "source": "subject"
-  },
-  "10.4 Cloud Storage": {
-   "image": "datacentre.jpg",
-   "source": "subject"
-  },
-  "10.5 Institutional Compute": {
-   "image": "datacentre.jpg",
-   "source": "subject"
-  },
-  "10.6 Data Acquisition Engine": {
-   "image": "network.jpg",
-   "source": "subject"
-  },
-  "10.7 Universal Import Centre": {
-   "image": "software.jpg",
    "source": "subject"
   },
   "11.1 Workflows & Provenance": {
@@ -1538,32 +1506,12 @@
    "image": "poster.jpg",
    "source": "subject"
   },
-  "12.1 External Tool Registry": {
-   "image": "software.jpg",
-   "source": "subject"
-  },
   "12.1 Tools, Compute & Security": {
    "image": "prompt-105-diagnostics.jpg",
    "source": "specific"
   },
-  "12.2 Compute Manager & Large Data Engine": {
-   "image": "gpu-cluster.jpg",
-   "source": "subject"
-  },
   "12.2 UI, Testing & Release": {
    "image": "software.jpg",
-   "source": "subject"
-  },
-  "12.3 Security & Settings": {
-   "image": "security.jpg",
-   "source": "subject"
-  },
-  "12.4 UI Design System": {
-   "image": "software.jpg",
-   "source": "subject"
-  },
-  "12.6 AI Governance (platform-wide)": {
-   "image": "notebook.jpg",
    "source": "subject"
   },
   "BI-01-1.1-001": {
@@ -2446,10 +2394,6 @@
    "image": "stats.jpg",
    "source": "subject"
   },
-  "BI-07-7.3-009": {
-   "image": "stats.jpg",
-   "source": "subject"
-  },
   "BI-07-7.4-001": {
    "image": "notebook.jpg",
    "source": "subject"
@@ -2492,10 +2436,6 @@
   },
   "BI-08-8.1-007": {
    "image": "archive.jpg",
-   "source": "subject"
-  },
-  "BI-08-8.1-008": {
-   "image": "agar-plate.jpg",
    "source": "subject"
   },
   "BI-08-8.1-009": {
@@ -2678,10 +2618,6 @@
    "image": "datacentre.jpg",
    "source": "subject"
   },
-  "BI-10-10.2-006": {
-   "image": "prompt-097-data-transfer.jpg",
-   "source": "specific"
-  },
   "BI-11-11.1-001": {
    "image": "prompt-099-workflow-dag.jpg",
    "source": "specific"
@@ -2695,10 +2631,6 @@
    "source": "specific"
   },
   "BI-11-11.1-004": {
-   "image": "workflow.jpg",
-   "source": "subject"
-  },
-  "BI-11-11.1-005": {
    "image": "workflow.jpg",
    "source": "subject"
   },
@@ -2778,10 +2710,6 @@
    "image": "storage.jpg",
    "source": "subject"
   },
-  "BI-02-NEW-001": {
-   "image": "chromatogram.jpg",
-   "source": "subject"
-  },
   "BI-02-NEW-002": {
    "image": "rna.jpg",
    "source": "subject"
@@ -2790,96 +2718,12 @@
    "image": "chromatogram.jpg",
    "source": "subject"
   },
-  "BI-02-NEW-004": {
-   "image": "alignment.jpg",
-   "source": "subject"
-  },
-  "BI-02-NEW-005": {
-   "image": "phylo-tree.jpg",
-   "source": "subject"
-  },
-  "BI-04-NEW-001": {
-   "image": "active-site.jpg",
-   "source": "subject"
-  },
   "BI-04-NEW-002": {
    "image": "protein-fold.jpg",
    "source": "subject"
   },
-  "BI-04-NEW-003": {
-   "image": "active-site.jpg",
-   "source": "subject"
-  },
-  "BI-04-NEW-004": {
-   "image": "pharma.jpg",
-   "source": "subject"
-  },
-  "BI-05-NEW-001": {
-   "image": "alignment.jpg",
-   "source": "subject"
-  },
-  "BI-05-NEW-002": {
-   "image": "datacentre.jpg",
-   "source": "subject"
-  },
-  "BI-05-NEW-003": {
-   "image": "sequencer.jpg",
-   "source": "subject"
-  },
-  "BI-05-NEW-004": {
-   "image": "workflow.jpg",
-   "source": "subject"
-  },
-  "BI-05-NEW-005": {
-   "image": "archive.jpg",
-   "source": "subject"
-  },
-  "BI-05-NEW-006": {
-   "image": "microfluidics.jpg",
-   "source": "subject"
-  },
-  "BI-05-NEW-007": {
-   "image": "purification.jpg",
-   "source": "subject"
-  },
   "BI-05-NEW-008": {
    "image": "pathway.jpg",
-   "source": "subject"
-  },
-  "BI-05-NEW-009": {
-   "image": "pathway.jpg",
-   "source": "subject"
-  },
-  "BI-06-NEW-001": {
-   "image": "fluor-cells.jpg",
-   "source": "subject"
-  },
-  "BI-06-NEW-002": {
-   "image": "archive.jpg",
-   "source": "subject"
-  },
-  "BI-06-NEW-003": {
-   "image": "archive.jpg",
-   "source": "subject"
-  },
-  "BI-06-NEW-004": {
-   "image": "archive.jpg",
-   "source": "subject"
-  },
-  "BI-07-NEW-001": {
-   "image": "prompt-070-fcs-analysis.jpg",
-   "source": "specific"
-  },
-  "BI-07-NEW-002": {
-   "image": "cytometer.jpg",
-   "source": "subject"
-  },
-  "BI-07-NEW-003": {
-   "image": "datacentre.jpg",
-   "source": "subject"
-  },
-  "BI-07-NEW-004": {
-   "image": "archive.jpg",
    "source": "subject"
   },
   "BI-07-NEW-005": {
@@ -2902,20 +2746,8 @@
    "image": "cell-diagram.jpg",
    "source": "subject"
   },
-  "BI-09-NEW-001": {
-   "image": "ai-compute.jpg",
-   "source": "subject"
-  },
-  "BI-09-NEW-002": {
-   "image": "notebook.jpg",
-   "source": "subject"
-  },
   "BI-09-NEW-003": {
    "image": "ai-compute.jpg",
-   "source": "subject"
-  },
-  "BI-09-NEW-004": {
-   "image": "journals.jpg",
    "source": "subject"
   },
   "BI-09-NEW-005": {
@@ -2934,120 +2766,12 @@
    "image": "journals.jpg",
    "source": "subject"
   },
-  "BI-09-NEW-009": {
-   "image": "workflow.jpg",
-   "source": "subject"
-  },
   "BI-09-NEW-010": {
    "image": "journals.jpg",
    "source": "subject"
   },
-  "BI-10-NEW-001": {
-   "image": "journals.jpg",
-   "source": "subject"
-  },
-  "BI-10-NEW-002": {
-   "image": "dna-helix.jpg",
-   "source": "subject"
-  },
-  "BI-10-NEW-003": {
-   "image": "archive.jpg",
-   "source": "subject"
-  },
-  "BI-10-NEW-004": {
-   "image": "alignment.jpg",
-   "source": "subject"
-  },
-  "BI-10-NEW-005": {
-   "image": "archive.jpg",
-   "source": "subject"
-  },
-  "BI-10-NEW-006": {
-   "image": "workstation.jpg",
-   "source": "subject"
-  },
-  "BI-10-NEW-007": {
-   "image": "pathway.jpg",
-   "source": "subject"
-  },
-  "BI-10-NEW-008": {
-   "image": "purification.jpg",
-   "source": "subject"
-  },
-  "BI-10-NEW-009": {
-   "image": "protein-fold.jpg",
-   "source": "subject"
-  },
-  "BI-10-NEW-010": {
-   "image": "storage.jpg",
-   "source": "subject"
-  },
-  "BI-10-NEW-011": {
-   "image": "popgen.jpg",
-   "source": "subject"
-  },
-  "BI-10-NEW-012": {
-   "image": "pathway.jpg",
-   "source": "subject"
-  },
-  "BI-10-NEW-013": {
-   "image": "storage.jpg",
-   "source": "subject"
-  },
-  "BI-10-NEW-014": {
-   "image": "archive.jpg",
-   "source": "subject"
-  },
-  "BI-10-NEW-015": {
-   "image": "storage.jpg",
-   "source": "subject"
-  },
-  "BI-10-NEW-016": {
-   "image": "datacentre.jpg",
-   "source": "subject"
-  },
-  "BI-10-NEW-017": {
-   "image": "datacentre.jpg",
-   "source": "subject"
-  },
-  "BI-10-NEW-018": {
-   "image": "datacentre.jpg",
-   "source": "subject"
-  },
-  "BI-10-NEW-019": {
-   "image": "datacentre.jpg",
-   "source": "subject"
-  },
-  "BI-10-NEW-020": {
-   "image": "workflow.jpg",
-   "source": "subject"
-  },
-  "BI-10-NEW-021": {
-   "image": "datacentre.jpg",
-   "source": "subject"
-  },
-  "BI-10-NEW-022": {
-   "image": "journals.jpg",
-   "source": "subject"
-  },
-  "BI-10-NEW-023": {
-   "image": "archive.jpg",
-   "source": "subject"
-  },
-  "BI-10-NEW-024": {
-   "image": "storage.jpg",
-   "source": "subject"
-  },
-  "BI-10-NEW-025": {
-   "image": "software.jpg",
-   "source": "subject"
-  },
   "BI-10-NEW-026": {
    "image": "software.jpg",
-   "source": "subject"
-  },
-  "BI-11-NEW-001": {
-   "image": "workflow.jpg",
    "source": "subject"
   },
   "BI-11-NEW-002": {
@@ -3062,45 +2786,13 @@
    "image": "workflow.jpg",
    "source": "subject"
   },
-  "BI-11-NEW-005": {
-   "image": "workflow.jpg",
-   "source": "subject"
-  },
   "BI-11-NEW-006": {
-   "image": "poster.jpg",
-   "source": "subject"
-  },
-  "BI-11-NEW-007": {
    "image": "poster.jpg",
    "source": "subject"
   },
   "BI-11-NEW-008": {
    "image": "journals.jpg",
    "source": "subject"
-  },
-  "BI-12-NEW-001": {
-   "image": "software.jpg",
-   "source": "subject"
-  },
-  "BI-12-NEW-002": {
-   "image": "software.jpg",
-   "source": "subject"
-  },
-  "BI-12-NEW-003": {
-   "image": "prompt-103-resource-monitor.jpg",
-   "source": "specific"
-  },
-  "BI-12-NEW-004": {
-   "image": "gpu-cluster.jpg",
-   "source": "subject"
-  },
-  "BI-12-NEW-005": {
-   "image": "datacentre.jpg",
-   "source": "subject"
-  },
-  "BI-12-NEW-006": {
-   "image": "prompt-104-security-and-credentials.jpg",
-   "source": "specific"
   },
   "BI-12-NEW-007": {
    "image": "security.jpg",
@@ -3110,24 +2802,8 @@
    "image": "software.jpg",
    "source": "subject"
   },
-  "BI-12-NEW-009": {
-   "image": "network.jpg",
-   "source": "subject"
-  },
   "BI-12-NEW-010": {
    "image": "software.jpg",
-   "source": "subject"
-  },
-  "BI-12-NEW-011": {
-   "image": "journals.jpg",
-   "source": "subject"
-  },
-  "BI-12-NEW-012": {
-   "image": "stats.jpg",
-   "source": "subject"
-  },
-  "BI-12-NEW-013": {
-   "image": "security.jpg",
    "source": "subject"
   },
   "BI-12-NEW-014": {
@@ -3139,6 +2815,10 @@
    "source": "subject"
   },
   "BI-12-NEW-016": {
+   "image": "notebook.jpg",
+   "source": "subject"
+  },
+  "12.3 AI Governance (platform-wide)": {
    "image": "notebook.jpg",
    "source": "subject"
   }

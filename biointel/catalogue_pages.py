@@ -1,6 +1,6 @@
 """Which catalogue subcategories already have a working page, and which do not.
 
-The catalogue describes 394 methods. The application implements 34 pages. Those
+The catalogue describes 326 methods. The application implements 34 pages. Those
 are different numbers for a reason: a catalogue entry is a description of a
 technique, and a page is code that runs. This module is the join between them,
 and it is deliberately explicit rather than computed, because a wrong guess
@@ -97,9 +97,6 @@ PAGE_FOR_SUBCATEGORY: dict[str, str] = {
 
     # 12 System & Tool Management
     "12.1 Tools, Compute & Security": "Build Status",
-    # The Build Status page is where external tools are probed and their
-    # availability reported, which is what this subcategory asks for.
-    "12.1 External Tool Registry": "Build Status",
     "12.2 UI, Testing & Release": "Build Status",
 }
 
@@ -109,31 +106,9 @@ PAGE_FOR_SUBCATEGORY: dict[str, str] = {
 NO_PAGE_REASON: dict[str, str] = {
     "9.3 ML & Model Workbench":
         "no model-training workbench is implemented in this application",
-    "6.3 Interoperability & Repositories":
-        "no repository interoperability page is implemented yet",
-    "10.1 NCBI Resources":
-        "NCBI access exists inside individual pages, not as a page of its own",
-    "10.2 EMBL-EBI Resources":
-        "EMBL-EBI access exists inside individual pages, not as a page of its own",
-    "10.3 Other Scientific Databases":
-        "no page for these databases is implemented yet",
-    "10.4 Cloud Storage":
-        "no cloud storage connector is implemented",
-    "10.5 Institutional Compute":
-        "no remote compute adapter is implemented",
-    "10.6 Data Acquisition Engine":
-        "the download engine runs inside Packages; it has no page of its own",
-    "10.7 Universal Import Centre":
-        "no single import centre is implemented; import lives per page",
     "11.1 Workflows & Provenance":
         "no workflow engine is implemented",
-    "12.2 Compute Manager & Large Data Engine":
-        "no compute manager is implemented",
-    "12.3 Security & Settings":
-        "settings exist in the shell menu, not as a catalogue page",
-    "12.4 UI Design System":
-        "the design system is the application's own styling, not a page",
-    "12.6 AI Governance (platform-wide)":
+    "12.3 AI Governance (platform-wide)":
         "no governance page is implemented",
 }
 
