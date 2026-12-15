@@ -448,7 +448,7 @@ def test_the_self_check_actually_checks_something(qapp):
 def test_the_lean_build_leaves_out_the_deep_learning_stack():
     """Nothing here imports torch, and PyInstaller ships about 2 GB of it.
 
-    tools/probe_startup_imports.py opens all 34 pages and torch never
+    tools/probe_startup_imports.py opens all 35 pages and torch never
     appears. It arrives through the single-cell packages. A full build is
     still available with BIOINTEL_BUILD=full.
     """
@@ -493,7 +493,7 @@ def test_the_self_check_reports_even_with_no_console(qapp, tmp_path, monkeypatch
     report = ROOT / "self_check.txt"
     assert report.is_file(), "the self-check wrote no report"
     text = report.read_text(encoding="utf-8")
-    assert "pages: 34" in text
+    assert "pages: 35" in text
     assert "self-check passed" in text
 
 

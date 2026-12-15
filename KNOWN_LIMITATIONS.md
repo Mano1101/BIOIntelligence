@@ -116,15 +116,27 @@ significance are kept visibly separate, and none of them is a diagnosis.
 
 ## 10. Reproducibility
 
-Analyses are recorded in the project database with their parameters, a
-summary of the result and a provenance sentence. **A full analysis manifest
-does not exist yet**: input and output file hashes, an environment snapshot,
-and the versions of every external tool and database involved are not
-captured. Until it does, an analysis can be described but not replayed
-exactly.
+Analyses run on the module pages are recorded in the project database with
+their parameters, a summary of the result and a provenance sentence. Those
+records do not carry input and output file hashes or an environment
+snapshot, so such an analysis can be described but not replayed exactly.
 
-There is also no workflow engine, cancellation exists on some long jobs
-rather than all, and there is no central external-tool registry.
+The Workflows page does keep a full manifest (input and output SHA-256,
+every setting, software versions) and can replay a run. Its limits:
+
+* It runs its own set of eleven operations (reading, filtering, merging and
+  writing tables, normalisation, a quick differential-expression test, PCA,
+  group comparisons and summaries). It does not yet drive the other pages'
+  tools, so DESeq2, docking or imaging cannot be a workflow step.
+* Pause and cancel act between steps. A step that has started finishes
+  first, because a Python thread cannot be stopped safely in the middle.
+* The memory a step needs is estimated from the size of its inputs, not
+  measured. A step larger than the whole budget still runs, on its own.
+* Reused results are kept in a cache folder on this computer; clearing it
+  only means the next run calculates everything again.
+
+Cancellation on the module pages exists on some long jobs rather than all,
+and there is no central external-tool registry.
 
 ## 11. The test suite
 

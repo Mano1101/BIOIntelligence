@@ -1,7 +1,7 @@
 """Tests for the catalogue front door and its hand-off to the working pages.
 
 The thing being guarded here is the join between a catalogue of 326 described
-methods and an application that implements 34 pages. Two ways that join can
+methods and an application that implements 35 pages. Two ways that join can
 lie:
 
 * offering to open a page that does not exist, or opening the wrong one;
@@ -127,8 +127,8 @@ def test_a_method_with_a_page_names_a_real_one(methods):
 
 def test_the_split_between_implemented_and_not_is_what_was_measured(methods):
     with_page = [m for m in methods if m["page"]]
-    assert len(with_page) == 309
-    assert len(methods) - len(with_page) == 17
+    assert len(with_page) == 317
+    assert len(methods) - len(with_page) == 9
 
 
 def test_reason_for_an_unknown_subcategory_is_still_a_reason():
@@ -181,7 +181,7 @@ def test_opening_a_method_goes_straight_to_the_page_that_runs_it(qapp):
     """Choosing a method is choosing to run it.
 
     It used to open the catalogue record -- seven tabs of specification --
-    with the page that does the work behind a further button. 309 of the
+    with the page that does the work behind a further button. 317 of the
     326 methods name a page, and for those the record was never what was
     being asked for.
     """

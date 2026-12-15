@@ -9006,8 +9006,8 @@ class Workspace(PageBase):
     #:
     #: Seven tabs of specification is what the catalogue record holds, and
     #: it was shown because it was there. But a method is chosen in order to
-    #: run it, and 309 of the 326 now open the page that runs them without
-    #: coming through here at all. What is left is the 17 with nothing to
+    #: run it, and 317 of the 326 now open the page that runs them without
+    #: coming through here at all. What is left is the 9 with nothing to
     #: open, and for those the useful answer is short: what the method is,
     #: what it would need, and why there is no page yet. The rest of the
     #: record is still here, on the third tab, for anyone building it.
@@ -9569,11 +9569,11 @@ class MainWindow(QWidget):
     def open_method(self, method, prefer_page=True):
         """Open a method.
 
-        Straight to the page that does the work, when there is one. 309 of
+        Straight to the page that does the work, when there is one. 317 of
         the 326 methods name a page, and for those the specification was
         never what was wanted on screen -- the point of choosing a method is
         to run it. The specification is still a click away, on the page
-        itself, for the 17 that have nothing to open and for anyone who
+        itself, for the 9 that have nothing to open and for anyone who
         wants to read it.
         """
         category = self.catalogue.category(self._current)

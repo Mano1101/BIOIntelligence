@@ -90,7 +90,7 @@ four that come from conda-forge.
 
 `requirements.txt` holds only what the application imports in order to open.
 That list is measured, not judged: `tools/probe_startup_imports.py` launches
-the application, opens all 34 pages and records what was imported. Everything
+the application, opens all 35 pages and records what was imported. Everything
 else is in `requirements-optional.txt`, loaded when you reach the page that
 needs it, and each page says so when its package is absent.
 
