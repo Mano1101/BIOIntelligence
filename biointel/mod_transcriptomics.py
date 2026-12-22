@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
-    QAbstractItemView, QComboBox, QDoubleSpinBox, QFileDialog, QGroupBox, QHBoxLayout,
+    QAbstractItemView, QComboBox, QDoubleSpinBox, QFileDialog, QGridLayout, QGroupBox, QHBoxLayout,
     QHeaderView, QLabel, QLineEdit, QMessageBox, QPlainTextEdit, QPushButton, QSpinBox, QSplitter,
     QTableWidget, QTableWidgetItem, QTabWidget, QTextBrowser, QVBoxLayout, QWidget,
 )
@@ -543,44 +543,47 @@ class TranscriptomicsPanel(QWidget, JobMixin):
         ll.addLayout(br)
 
         box = QGroupBox("Columns and settings")
-        bl = QVBoxLayout(box)
+        # One form, not seven separate rows of label + field. Each row used to
+        # be its own QHBoxLayout, so every field began at whatever x its own
+        # label happened to end at and the seven left edges were ragged.
+        # A two-column grid, not seven separate QHBoxLayouts and not a
+        # QFormLayout. The seven rows each used to be their own box layout,
+        # so every field began at whatever x its own label happened to end
+        # at and the left edges were ragged. A QFormLayout aligns them but
+        # draws label and field on top of each other when the panel is
+        # narrower than the longest label plus the field's 150px minimum,
+        # which tests/test_no_widget_overlap catches. A grid gives column 0
+        # the width of the widest label and column 1 the rest, so the fields
+        # line up and nothing is ever drawn over anything.
+        bl = QGridLayout(box)
+        bl.setColumnStretch(1, 1)
+        _row = [0]
+
+        def add_row(text, field):
+            label = QLabel(text)
+            label.setWordWrap(True)
+            bl.addWidget(label, _row[0], 0, Qt.AlignRight | Qt.AlignVCenter)
+            bl.addWidget(field, _row[0], 1)
+            _row[0] += 1
         for label, attr in [("Group column", "q_group"), ("Target Ct column", "q_target"),
-                            ("Reference Ct column", "q_ref")]:
-            r = QHBoxLayout()
-            r.addWidget(QLabel(label))
+                            ("Reference Ct column", "q_ref"), ("Control group", "q_control")]:
             combo = QComboBox()
             combo.setMinimumWidth(150)
             setattr(self, attr, combo)
-            r.addWidget(combo, 1)
-            bl.addLayout(r)
-        r = QHBoxLayout()
-        r.addWidget(QLabel("Control group"))
-        self.q_control = QComboBox()
-        self.q_control.setMinimumWidth(150)
-        r.addWidget(self.q_control, 1)
-        bl.addLayout(r)
-        r = QHBoxLayout()
-        r.addWidget(QLabel("Amplification efficiency"))
+            add_row(label, combo)
         self.q_eff = QDoubleSpinBox()
         self.q_eff.setRange(1.5, 2.5)
         self.q_eff.setSingleStep(0.01)
         self.q_eff.setDecimals(3)
         self.q_eff.setValue(2.0)
         self.q_eff.setToolTip("2.0 = ideal doubling (Livak). Use a measured value for Pfaffl.")
-        r.addWidget(self.q_eff, 1)
-        bl.addLayout(r)
-        r = QHBoxLayout()
-        r.addWidget(QLabel("Statistical test"))
+        add_row("Amplification efficiency", self.q_eff)
         self.q_test = QComboBox()
         self.q_test.addItems(cs.TEST_NAMES)
-        r.addWidget(self.q_test, 1)
-        bl.addLayout(r)
-        r = QHBoxLayout()
-        r.addWidget(QLabel("Gene name"))
+        add_row("Statistical test", self.q_test)
         self.q_name = QLineEdit()
         self.q_name.setPlaceholderText("e.g. IL6")
-        r.addWidget(self.q_name, 1)
-        bl.addLayout(r)
+        add_row("Gene name", self.q_name)
         ll.addWidget(box)
         self.q_run = QPushButton("Run ΔΔCt analysis")
         self.q_run.setObjectName("primary")

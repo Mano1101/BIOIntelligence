@@ -44,6 +44,27 @@ def sheet_path(name: str) -> Path:
     return theme_directory() / f"{name}.qss"
 
 
+#: Written in a stylesheet wherever a path to a shipped image is needed, and
+#: replaced with the real folder when the sheet is read. A relative url() in
+#: a Qt stylesheet is resolved against the working directory, which is
+#: whatever folder the user happened to start the application from and is
+#: never the assets folder in a frozen build. Spelling an absolute path into
+#: the file instead would make it that machine's file, which is the defect
+#: this project has already had once in the .ui files.
+ASSETS_TOKEN = "__ASSETS__"
+
+
+def assets_directory() -> Path:
+    return Path(__file__).resolve().parent / "assets"
+
+
+def _with_assets(text: str) -> str:
+    if ASSETS_TOKEN not in text:
+        return text
+    folder = assets_directory().as_posix()      # Qt wants forward slashes
+    return text.replace(ASSETS_TOKEN, folder)
+
+
 def load_sheet(name: str, fallback: str = "") -> tuple[str, str]:
     """Return the stylesheet text and where it came from.
 
@@ -58,10 +79,10 @@ def load_sheet(name: str, fallback: str = "") -> tuple[str, str]:
     try:
         text = path.read_text(encoding="utf-8")
     except (OSError, UnicodeDecodeError):
-        return fallback, "built in"
+        return _with_assets(fallback), "built in"
     if not text.strip():
-        return fallback, "built in"
-    return text, "file"
+        return _with_assets(fallback), "built in"
+    return _with_assets(text), "file"
 
 
 def status() -> dict:

@@ -52,6 +52,25 @@ QLineEdit, QPlainTextEdit, QTextEdit, QSpinBox, QDoubleSpinBox, QComboBox {
 QLineEdit:focus, QPlainTextEdit:focus, QTextEdit:focus, QSpinBox:focus,
 QDoubleSpinBox:focus, QComboBox:focus { border: 1px solid #19c6f0; }
 
+/* The drop-down and the spin buttons must be styled too, not only the frame
+   around them. With a stylesheet border on QComboBox and nothing said about
+   ::drop-down, Fusion drew its own frame for that sub-control on top: a
+   black line down the right edge and along the bottom of every combo box
+   and every spin box, on every page of the default theme.
+   The arrow needs a real image. Qt renders a styled ::down-arrow from the
+   stylesheet alone, so leaving it out draws no arrow at all and a
+   drop-down looks like a plain text box; and image:none with borders is
+   drawn as a filled rectangle, not as the CSS triangle. __ASSETS__ is
+   replaced with this build's assets folder when the sheet is read. */
+QComboBox::drop-down { subcontrol-origin: padding; subcontrol-position: center right;
+                       border: none; background: transparent; width: 20px; }
+QComboBox::down-arrow { image: url(__ASSETS__/chevron_down.png);
+                        width: 14px; height: 14px; }
+QComboBox::down-arrow:disabled { image: url(__ASSETS__/chevron_down_disabled.png); }
+QSpinBox::up-button, QSpinBox::down-button,
+QDoubleSpinBox::up-button, QDoubleSpinBox::down-button {
+    border: none; background: transparent; width: 16px; }
+
 QHeaderView::section { background: #eef6fb; color: #0a1230; font-weight: 600;
                        border: none; border-right: 1px solid #dde8f0;
                        border-bottom: 1px solid #cfdfea; padding: 6px 8px; }
