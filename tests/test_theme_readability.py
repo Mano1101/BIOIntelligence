@@ -153,13 +153,17 @@ def test_no_visible_text_sits_on_a_background_it_cannot_be_read_on(shell, qapp, 
 
 
 def test_menu_bar_is_present_and_carries_the_pages_the_sidebar_lost(shell):
-    """Workspace, Build Status and Help were moved here, so it must be usable."""
+    """Build Status and Help were moved here, so it must be usable.
+
+    Workspace opened the Home page, which was the previous interface's front
+    page; it was retired, and the menu entry went with it.
+    """
     bar = shell.menuBar()
     assert not bar.isHidden(), "the menu bar is hidden; its pages would be unreachable"
     menus = {action.text().replace("&", ""): action.menu() for action in bar.actions()}
     assert {"Project", "View", "Help"} <= set(menus)
     view = [a.text().replace("&", "") for a in menus["View"].actions()]
-    for needed in ("Workspace", "Build Status"):
+    for needed in ("Build Status",):
         assert needed in view, f"View menu has no {needed}: {view}"
     help_items = [a.text().replace("&", "") for a in menus["Help"].actions()]
     assert any("How to use" in t for t in help_items), help_items

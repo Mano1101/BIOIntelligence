@@ -1,4 +1,4 @@
-"""BIOINTELLIGENCE — application shell: dashboard, navigation, project manager."""
+"""BIOINTELLIGENCE — application shell: navigation, pages and project manager."""
 from __future__ import annotations
 
 import os
@@ -25,9 +25,6 @@ from . import project as proj
 # window could appear, for pages a session may never open. Each is imported
 # by the factory that builds it, in _page_class below, so a page costs its
 # import only when someone opens it.
-#
-# HomePage is the exception: the Home page is built with the window, and
-# its tables are read straight off it.
 _PAGE_CLASSES = {
     "AlignmentPanel": "mod_alignment",
     "AssayPanel": "mod_assays",
@@ -68,7 +65,6 @@ def _page_class(name):
     module = import_module(f".{_PAGE_CLASSES[name]}", __package__)
     return getattr(module, name)
 
-from .mod_home import HomePage
 from . import ui_chrome
 from .widgets import apply_theme, nav_icon, resource_path, safe_name
 from .ui_polish import polish_module, make_module_scroll_area
@@ -77,7 +73,6 @@ from .ui_polish import polish_module, make_module_scroll_area
 # Sidebar: a category per row, with its modules underneath. Collapsed it reads
 # as the short list people navigate by; expanded every page is one click away.
 NAV_TREE = [
-    ("Home", "home", ["Home"]),
     ("Analysis", "analysis", ["Sequence Analysis", "Alignment & Phylogeny",
                               "Variants & Domains", "Genome Variants", "Chemistry",
                               "Protein Analysis", "Molecular Biology"]),
@@ -95,7 +90,7 @@ NAV_TREE = [
 
 # Page order. Index here is the index in the QStackedWidget.
 NAV_ITEMS = [
-    "Overview", "Modules", "Home",
+    "Overview", "Modules",
     "Sequence Analysis", "Alignment & Phylogeny", "Variants & Domains",
     "Genome Variants", "Chemistry", "Protein Analysis",
     "Structure", "Structure Lab", "Dynamics",
@@ -112,7 +107,7 @@ PAGE_INDEX = {name: i for i, name in enumerate(NAV_ITEMS)}
 NAV_LAYOUT = ([(label, True) for label, _, _ in NAV_TREE]
               + [(name, False) for name in NAV_ITEMS])
 
-(PAGE_OVERVIEW, PAGE_GROUP, PAGE_DASHBOARD, PAGE_SEQUENCE, PAGE_ALIGNMENT, PAGE_VARIANTS, PAGE_GENOME,
+(PAGE_OVERVIEW, PAGE_GROUP, PAGE_SEQUENCE, PAGE_ALIGNMENT, PAGE_VARIANTS, PAGE_GENOME,
  PAGE_CHEMISTRY, PAGE_PROTEIN, PAGE_STRUCTURE, PAGE_STRUCTTOOLS, PAGE_DYNAMICS,
  PAGE_TRANSCRIPTOMICS, PAGE_PROTEOMICS, PAGE_ASSAYS, PAGE_FLOW, PAGE_IMAGING,
  PAGE_OMICS, PAGE_EXPRESSION, PAGE_PATHWAYS, PAGE_SIMULATION, PAGE_CELLSTIM,
@@ -276,7 +271,6 @@ MODULE_GROUPS = [
 
 # Pages that belong to no group, reached from the compact row in the sidebar.
 UTILITY_PAGES = [
-    ("page:Home", "folder", "Workspace"),
     ("page:Build Status", "bars", "Build Status"),
     ("page:Help", "info", "Help"),
     # Housekeeping rather than a scientific module: the Overview should not
@@ -524,7 +518,6 @@ class Shell(QMainWindow):
         v = self.menuBar().addMenu("&View")
         # These three pages used to sit under the group list in the sidebar.
         # That block was removed, so this menu is how they are reached.
-        v.addAction(QAction("Workspace", self, triggered=lambda: self.go(PAGE_INDEX["Home"])))
         v.addAction(QAction("Build Status", self, triggered=lambda: self.go(PAGE_STATUS)))
         v.addSeparator()
         self.act_theme = QAction("Light theme", self, checkable=True, checked=not self.dark)
@@ -570,11 +563,13 @@ class Shell(QMainWindow):
         self.overview.open_module.connect(self._page_selected)
         self.overview.open_group.connect(lambda key: self._group_selected(f"group:{key}"))
         self.group_page = GroupPage(self)
-        self.dashboard = HomePage(self)
-        # refresh_history() fills these; the Home page owns the widgets.
-        self.seq_table = self.dashboard.seq_table
-        self.hist_table = self.dashboard.hist_table
-        self.file_table = self.dashboard.file_table
+        # refresh_history() fills these; Overview's project record owns them.
+        # They used to belong to the Home page, which was built eagerly here
+        # purely so the shell could reach these three tables.
+        self.project_record = self.overview.project_record
+        self.seq_table = self.project_record.seq_table
+        self.hist_table = self.project_record.hist_table
+        self.file_table = self.project_record.file_table
         # -- the working pages, built when they are first opened ----------
         #
         # These used to be built here, all thirty-four of them, before the
@@ -591,7 +586,6 @@ class Shell(QMainWindow):
         self._builders = [
             ("overview", lambda: self.overview),
             ("group_page", lambda: self.group_page),
-            ("dashboard", lambda: self.dashboard),
             ("seq_panel", lambda: _page_class("SequencePanel")(self)),
             ("alignment_panel", lambda: _page_class("AlignmentPanel")(self)),
             ("variant_panel", lambda: _page_class("VariantPanel")(self)),
@@ -1095,18 +1089,18 @@ class Shell(QMainWindow):
             self.overview.set_stat("sequences", str(len(self.project.sequences())))
         counts = {k: sum(1 for x in SECTIONS if x[2] == k)
                   for k in (DONE, PARTIAL, PLANNED, BLOCKED)}
-        self.dashboard.status_label.setText(
+        self.project_record.status_label.setText(
             " &nbsp; ".join(f"<span style='color:{COLOURS[k]}'>■</span> {counts[k]} {k}"
                             for k in (DONE, PARTIAL, PLANNED, BLOCKED)))
         if not self.project:
-            self.dashboard.proj_counts.setText(
+            self.project_record.proj_counts.setText(
                 "No project open. Create one so every analysis, sequence and exported file is "
                 "recorded with its database version and date.")
             for t in (self.seq_table, self.hist_table, self.file_table):
                 t.setRowCount(0)
             return
         c = self.project.counts()
-        self.dashboard.proj_counts.setText(
+        self.project_record.proj_counts.setText(
             f"<b>{self.project.name}</b> &nbsp;·&nbsp; {c['sequences']} sequences &nbsp;·&nbsp; "
             f"{c['analyses']} analyses &nbsp;·&nbsp; {c['files']} saved files"
             f"<br><span style='font-size:11px;color:#7d93a6'>Results folder: "

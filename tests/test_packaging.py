@@ -493,7 +493,10 @@ def test_the_self_check_reports_even_with_no_console(qapp, tmp_path, monkeypatch
     report = ROOT / "self_check.txt"
     assert report.is_file(), "the self-check wrote no report"
     text = report.read_text(encoding="utf-8")
-    assert "pages: 34" in text
+    # Counted, not typed: this said "pages: 34" and had to be edited by hand
+    # the first time a page was retired.
+    from biointel.shell import NAV_ITEMS
+    assert f"pages: {len(NAV_ITEMS)}" in text
     assert "self-check passed" in text
 
 

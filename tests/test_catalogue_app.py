@@ -119,9 +119,18 @@ def test_a_method_with_a_page_names_a_real_one(methods):
 
 
 def test_the_split_between_implemented_and_not_is_what_was_measured(methods):
+    """340 and 54 until the Home page was retired.
+
+    Home was the previous interface's front page and the application already
+    opened on Overview, so it was a second front page for the same thing. The
+    seven methods of "1.1 Dashboard & Workspace" pointed at it and now carry a
+    written reason instead. What they asked for -- project archive, restore
+    and export bundles -- is genuinely not implemented anywhere, so counting
+    them as served was the catalogue overstating itself by seven.
+    """
     with_page = [m for m in methods if m["page"]]
-    assert len(with_page) == 340
-    assert len(methods) - len(with_page) == 54
+    assert len(with_page) == 333
+    assert len(methods) - len(with_page) == 61
 
 
 def test_reason_for_an_unknown_subcategory_is_still_a_reason():

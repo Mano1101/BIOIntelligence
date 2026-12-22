@@ -8018,6 +8018,17 @@ class Content(QWidget):
         for col in range(6):
             grid.setColumnStretch(col, 1)
         bl.addLayout(grid)
+
+        # The project's own contents, under the cards. This came off the Home
+        # page, which was the previous interface's front page and a second
+        # front page for the same application. The counters at the top say
+        # how many sequences and analyses there are; this says which. It also
+        # fills the space the stretch below used to leave empty, which was
+        # about two fifths of the window.
+        from .mod_project_record import ProjectRecord
+        self.project_record = ProjectRecord(parent)
+        bl.addSpacing(16)
+        bl.addWidget(self.project_record)
         bl.addStretch(1)
 
         scroll = QScrollArea()

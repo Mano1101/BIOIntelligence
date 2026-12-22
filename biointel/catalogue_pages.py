@@ -26,7 +26,8 @@ from __future__ import annotations
 #: Subcategory name -> the page in NAV_ITEMS that serves it.
 PAGE_FOR_SUBCATEGORY: dict[str, str] = {
     # 01 Research Command Center
-    "1.1 Dashboard & Workspace": "Home",
+    # 1.1 Dashboard & Workspace pointed at Home, which was the previous
+    # interface's front page and has been retired. See NO_PAGE_REASON.
     "1.2 Research Intelligence": "Research Hub",
     "1.3 Data Packs & Reference Databases": "Packages",
     "1.4 Gene Intelligence Engine": "Sequence Analysis",
@@ -107,6 +108,10 @@ PAGE_FOR_SUBCATEGORY: dict[str, str] = {
 #: left implicit, so the interface can say what is missing instead of only
 #: that something is.
 NO_PAGE_REASON: dict[str, str] = {
+    "1.1 Dashboard & Workspace":
+        "the Home page was the previous interface's front page and has been "
+        "retired; the project's sequences, analyses and files are on Overview, "
+        "and no page implements project archive, restore or export bundles",
     "9.3 ML & Model Workbench":
         "no model-training workbench is implemented in this application",
     "6.3 Interoperability & Repositories":
