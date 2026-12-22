@@ -151,7 +151,7 @@ MODULE_GROUPS = [
           "summary": "Call SNVs and indels from a sorted BAM, write a VCF, and screen "
                      "read depth for copy-number candidates. Runs on Windows."},
          {"page": "Molecular Biology", "tile_label": "Molecular\nBiology",
-          "image": "", "icon": "dna",
+          "image": "", "icon": "plasmid",
           "summary": "The bench work: primer design with nearest-neighbour Tm, "
                      "PCR and qPCR including where the Ct will land, digital PCR, "
                      "automated gel sizing from a photograph, restriction cloning, "
@@ -169,12 +169,12 @@ MODULE_GROUPS = [
                      "that label it, what lives in it, and the techniques that show it. Drawn "
                      "offline in the window."},
          {"page": "Research Hub", "tile_label": "Research\nHub",
-          "image": "", "icon": "network",
+          "image": "", "icon": "compass",
           "summary": "Unified entry point for universal search, evidence graph, antibody sequence "
                      "analysis, virtual-cell workflows, 3D cell scenes, experiment planning and "
                      "technique intelligence."},
          {"page": "Chemistry", "tile_label": "Chemistry",
-          "image": "chem", "icon": "atom",
+          "image": "chem", "icon": "benzene",
           "summary": "Descriptors, InChIKeys, Lipinski, Veber and Ghose filters, QED "
                      "and similarity searching."},
      ]},
@@ -186,15 +186,15 @@ MODULE_GROUPS = [
           "summary": "Molecular weight, pI, GRAVY, hydropathy, motif scans, UniProt "
                      "features and InterProScan signature searching."},
          {"page": "Structure", "tile_label": "Structure\nViewer",
-          "image": "slab", "icon": "atom",
+          "image": "slab", "icon": "ribbon",
           "summary": "Fetch and display structures in 3D, with chains, ligands and "
                      "secondary structure."},
          {"page": "Structure Lab", "tile_label": "Structure\nLab",
-          "image": "", "icon": "layers",
+          "image": "", "icon": "cube",
           "summary": "Superposition, SASA, pockets, interfaces, ligand contacts with "
                      "protein-side burial, and HADDOCK restraint templates."},
          {"page": "Dynamics", "tile_label": "Dynamics",
-          "image": "dyn", "icon": "atom",
+          "image": "dyn", "icon": "waves",
           "summary": "Short molecular dynamics through OpenMM, with energies and "
                      "trajectory measurements. Needs a conda install."},
      ]},
@@ -202,7 +202,7 @@ MODULE_GROUPS = [
      "blurb": "Counts, abundances and the pathways they point at.",
      "modules": [
          {"page": "Transcriptomics", "tile_label": "Transcriptomics",
-          "image": "trans", "icon": "db",
+          "image": "trans", "icon": "reads",
           "summary": "qPCR by Livak and Pfaffl, and RNA-seq differential expression "
                      "both built-in and through PyDESeq2."},
          {"page": "Proteomics", "tile_label": "Proteomics",
@@ -210,14 +210,14 @@ MODULE_GROUPS = [
           "summary": "Protein-group quantification, differential abundance, PTM site "
                      "tables and mzML acquisition QC."},
          {"page": "Multi-omics", "tile_label": "Multi-omics",
-          "image": "multi", "icon": "layers",
+          "image": "multi", "icon": "merge",
           "summary": "Correlate layers, propagate directions through a signed network "
                      "and simulate perturbations."},
          {"page": "Expression", "tile_label": "Expression",
           "image": "expr", "icon": "bars",
           "summary": "Expression across tissues and conditions, normalised and plotted."},
          {"page": "Pathways", "tile_label": "Pathways",
-          "image": "path", "icon": "network",
+          "image": "path", "icon": "route",
           "summary": "Over-representation against Reactome, evidence networks and "
                      "mechanism assessment."},
      ]},
@@ -229,7 +229,7 @@ MODULE_GROUPS = [
           "summary": "Standard curves, Bradford and BCA, four-parameter logistic "
                      "dose-response, enzyme kinetics and blot densitometry."},
          {"page": "Flow Cytometry", "tile_label": "Cytometry",
-          "image": "cyto", "icon": "chip",
+          "image": "cyto", "icon": "droplets",
           "summary": "FCS files, compensation, gating and population statistics."},
          {"page": "Imaging", "tile_label": "Cell\nImaging",
           "image": "img", "icon": "microscope",
@@ -240,21 +240,21 @@ MODULE_GROUPS = [
      "blurb": "Models, screens and the literature behind them.",
      "modules": [
          {"page": "Experiment AI", "tile_label": "Experiment\nAI",
-          "image": "", "icon": "flask",
+          "image": "", "icon": "bulb",
           "summary": "Turns a partial idea and the reagents on your bench into a "
                      "comparison of established methods, each tied to the paper "
                      "it comes from, with the missing reagents named and a "
                      "protocol assembled from the one you pick."},
          {"page": "Simulation", "tile_label": "Simulations",
-          "image": "sim", "icon": "atom",
+          "image": "sim", "icon": "curve",
           "summary": "ODE and Boolean models, SBML import, dose-response scans, "
                      "sensitivity and parameter fitting against time courses."},
          {"page": "Cell Stimulation", "tile_label": "Cell\nModels",
-          "image": "cell", "icon": "flask",
+          "image": "cell", "icon": "pulse",
           "summary": "Cell-line and stimulus reference, and a treatment-plan builder "
                      "with controls, timings and plate counts."},
          {"page": "Discovery Lab", "tile_label": "Discovery\nLab",
-          "image": "", "icon": "network",
+          "image": "", "icon": "magnifier",
           "summary": "Docking runs, mechanism reconstruction and perturbation "
                      "validation."},
          {"page": "Literature", "tile_label": "Literature",
@@ -262,7 +262,7 @@ MODULE_GROUPS = [
           "summary": "PubMed search kept with the project, so every citation shown "
                      "is one that exists."},
          {"page": "BiOmni AI", "tile_label": "BiOmni\nAI",
-          "image": "", "icon": "atom",
+          "image": "", "icon": "spark",
           "summary": "Ask your own Biomni agent on your Phylo account and log "
                      "the answer beside your other analyses. Needs your own "
                      "API key; the answer is the agent's and is not checked "

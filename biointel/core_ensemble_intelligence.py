@@ -42,20 +42,7 @@ DEFAULT_SCORE_RESOLUTION = 1.0
 DEFAULT_CORE_OCCUPANCY = 0.5
 
 
-def _looks_like_path(value) -> bool:
-    """True when `value` could be a filesystem path rather than file content.
-
-    A PDB block handed in as a string is longer than any path the operating
-    system will accept, and asking the filesystem about it raises rather than
-    returning False, so the length and newline checks come first.
-    """
-    text = str(value)
-    if "\n" in text or len(text) > 1000:
-        return False
-    try:
-        return Path(text).exists()
-    except OSError:
-        return False
+from .core_inputs import looks_like_path as _looks_like_path
 
 
 @dataclass

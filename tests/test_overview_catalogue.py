@@ -59,20 +59,43 @@ def test_the_overview_counters_come_from_real_data():
         "the project counters must be refreshed when the history changes"
 
 
-def test_every_group_has_an_icon_the_chrome_can_draw():
-    from biointel import ui_chrome
-    source = pathlib.Path(ui_chrome.__file__).read_text()
-    body = source[source.index("def draw_icon"):source.index("class Icon(")]
-    drawable = set(re.findall(r'name == "([a-z_0-9]+)"', body))
-    for names in re.findall(r'name in \(([^)]*)\)', body):
-        drawable |= {n.strip().strip('"') for n in names.split(",") if n.strip()}
-    for group in shell.MODULE_GROUPS:
-        assert group["icon"] in drawable, f"{group['title']} wants a {group['icon']} icon"
-        for module in group["modules"]:
-            assert module["icon"] in drawable, \
-                f"{module['page']} wants a {module['icon']} icon"
-    for _key, icon, _text in shell.UTILITY_PAGES:
-        assert icon in drawable, f"the utility row wants a {icon} icon"
+def test_every_group_has_an_icon_that_actually_draws(qapp):
+    """Draw each one and look, rather than reading the painter's source.
+
+    This used to scrape `def draw_icon` out of ui_chrome for the names it
+    handled. That broke the moment the painter moved: it had been written
+    out in full in both ui_chrome and catalogue_ui, 96% the same, and the
+    two had drifted so that only one of them could draw a cell. Drawing the
+    icon says what the source cannot: an unhandled name paints nothing at
+    all, so a blank result is a missing icon however the painter is built.
+    """
+    from PySide6.QtCore import QRectF
+    from PySide6.QtGui import QColor, QPainter, QPixmap
+
+    from biointel import ui_icons
+
+    def paints_something(name: str) -> bool:
+        picture = QPixmap(40, 40)
+        picture.fill(QColor("white"))
+        painter = QPainter(picture)
+        ui_icons.draw_icon(painter, name, QRectF(4, 4, 32, 32),
+                           QColor("black"), 2.0)
+        painter.end()
+        image = picture.toImage()
+        white = QColor("white")
+        return any(image.pixelColor(x, y) != white
+                   for y in range(40) for x in range(40))
+
+    assert not paints_something("definitely_not_an_icon"), \
+        "an unknown name must paint nothing, or this test proves nothing"
+
+    wanted = {group["icon"] for group in shell.MODULE_GROUPS}
+    wanted |= {module["icon"] for group in shell.MODULE_GROUPS
+               for module in group["modules"]}
+    wanted |= {icon for _key, icon, _text in shell.UTILITY_PAGES}
+    missing = sorted(name for name in wanted if not paints_something(name))
+    assert not missing, f"asked for, but nothing is drawn: {missing}"
+
 
 
 def test_tile_images_either_exist_or_fall_back_to_an_icon():
