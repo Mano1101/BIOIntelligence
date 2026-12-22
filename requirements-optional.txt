@@ -40,9 +40,16 @@ python-libsbml          # import libsbml
 openpyxl                # reading and writing .xlsx
 openai                  # only for the optional assistant; no key, no call
 
+# -- interaction chemistry ---------------------------------------------------
+# Places the polar hydrogens that core_interaction_chemistry needs in order to
+# test the donor-hydrogen-acceptor angle. Without it the detector still runs,
+# but it says so and falls back to heavy-atom geometry, which is a weaker
+# criterion. RDKit is imported before it on purpose; see CLAUDE.md.
+openbabel-wheel         # import openbabel -- a pip wheel of Open Babel 3.1
+
 # -- install these from conda-forge, not with pip ----------------------------
 # openmm        molecular dynamics
-# openbabel     chemistry file-format conversion
+# openbabel     the conda-forge build, if the wheel above does not install
 # pysam         BAM/CRAM reading; no Windows wheel on PyPI
 # pdbfixer      structure repair; conda-forge or the OpenMM GitHub release
 #

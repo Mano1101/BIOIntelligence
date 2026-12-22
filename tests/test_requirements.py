@@ -17,6 +17,9 @@ INSTALLS = {
     "Bio": "biopython", "PIL": "pillow", "skimage": "scikit-image",
     "sklearn": "scikit-learn", "cv2": "opencv-python", "RNA": "ViennaRNA",
     "libsbml": "python-libsbml", "cellxgene_census": "cellxgene-census",
+    # core_interaction_chemistry does `from openbabel import openbabel`;
+    # openbabel-wheel is the pip build of Open Babel 3.1 that provides it.
+    "openbabel": "openbabel-wheel",
 }
 
 #: Recorded although nothing imports it: pyteomics imports without psims and

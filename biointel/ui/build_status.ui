@@ -332,7 +332,7 @@
            <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.StatusPanel1.hint3">
             <!-- style name: hint -->
             <property name="text">
-             <string>&lt;b&gt;Editable interface&lt;/b&gt; — stylesheets read from file: command_center, dark, light, ui_polish (in /home/claude/BIO_V126/biointel/theme). Page files found: 0. Run &lt;code&gt;python tools/export_ui.py&lt;/code&gt; to write the pages out again, or delete a file to go back to the shipped layout. Changes show after a restart.</string>
+             <string>&lt;b&gt;Editable interface&lt;/b&gt; — checking…</string>
             </property>
             <property name="minimumHeight">
              <number>18</number>

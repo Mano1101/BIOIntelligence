@@ -190,6 +190,28 @@
            </widget>
           </item>
           <item>
+           <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.GenomePanel1.QLabel1">
+            <property name="text">
+             <string>BAM reading is built in — nothing to install. Everything on this page works as it is. BAM is BGZF-compressed blocks of fixed-layout records, which Python reads with zlib and struct — no htslib and no C compiler needed, which is why this runs on Windows, where pysam has no build. pysam is not required and is not asked for; if it happens to be installed the reader uses it, and the results are the same either way.
+
+Speed is close to the same either way. On a 200,000-read benchmark the two readers finished within 5% of each other, because the pileup is the same code for both and it, not the record decoding, is the bottleneck. This caller does roughly 12,000 reads a second whichever reader is installed: a region, an amplicon panel or a small exome is comfortable; a 30x whole genome is not practical here. Every result says which reader produced it.</string>
+            </property>
+            <property name="styleSheet">
+             <string>background:#123a2a; color:#9ae6c0; border:1px solid #1d6b4c;border-radius:6px; padding:9px;</string>
+            </property>
+            <property name="minimumHeight">
+             <number>18</number>
+            </property>
+            <property name="font">
+             <font>
+              <family>Segoe UI Variable Text</family>
+              <bold>false</bold>
+              <italic>false</italic>
+             </font>
+            </property>
+           </widget>
+          </item>
+          <item>
            <widget class="ScrollTabWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.GenomePanel1.ScrollTabWidget1">
             <property name="font">
              <font>

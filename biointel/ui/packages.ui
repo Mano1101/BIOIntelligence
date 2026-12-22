@@ -289,9 +289,6 @@
                 </property>
                 <item>
                  <widget class="QLineEdit" name="moduleSurface.moduleCard1.moduleScrollArea1.PackagesPanel1.QGroupBox1.QWidget1.QLineEdit1">
-                  <property name="placeholderText">
-                   <string>/root/BIOINTELLIGENCE/data</string>
-                  </property>
                   <property name="minimumHeight">
                    <number>40</number>
                   </property>
@@ -354,6 +351,570 @@
                 </font>
                </property>
               </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QGroupBox" name="moduleSurface.moduleCard1.moduleScrollArea1.PackagesPanel1.QGroupBox2">
+            <property name="text">
+             <string>Or collect by stage</string>
+            </property>
+            <property name="font">
+             <font>
+              <family>Segoe UI Variable Text</family>
+              <bold>false</bold>
+              <italic>false</italic>
+             </font>
+            </property>
+            <layout class="QVBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.PackagesPanel1.QGroupBox2.QVBoxLayout1">
+             <property name="spacing">
+              <number>8</number>
+             </property>
+             <property name="leftMargin">
+              <number>9</number>
+             </property>
+             <property name="topMargin">
+              <number>9</number>
+             </property>
+             <property name="rightMargin">
+              <number>9</number>
+             </property>
+             <property name="bottomMargin">
+              <number>9</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.PackagesPanel1.QGroupBox2.hint1">
+               <!-- style name: hint -->
+               <property name="text">
+                <string>Which stages are you working at? Only the reference data those stages read is collected. A stage with nothing mapped says so rather than quietly fetching nothing.</string>
+               </property>
+               <property name="minimumHeight">
+                <number>18</number>
+               </property>
+               <property name="font">
+                <font>
+                 <family>Segoe UI Variable Text</family>
+                 <bold>false</bold>
+                 <italic>false</italic>
+                </font>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <layout class="QHBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.PackagesPanel1.QGroupBox2.QVBoxLayout1.QHBoxLayout1">
+               <property name="spacing">
+                <number>8</number>
+               </property>
+               <property name="leftMargin">
+                <number>6</number>
+               </property>
+               <property name="topMargin">
+                <number>6</number>
+               </property>
+               <property name="rightMargin">
+                <number>6</number>
+               </property>
+               <property name="bottomMargin">
+                <number>6</number>
+               </property>
+               <item>
+                <layout class="QVBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.PackagesPanel1.QGroupBox2.QVBoxLayout1.QHBoxLayout1.QVBoxLayout1">
+                 <property name="spacing">
+                  <number>8</number>
+                 </property>
+                 <property name="leftMargin">
+                  <number>6</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>6</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>6</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>6</number>
+                 </property>
+                 <item>
+                  <widget class="QCheckBox" name="moduleSurface.moduleCard1.moduleScrollArea1.PackagesPanel1.QGroupBox2.QCheckBox1">
+                   <property name="text">
+                    <string>01 Research Command Center</string>
+                   </property>
+                   <property name="toolTip">
+                    <string>The dashboard and the literature surfaces resolve gene symbols and show abstracts; nothing here analyses sequence or structure.</string>
+                   </property>
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QCheckBox" name="moduleSurface.moduleCard1.moduleScrollArea1.PackagesPanel1.QGroupBox2.QCheckBox2">
+                   <property name="text">
+                    <string>02 Molecular &amp;&amp; Genomic Intelligence</string>
+                   </property>
+                   <property name="toolTip">
+                    <string>Sequence work reads the reference base by base and searches whole databases, and variant pages look identifiers up in ClinVar and dbSNP.</string>
+                   </property>
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QCheckBox" name="moduleSurface.moduleCard1.moduleScrollArea1.PackagesPanel1.QGroupBox2.QCheckBox3">
+                   <property name="text">
+                    <string>03 Protein &amp;&amp; Antibody Engineering</string>
+                   </property>
+                   <property name="toolTip">
+                    <string>Sequence-level protein work reads the reviewed proteome; design and embedding methods load language-model and design weights.</string>
+                   </property>
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QCheckBox" name="moduleSurface.moduleCard1.moduleScrollArea1.PackagesPanel1.QGroupBox2.QCheckBox4">
+                   <property name="text">
+                    <string>04 Structural Biology &amp;&amp; Dynamics</string>
+                   </property>
+                   <property name="toolTip">
+                    <string>Structures come from the PDB and from predicted-structure archives; the folding and docking methods load their own model parameters.</string>
+                   </property>
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QCheckBox" name="moduleSurface.moduleCard1.moduleScrollArea1.PackagesPanel1.QGroupBox2.QCheckBox5">
+                   <property name="text">
+                    <string>05 Omics Intelligence</string>
+                   </property>
+                   <property name="toolTip">
+                    <string>Expression work needs the annotation to count against, the public series to compare with, and the pathway sets to test for enrichment.</string>
+                   </property>
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QCheckBox" name="moduleSurface.moduleCard1.moduleScrollArea1.PackagesPanel1.QGroupBox2.QCheckBox6">
+                   <property name="text">
+                    <string>06 Microscopy &amp;&amp; Image Intelligence</string>
+                   </property>
+                   <property name="toolTip">
+                    <string>Segmentation runs on the Cellpose and StarDist weights; the public image repositories are the source of example and reference images.</string>
+                   </property>
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <layout class="QVBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.PackagesPanel1.QGroupBox2.QVBoxLayout1.QHBoxLayout1.QVBoxLayout2">
+                 <property name="spacing">
+                  <number>8</number>
+                 </property>
+                 <property name="leftMargin">
+                  <number>6</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>6</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>6</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>6</number>
+                 </property>
+                 <item>
+                  <widget class="QCheckBox" name="moduleSurface.moduleCard1.moduleScrollArea1.PackagesPanel1.QGroupBox2.QCheckBox7">
+                   <property name="text">
+                    <string>07 Flow Cytometry &amp;&amp; Experimental Science</string>
+                   </property>
+                   <property name="toolTip">
+                    <string>No reference dataset is mapped: these methods read the user's own FCS files and plate data, and the application ships no gating or compensation reference to download.</string>
+                   </property>
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QCheckBox" name="moduleSurface.moduleCard1.moduleScrollArea1.PackagesPanel1.QGroupBox2.QCheckBox8">
+                   <property name="text">
+                    <string>08 Simulation &amp;&amp; Systems Biology</string>
+                   </property>
+                   <property name="toolTip">
+                    <string>Flux and network simulation run on genome-scale models and on the pathway and interaction networks they are built from.</string>
+                   </property>
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QCheckBox" name="moduleSurface.moduleCard1.moduleScrollArea1.PackagesPanel1.QGroupBox2.QCheckBox9">
+                   <property name="text">
+                    <string>09 AI Research &amp;&amp; Discovery</string>
+                   </property>
+                   <property name="toolTip">
+                    <string>Compound and target work reads the chemistry databases; the discovery methods load the large sequence and single-cell models.</string>
+                   </property>
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QCheckBox" name="moduleSurface.moduleCard1.moduleScrollArea1.PackagesPanel1.QGroupBox2.QCheckBox10">
+                   <property name="text">
+                    <string>10 Data Integration Hub</string>
+                   </property>
+                   <property name="toolTip">
+                    <string>Integration maps identifiers between the sources it joins, so it needs the identifier and ontology tables rather than any one primary dataset.</string>
+                   </property>
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QCheckBox" name="moduleSurface.moduleCard1.moduleScrollArea1.PackagesPanel1.QGroupBox2.QCheckBox11">
+                   <property name="text">
+                    <string>11 Workflow &amp;&amp; Reproducibility Center</string>
+                   </property>
+                   <property name="toolTip">
+                    <string>No reference dataset is mapped: this records what was run and with what, and reads the project's own files.</string>
+                   </property>
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QCheckBox" name="moduleSurface.moduleCard1.moduleScrollArea1.PackagesPanel1.QGroupBox2.QCheckBox12">
+                   <property name="text">
+                    <string>12 System &amp;&amp; Tool Management</string>
+                   </property>
+                   <property name="toolTip">
+                    <string>No reference dataset is mapped: these pages manage the installation itself -- tools, packages, paths and logs.</string>
+                   </property>
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <layout class="QHBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.PackagesPanel1.QGroupBox2.QVBoxLayout1.QHBoxLayout2">
+               <property name="spacing">
+                <number>8</number>
+               </property>
+               <property name="leftMargin">
+                <number>6</number>
+               </property>
+               <property name="topMargin">
+                <number>6</number>
+               </property>
+               <property name="rightMargin">
+                <number>6</number>
+               </property>
+               <property name="bottomMargin">
+                <number>6</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.PackagesPanel1.QGroupBox2.QLabel1">
+                 <property name="text">
+                  <string>Depth</string>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>Segoe UI Variable Text</family>
+                   <bold>false</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QComboBox" name="moduleSurface.moduleCard1.moduleScrollArea1.PackagesPanel1.QGroupBox2.QComboBox1">
+                 <property name="minimumHeight">
+                  <number>40</number>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>Segoe UI Variable Text</family>
+                   <bold>false</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                 <item>
+                  <property name="text">
+                   <string>Essential</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>Research</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>Complete</string>
+                  </property>
+                 </item>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.PackagesPanel1.QGroupBox2.QPushButton1">
+                 <property name="text">
+                  <string>Collect these stages</string>
+                 </property>
+                 <property name="enabled">
+                  <bool>false</bool>
+                 </property>
+                 <property name="minimumHeight">
+                  <number>48</number>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>Segoe UI Variable Text</family>
+                   <bold>false</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.PackagesPanel1.QGroupBox2.hint2">
+               <!-- style name: hint -->
+               <property name="text">
+                <string>No stage chosen, so there is nothing to collect.</string>
+               </property>
+               <property name="minimumHeight">
+                <number>18</number>
+               </property>
+               <property name="font">
+                <font>
+                 <family>Segoe UI Variable Text</family>
+                 <bold>false</bold>
+                 <italic>false</italic>
+                </font>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QGroupBox" name="moduleSurface.moduleCard1.moduleScrollArea1.PackagesPanel1.QGroupBox3">
+            <property name="text">
+             <string>Downloaded data — what is on this disk</string>
+            </property>
+            <property name="font">
+             <font>
+              <family>Segoe UI Variable Text</family>
+              <bold>false</bold>
+              <italic>false</italic>
+             </font>
+            </property>
+            <layout class="QVBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.PackagesPanel1.QGroupBox3.QVBoxLayout1">
+             <property name="spacing">
+              <number>8</number>
+             </property>
+             <property name="leftMargin">
+              <number>9</number>
+             </property>
+             <property name="topMargin">
+              <number>9</number>
+             </property>
+             <property name="rightMargin">
+              <number>9</number>
+             </property>
+             <property name="bottomMargin">
+              <number>9</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.PackagesPanel1.QGroupBox3.hint1">
+               <!-- style name: hint -->
+               <property name="text">
+                <string>Everything fetched from online while using the application. Tick Keep for anything you are still working with: kept items are never removed to save room, and never expire. Everything else can go at any time.</string>
+               </property>
+               <property name="minimumHeight">
+                <number>18</number>
+               </property>
+               <property name="font">
+                <font>
+                 <family>Segoe UI Variable Text</family>
+                 <bold>false</bold>
+                 <italic>false</italic>
+                </font>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QTableWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.PackagesPanel1.QGroupBox3.QTableWidget1">
+               <property name="minimumHeight">
+                <number>190</number>
+               </property>
+               <property name="font">
+                <font>
+                 <family>Segoe UI Variable Text</family>
+                 <bold>false</bold>
+                 <italic>false</italic>
+                </font>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.PackagesPanel1.QGroupBox3.hint2">
+               <!-- style name: hint -->
+               <property name="minimumHeight">
+                <number>18</number>
+               </property>
+               <property name="font">
+                <font>
+                 <family>Segoe UI Variable Text</family>
+                 <bold>false</bold>
+                 <italic>false</italic>
+                </font>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <layout class="QHBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.PackagesPanel1.QGroupBox3.QVBoxLayout1.QHBoxLayout1">
+               <property name="spacing">
+                <number>8</number>
+               </property>
+               <property name="leftMargin">
+                <number>6</number>
+               </property>
+               <property name="topMargin">
+                <number>6</number>
+               </property>
+               <property name="rightMargin">
+                <number>6</number>
+               </property>
+               <property name="bottomMargin">
+                <number>6</number>
+               </property>
+               <item>
+                <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.PackagesPanel1.QGroupBox3.QPushButton1">
+                 <property name="text">
+                  <string>Refresh</string>
+                 </property>
+                 <property name="minimumHeight">
+                  <number>48</number>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>Segoe UI Variable Text</family>
+                   <bold>false</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.PackagesPanel1.QGroupBox3.QPushButton2">
+                 <property name="text">
+                  <string>Delete selected</string>
+                 </property>
+                 <property name="enabled">
+                  <bool>false</bool>
+                 </property>
+                 <property name="minimumHeight">
+                  <number>48</number>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>Segoe UI Variable Text</family>
+                   <bold>false</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.PackagesPanel1.QGroupBox3.QPushButton3">
+                 <property name="text">
+                  <string>Delete everything not kept</string>
+                 </property>
+                 <property name="enabled">
+                  <bool>false</bool>
+                 </property>
+                 <property name="minimumHeight">
+                  <number>48</number>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>Segoe UI Variable Text</family>
+                   <bold>false</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+              </layout>
              </item>
             </layout>
            </widget>

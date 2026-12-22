@@ -472,6 +472,121 @@
             </property>
            </widget>
           </item>
+          <item>
+           <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.BiOmniPanel1.h21">
+            <!-- style name: h2 -->
+            <property name="text">
+             <string>What Biomni can be asked to do — 224 tools in 22 areas</string>
+            </property>
+            <property name="minimumHeight">
+             <number>18</number>
+            </property>
+            <property name="font">
+             <font>
+              <family>Segoe UI Variable Text</family>
+              <bold>true</bold>
+              <italic>false</italic>
+             </font>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.BiOmniPanel1.hint3">
+            <!-- style name: hint -->
+            <property name="text">
+             <string>Read from the Biomni repository's own tool descriptions (Apache-2.0, https://github.com/snap-stanford/Biomni). None of them runs inside this application. Tool descriptions are Apache-2.0 from the Biomni repository. The data each tool reaches for has its own licence, and the repository's own license_info.md marks several of them non-commercial (DisGeNET, DDInter, McPAS-TCR, miRDB among them). Check a tool's data source before any commercial use.</string>
+            </property>
+            <property name="minimumHeight">
+             <number>18</number>
+            </property>
+            <property name="font">
+             <font>
+              <family>Segoe UI Variable Text</family>
+              <bold>false</bold>
+              <italic>false</italic>
+             </font>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.BiOmniPanel1.QVBoxLayout1.QHBoxLayout4">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <property name="leftMargin">
+             <number>6</number>
+            </property>
+            <property name="topMargin">
+             <number>6</number>
+            </property>
+            <property name="rightMargin">
+             <number>6</number>
+            </property>
+            <property name="bottomMargin">
+             <number>6</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.BiOmniPanel1.QLabel3">
+              <property name="text">
+               <string>Find a tool</string>
+              </property>
+              <property name="font">
+               <font>
+                <family>Segoe UI Variable Text</family>
+                <bold>false</bold>
+                <italic>false</italic>
+               </font>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="moduleSurface.moduleCard1.moduleScrollArea1.BiOmniPanel1.QLineEdit3">
+              <property name="placeholderText">
+               <string>docking, crispr, pubmed, flow cytometry…</string>
+              </property>
+              <property name="minimumHeight">
+               <number>40</number>
+              </property>
+              <property name="font">
+               <font>
+                <family>Segoe UI Variable Text</family>
+                <bold>false</bold>
+                <italic>false</italic>
+               </font>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.BiOmniPanel1.hint4">
+              <!-- style name: hint -->
+              <property name="text">
+               <string>showing 60 of 224</string>
+              </property>
+              <property name="font">
+               <font>
+                <family>Segoe UI Variable Text</family>
+                <bold>false</bold>
+                <italic>false</italic>
+               </font>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <widget class="QPlainTextEdit" name="moduleSurface.moduleCard1.moduleScrollArea1.BiOmniPanel1.QPlainTextEdit3">
+            <property name="minimumHeight">
+             <number>170</number>
+            </property>
+            <property name="font">
+             <font>
+              <family>Segoe UI Variable Text</family>
+              <bold>false</bold>
+              <italic>false</italic>
+             </font>
+            </property>
+           </widget>
+          </item>
          </layout>
         </widget>
        </widget>

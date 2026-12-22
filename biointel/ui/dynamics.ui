@@ -190,6 +190,26 @@
            </widget>
           </item>
           <item>
+           <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.MdPanel1.QLabel1">
+            <property name="text">
+             <string>OpenMM and PDBFixer are not installed, so this module cannot run. Install them with:  conda install -c conda-forge openmm pdbfixer</string>
+            </property>
+            <property name="styleSheet">
+             <string>background:#4a2d10; color:#ffcf8a; border:1px solid #7a4a16;border-radius:6px; padding:8px;</string>
+            </property>
+            <property name="minimumHeight">
+             <number>18</number>
+            </property>
+            <property name="font">
+             <font>
+              <family>Segoe UI Variable Text</family>
+              <bold>false</bold>
+              <italic>false</italic>
+             </font>
+            </property>
+           </widget>
+          </item>
+          <item>
            <widget class="ScrollSplitter" name="moduleSurface.moduleCard1.moduleScrollArea1.MdPanel1.ScrollSplitter1">
             <property name="font">
              <font>

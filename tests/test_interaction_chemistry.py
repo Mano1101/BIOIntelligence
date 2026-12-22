@@ -60,6 +60,17 @@ def test_each_geometry_matches_what_was_built(report, kind):
 
 
 def test_the_hydrogen_bond_used_a_real_hydrogen(report):
+    """Only answerable where hydrogens could be placed.
+
+    Open Babel puts the polar hydrogens on; without it the detector falls back
+    to heavy-atom geometry and says so in the report, which is correct
+    behaviour rather than a failure. So the absence of the engine is a skip
+    here, not a red test -- and the report is read for it rather than the
+    import, because that is what the detector itself acted on.
+    """
+    if report["hydrogens"]["ligand"] == "none":
+        pytest.skip("no hydrogen engine: install openbabel-wheel "
+                    "(requirements-optional.txt) to test the D-H...A angle")
     record = _of(report, "hydrogen_bond")[0]
     assert "donor_hydrogen_acceptor_angle_deg" in record
     assert record["donor_hydrogen_acceptor_angle_deg"] >= chem.HBOND_DHA_MIN

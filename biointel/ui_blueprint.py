@@ -200,7 +200,83 @@ def _text_of(widget: QWidget) -> str | None:
     return None
 
 
+#: A Qt dynamic property marking text the page works out when it runs -- a
+#: data directory, a package count, a machine name. Such text belongs to the
+#: machine the application is running on, not to the layout, so it is neither
+#: written into the .ui file nor read back out of one. Without this, exporting
+#: on the build machine froze that machine's own state into a shipped file:
+#: Research Hub told every user their data was on /tmp/bio_data_research,
+#: which was true of the Linux container that built it and of nowhere else.
+#:
+#: Set it where the label is created:  label.setProperty(RUNTIME_TEXT, True)
+RUNTIME_TEXT = "biointelRuntimeText"
+
+
+#: Set this to export a page as the code builds it, rather than as an existing
+#: .ui file has already rewritten it. Exporting an applied page writes the
+#: file's own text straight back into the file, so anything stale in it --
+#: a label the code no longer produces, a build machine's path -- survives
+#: every re-export. tools/export_ui.py sets this; nothing else should.
+_APPLY_DISABLED = False
+
+
+def disable_apply(disabled: bool = True) -> None:
+    """Stop apply_page changing pages, for a run that only exports."""
+    global _APPLY_DISABLED
+    _APPLY_DISABLED = bool(disabled)
+
+
+def apply_is_disabled() -> bool:
+    return _APPLY_DISABLED
+
+
+def computed_at_runtime(widget: QWidget) -> bool:
+    """Whether this widget's text is the machine's state, not the layout's."""
+    try:
+        return bool(widget.property(RUNTIME_TEXT))
+    except Exception:                        # noqa: BLE001 - a plain false
+        return False
+
+
+def _machine_locations() -> tuple[str, ...]:
+    """Directories that belong to the machine this is running on."""
+    import tempfile
+    found = []
+    for place in (Path.home(), Path.cwd(), Path(tempfile.gettempdir())):
+        try:
+            text = str(place.resolve())
+        except Exception:                    # noqa: BLE001 - skip that one
+            continue
+        if len(text) > 3:                    # not "/" and not "C:\"
+            found.append(text)
+    # The build runs as root in a container and MM's machine is Windows, so
+    # these prefixes are a build machine's and never a user's own.
+    found += ["/root/", "/home/", "/mnt/", "/tmp/", "/var/folders/"]
+    return tuple(found)
+
+
+def names_this_machine(value: str) -> str:
+    """The build machine's own path or state inside a piece of text, or "".
+
+    A safety net under RUNTIME_TEXT, for the labels nobody remembered to mark.
+    Shipped files have carried ``/root/BIOINTELLIGENCE/data``, the old build
+    directory ``/home/claude/BIO_V126/biointel/theme``, and -- worst --
+    "62 GB free of 271 GB", which measured the container that built the file
+    and was shown to the user as their own disk.
+    """
+    text = str(value)
+    for place in _machine_locations():
+        if place in text:
+            return place
+    return ""
+
+
 def _set_text(widget: QWidget, value: str) -> bool:
+    if computed_at_runtime(widget):
+        # Refused rather than ignored: a file exported before this guard
+        # existed still carries the build machine's path, and applying it
+        # would put that path back on screen.
+        return False
     if isinstance(widget, QGroupBox):
         widget.setTitle(value)
         return True
@@ -330,6 +406,11 @@ def _widget_element(widget: QWidget, custom: dict[str, str],
             continue
         if kind == "string" and not str(value):
             continue
+        if kind == "string" and name in ("text", "placeholderText", "toolTip"):
+            if computed_at_runtime(widget):
+                continue        # the machine's state, not the layout's
+            if names_this_machine(value):
+                continue        # a build machine's path; see names_this_machine
         if kind == "number":
             if not value:
                 continue
@@ -506,6 +587,9 @@ def apply_page(page: QWidget, path: str | Path | None = None,
               "applied": False, "changes": 0, "widgets_changed": [],
               "unmatched_names": [], "not_applicable": [], "stale_tabs": [],
               "problem": ""}
+    if apply_is_disabled():
+        report["problem"] = "interface files are not being applied in this run"
+        return report
     if not target.is_file():
         report["problem"] = "no interface file for this page"
         return report

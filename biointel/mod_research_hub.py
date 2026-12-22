@@ -11,6 +11,7 @@ from PySide6.QtWidgets import (QProgressBar, QWidget,QVBoxLayout,QHBoxLayout,QLa
     QPushButton,QTextBrowser,QTabWidget,QFormLayout,QGroupBox,QComboBox,
     QPlainTextEdit,QDoubleSpinBox,QSpinBox,QFileDialog,QMessageBox,QGridLayout,QInputDialog,QCheckBox,QTableWidget,QTableWidgetItem,QHeaderView)
 from .ui_tabs import ScrollTabWidget
+from . import ui_blueprint
 from .widgets import explain_error, moved_notice, JobMixin
 from .core_advanced_suite import (orchestrate_query, LocalKnowledgeGraph,
     resource_report, check_md_readiness)
@@ -165,6 +166,9 @@ class ResearchHubPanel(QWidget, JobMixin):
         recorded = remembered()
         self.pack_root=QLineEdit(recorded.get("folder")
                                  or str(Path.home()/"BIOINTELLIGENCE"/"data"))
+        # The folder this machine remembers, or this machine's own home. Not
+        # a layout value, so it is not written into the exported .ui file.
+        self.pack_root.setProperty(ui_blueprint.RUNTIME_TEXT, True)
         row=QHBoxLayout(); row.addWidget(self.pack_root,1)
         pick=QPushButton("Choose disk or folder...")
         pick.clicked.connect(self.pack_pick_folder); row.addWidget(pick)
@@ -190,6 +194,10 @@ class ResearchHubPanel(QWidget, JobMixin):
                 "nothing already present is fetched twice.")
             note.setObjectName("hint")
             note.setWordWrap(True)
+            # This names the edition and folder recorded on *this* machine, so
+            # it must not be frozen into the exported .ui file and shipped as
+            # if it were everyone's.
+            note.setProperty(ui_blueprint.RUNTIME_TEXT, True)
             l.addWidget(note)
         self.pack_profile.currentIndexChanged.connect(self.pack_describe)
         f.addRow("Profile",self.pack_profile)
@@ -198,6 +206,8 @@ class ResearchHubPanel(QWidget, JobMixin):
         f.addRow("",self.pack_replace)
         self.pack_disk=QLabel("Choose a folder to see the free space.")
         self.pack_disk.setWordWrap(True)
+        # Free space measured on whichever machine this is running on.
+        self.pack_disk.setProperty(ui_blueprint.RUNTIME_TEXT, True)
         f.addRow("This disk",self.pack_disk)
         l.addWidget(box)
 

@@ -2415,6 +2415,9 @@
                      <property name="text">
                       <string>&lt;span style='color:#34d399'&gt;■&lt;/span&gt; 20 Working &amp;nbsp; &lt;span style='color:#fbbf24'&gt;■&lt;/span&gt; 23 Partly working &amp;nbsp; &lt;span style='color:#8fa8ba'&gt;■&lt;/span&gt; 0 Not built yet &amp;nbsp; &lt;span style='color:#fb7185'&gt;■&lt;/span&gt; 3 Not feasible here</string>
                      </property>
+                     <property name="minimumHeight">
+                      <number>18</number>
+                     </property>
                      <property name="font">
                       <font>
                        <family>Segoe UI Variable Text</family>
@@ -2450,6 +2453,9 @@
                   <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.HomePage1.QScrollArea1.QWidget1.group7.QLabel1">
                    <property name="text">
                     <string>No project open. Create one so every analysis, sequence and exported file is recorded with its database version and date.</string>
+                   </property>
+                   <property name="minimumHeight">
+                    <number>18</number>
                    </property>
                    <property name="font">
                     <font>

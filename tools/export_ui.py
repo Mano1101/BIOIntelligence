@@ -36,6 +36,11 @@ def main(argv: list[str] | None = None) -> int:
     from biointel import ui_blueprint
 
     application = QApplication.instance() or QApplication([])
+    # Export what the code builds, not what an existing file has already
+    # rewritten. Without this the export reads the .ui file's own text back
+    # out of the page and writes it into the same file, so a label the code
+    # stopped producing is re-exported for ever.
+    ui_blueprint.disable_apply()
     window = shell_module.Shell()
     destination = Path(args.out) if args.out else ui_blueprint.ui_directory()
     destination.mkdir(parents=True, exist_ok=True)
@@ -51,9 +56,17 @@ def main(argv: list[str] | None = None) -> int:
             # displayed; exporting those would put names in the file that are
             # not there when the application reads it back, and every key
             # after them would shift onto the wrong widget.
-            page = window.pages.widget(index)
+            #
+            # frame(), not pages.widget(index). Pages are built on demand, so
+            # the stack holds a placeholder for every page nobody has opened.
+            # A placeholder is not None, so asking the stack by position both
+            # missed the guard below and exported the placeholder's own empty
+            # blueprint -- which overwrote a real .ui file with a bare QWidget.
+            # frame() builds the page first and returns the surround the file
+            # is keyed from.
+            page = window.frame(index)
             if page is None:
-                skipped.append((title, "the page has not been built"))
+                skipped.append((title, "this page has no interface file"))
                 continue
             text = ui_blueprint.export_page(page, title)
             target = destination / f"{ui_blueprint.slug(title)}.ui"
