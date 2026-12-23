@@ -15,6 +15,7 @@ from . import core_data as cd
 from . import core_structtools as stt
 from .widgets import JobMixin, Plot, explain_error, safe_name
 from .ui_tabs import ScrollTabWidget, ScrollSplitter
+from .mod_nim_panel import NimPanel
 
 
 class StructToolsPanel(QWidget, JobMixin):
@@ -952,6 +953,8 @@ class StructToolsPanel(QWidget, JobMixin):
 
         self.adv_polar_view = QTextBrowser()
         self.adv_tabs.addTab(self.adv_polar_view, "Polar && salt-bridge candidates")
+        self.adv_tabs.addTab(NimPanel("proteinmpnn", self.shell), "ProteinMPNN (NVIDIA)")
+        self.adv_tabs.addTab(NimPanel("rfdiffusion", self.shell), "RFdiffusion (NVIDIA)")
         lay.addWidget(self.adv_tabs, 1)
 
         self.adv_limits = QLabel("")

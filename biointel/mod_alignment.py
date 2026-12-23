@@ -11,6 +11,7 @@ from PySide6.QtWidgets import (
 from . import core_blast, core_msa, core_phylogeny
 from .widgets import JobMixin, explain_error
 from .ui_tabs import ScrollTabWidget, ScrollSplitter
+from .mod_nim_panel import NimPanel
 
 
 def _today() -> str:
@@ -47,6 +48,7 @@ class AlignmentPanel(QWidget, JobMixin):
         self.tabs.addTab(self._msa_tab(), "Multiple alignment")
         self.tabs.addTab(self._tree_tab(), "Phylogeny (NJ)")
         self.tabs.addTab(self._notes_tab(), "How to read these")
+        self.tabs.addTab(NimPanel("msa_search", self.shell), "MSA-Search (NVIDIA)")
         root.addWidget(self.tabs, 1)
 
     # --------------------------------------------------------------- BLAST

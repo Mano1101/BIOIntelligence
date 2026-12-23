@@ -26,6 +26,7 @@ from . import core_struct as core
 from . import services
 from .widgets import JobMixin, Plot, resource_path, safe_name
 from .ui_tabs import ScrollTabWidget, ScrollSplitter
+from .mod_nim_panel import NimPanel
 
 
 class PlddtPlot(Plot):
@@ -298,6 +299,8 @@ class StructurePanel(QWidget, JobMixin):
         self.seq_view = QTextBrowser()
         self.seq_view.setStyleSheet("font-family: Consolas, 'DejaVu Sans Mono', monospace;")
         self.tabs.addTab(self.seq_view, "Sequence")
+        self.tabs.addTab(NimPanel("openfold3", self.shell), "OpenFold3 (NVIDIA)")
+        self.tabs.addTab(NimPanel("boltz2", self.shell), "Boltz-2 (NVIDIA)")
         return self.tabs
 
     # ------------------------------------------------------------- viewer

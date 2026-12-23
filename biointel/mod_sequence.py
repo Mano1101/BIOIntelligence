@@ -17,6 +17,7 @@ from . import core_seq as cs
 from . import services
 from .widgets import JobMixin, Plot, SERIES, explain_error, safe_name
 from .ui_tabs import ScrollTabWidget, ScrollSplitter
+from .mod_nim_panel import NimPanel
 
 
 def _wrap(seq: str, width: int = 60) -> str:
@@ -300,6 +301,7 @@ class SequencePanel(QWidget, JobMixin):
         self.tabs.addTab(self._rnafold_tab(), "RNA structure")
         self.tabs.addTab(self._guides_tab(), "CRISPR guides")
         self.tabs.addTab(self._engineering_tab(), "Point mutations")
+        self.tabs.addTab(NimPanel("evo2", self.shell), "Evo 2 (NVIDIA)")
         return self.tabs
 
     # -------------------------------------------------------------- input

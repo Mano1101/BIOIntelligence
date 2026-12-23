@@ -274,6 +274,11 @@
                 <string>Point mutations</string>
                </attribute>
               </tab>
+              <tab index="12">
+               <attribute name="title">
+                <string>Evo 2 (NVIDIA)</string>
+               </attribute>
+              </tab>
               <widget class="QScrollArea" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1">
                <property name="visible">
                 <bool>false</bool>
@@ -285,7 +290,7 @@
                  <italic>false</italic>
                 </font>
                </property>
-               <widget class="QWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.QWidget1">
+               <widget class="NimPanel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.NimPanel1">
                 <property name="font">
                  <font>
                   <family>Segoe UI Variable Text</family>
@@ -293,7 +298,7 @@
                   <italic>false</italic>
                  </font>
                 </property>
-                <layout class="QVBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.QWidget1.QVBoxLayout1">
+                <layout class="QVBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.NimPanel1.QVBoxLayout1">
                  <property name="spacing">
                   <number>8</number>
                  </property>
@@ -310,95 +315,24 @@
                   <number>9</number>
                  </property>
                  <item>
-                  <layout class="QHBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.QWidget1.QVBoxLayout1.QHBoxLayout1">
-                   <property name="spacing">
-                    <number>8</number>
+                  <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.NimPanel1.h21">
+                   <!-- style name: h2 -->
+                   <property name="text">
+                    <string>Evo 2 — continue a DNA sequence</string>
                    </property>
-                   <property name="leftMargin">
-                    <number>6</number>
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>true</bold>
+                     <italic>false</italic>
+                    </font>
                    </property>
-                   <property name="topMargin">
-                    <number>6</number>
-                   </property>
-                   <property name="rightMargin">
-                    <number>6</number>
-                   </property>
-                   <property name="bottomMargin">
-                    <number>6</number>
-                   </property>
-                   <item>
-                    <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.QWidget1.QLabel1">
-                     <property name="text">
-                      <string>Substitutions</string>
-                     </property>
-                     <property name="font">
-                      <font>
-                       <family>Segoe UI Variable Text</family>
-                       <bold>false</bold>
-                       <italic>false</italic>
-                      </font>
-                     </property>
-                    </widget>
-                   </item>
-                   <item>
-                    <widget class="QLineEdit" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.QWidget1.QLineEdit1">
-                     <property name="text">
-                      <string>A1T; C5G</string>
-                     </property>
-                     <property name="placeholderText">
-                      <string>reference residue, 1-based position, new residue — e.g. A12G; C15T</string>
-                     </property>
-                     <property name="minimumHeight">
-                      <number>40</number>
-                     </property>
-                     <property name="font">
-                      <font>
-                       <family>Segoe UI Variable Text</family>
-                       <bold>false</bold>
-                       <italic>false</italic>
-                      </font>
-                     </property>
-                    </widget>
-                   </item>
-                   <item>
-                    <widget class="QCheckBox" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.QWidget1.QCheckBox1">
-                     <property name="text">
-                      <string>Compare translations</string>
-                     </property>
-                     <property name="font">
-                      <font>
-                       <family>Segoe UI Variable Text</family>
-                       <bold>false</bold>
-                       <italic>false</italic>
-                      </font>
-                     </property>
-                    </widget>
-                   </item>
-                   <item>
-                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.QWidget1.primary1">
-                     <!-- style name: primary -->
-                     <property name="text">
-                      <string>Apply</string>
-                     </property>
-                     <property name="minimumHeight">
-                      <number>52</number>
-                     </property>
-                     <property name="font">
-                      <font>
-                       <family>Segoe UI Variable Text</family>
-                       <bold>true</bold>
-                       <italic>false</italic>
-                      </font>
-                     </property>
-                    </widget>
-                   </item>
-                  </layout>
+                  </widget>
                  </item>
                  <item>
-                  <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.QWidget1.hint1">
-                   <!-- style name: hint -->
+                  <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.NimPanel1.QLabel1">
                    <property name="text">
-                    <string>Each edit states the residue you expect to find. If the sequence has something else there, the edit is refused rather than applied silently — that catches an off-by-one before it reaches an order form.</string>
+                    <string>This model runs on NVIDIA's machines, not on this computer. What you enter below is sent there over the network. It needs your own key from build.nvidia.com; the key is kept for this session only and is never written to disk.</string>
                    </property>
                    <property name="minimumHeight">
                     <number>18</number>
@@ -413,13 +347,204 @@
                   </widget>
                  </item>
                  <item>
-                  <widget class="QTextBrowser" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.QWidget1.QTextBrowser1">
-                   <property name="styleSheet">
-                    <string>font-family: Consolas, 'DejaVu Sans Mono', monospace;</string>
+                  <widget class="QGroupBox" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.NimPanel1.QGroupBox1">
+                   <property name="text">
+                    <string>Input</string>
                    </property>
                    <property name="font">
                     <font>
-                     <family>Consolas</family>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                   <layout class="QGridLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.NimPanel1.QGroupBox1.QGridLayout1">
+                    <property name="spacing">
+                     <number>8</number>
+                    </property>
+                    <property name="leftMargin">
+                     <number>9</number>
+                    </property>
+                    <property name="topMargin">
+                     <number>9</number>
+                    </property>
+                    <property name="rightMargin">
+                     <number>9</number>
+                    </property>
+                    <property name="bottomMargin">
+                     <number>9</number>
+                    </property>
+                    <item>
+                     <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.NimPanel1.QGroupBox1.QLabel1">
+                      <property name="text">
+                       <string>API key</string>
+                      </property>
+                      <property name="font">
+                       <font>
+                        <family>Segoe UI Variable Text</family>
+                        <bold>false</bold>
+                        <italic>false</italic>
+                       </font>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLineEdit" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.NimPanel1.QGroupBox1.QLineEdit1">
+                      <property name="placeholderText">
+                       <string>Paste your key, or set NGC_API_KEY before starting</string>
+                      </property>
+                      <property name="minimumHeight">
+                       <number>40</number>
+                      </property>
+                      <property name="font">
+                       <font>
+                        <family>Segoe UI Variable Text</family>
+                        <bold>false</bold>
+                        <italic>false</italic>
+                       </font>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.NimPanel1.QGroupBox1.QLabel2">
+                      <property name="text">
+                       <string>DNA</string>
+                      </property>
+                      <property name="font">
+                       <font>
+                        <family>Segoe UI Variable Text</family>
+                        <bold>false</bold>
+                        <italic>false</italic>
+                       </font>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QPlainTextEdit" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.NimPanel1.QGroupBox1.QPlainTextEdit1">
+                      <property name="placeholderText">
+                       <string>ACGT... the sequence to continue</string>
+                      </property>
+                      <property name="minimumHeight">
+                       <number>90</number>
+                      </property>
+                      <property name="font">
+                       <font>
+                        <family>Segoe UI Variable Text</family>
+                        <bold>false</bold>
+                        <italic>false</italic>
+                       </font>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.NimPanel1.QGroupBox1.QLabel3">
+                      <property name="text">
+                       <string>Bases to generate</string>
+                      </property>
+                      <property name="font">
+                       <font>
+                        <family>Segoe UI Variable Text</family>
+                        <bold>false</bold>
+                        <italic>false</italic>
+                       </font>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QSpinBox" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.NimPanel1.QGroupBox1.QSpinBox1">
+                      <property name="minimumHeight">
+                       <number>40</number>
+                      </property>
+                      <property name="font">
+                       <font>
+                        <family>Segoe UI Variable Text</family>
+                        <bold>false</bold>
+                        <italic>false</italic>
+                       </font>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.NimPanel1.QGroupBox1.QLabel4">
+                      <property name="text">
+                       <string>Temperature</string>
+                      </property>
+                      <property name="font">
+                       <font>
+                        <family>Segoe UI Variable Text</family>
+                        <bold>false</bold>
+                        <italic>false</italic>
+                       </font>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QDoubleSpinBox" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.NimPanel1.QGroupBox1.QDoubleSpinBox1">
+                      <property name="minimumHeight">
+                       <number>40</number>
+                      </property>
+                      <property name="font">
+                       <font>
+                        <family>Segoe UI Variable Text</family>
+                        <bold>false</bold>
+                        <italic>false</italic>
+                       </font>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.NimPanel1.QGroupBox1.QLabel5">
+                      <property name="text">
+                       <string>Top-k</string>
+                      </property>
+                      <property name="font">
+                       <font>
+                        <family>Segoe UI Variable Text</family>
+                        <bold>false</bold>
+                        <italic>false</italic>
+                       </font>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QSpinBox" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.NimPanel1.QGroupBox1.QSpinBox2">
+                      <property name="minimumHeight">
+                       <number>40</number>
+                      </property>
+                      <property name="font">
+                       <font>
+                        <family>Segoe UI Variable Text</family>
+                        <bold>false</bold>
+                        <italic>false</italic>
+                       </font>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.NimPanel1.QPushButton1">
+                   <property name="text">
+                    <string>Send to NVIDIA</string>
+                   </property>
+                   <property name="minimumHeight">
+                    <number>48</number>
+                   </property>
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QTextBrowser" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.NimPanel1.QTextBrowser1">
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
                      <bold>false</bold>
                      <italic>false</italic>
                     </font>
@@ -484,7 +609,7 @@
                    <item>
                     <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.QWidget1.QLabel1">
                      <property name="text">
-                      <string>Keep spacers with GC% between</string>
+                      <string>Substitutions</string>
                      </property>
                      <property name="font">
                       <font>
@@ -496,35 +621,13 @@
                     </widget>
                    </item>
                    <item>
-                    <widget class="QDoubleSpinBox" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.QWidget1.QDoubleSpinBox1">
-                     <property name="minimumHeight">
-                      <number>40</number>
-                     </property>
-                     <property name="font">
-                      <font>
-                       <family>Segoe UI Variable Text</family>
-                       <bold>false</bold>
-                       <italic>false</italic>
-                      </font>
-                     </property>
-                    </widget>
-                   </item>
-                   <item>
-                    <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.QWidget1.QLabel2">
+                    <widget class="QLineEdit" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.QWidget1.QLineEdit1">
                      <property name="text">
-                      <string>and</string>
+                      <string>A1T; C5G</string>
                      </property>
-                     <property name="font">
-                      <font>
-                       <family>Segoe UI Variable Text</family>
-                       <bold>false</bold>
-                       <italic>false</italic>
-                      </font>
+                     <property name="placeholderText">
+                      <string>reference residue, 1-based position, new residue — e.g. A12G; C15T</string>
                      </property>
-                    </widget>
-                   </item>
-                   <item>
-                    <widget class="QDoubleSpinBox" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.QWidget1.QDoubleSpinBox2">
                      <property name="minimumHeight">
                       <number>40</number>
                      </property>
@@ -540,7 +643,7 @@
                    <item>
                     <widget class="QCheckBox" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.QWidget1.QCheckBox1">
                      <property name="text">
-                      <string>Only show spacers that pass</string>
+                      <string>Compare translations</string>
                      </property>
                      <property name="font">
                       <font>
@@ -555,10 +658,7 @@
                     <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.QWidget1.primary1">
                      <!-- style name: primary -->
                      <property name="text">
-                      <string>Find SpCas9 guides in the loaded sequence</string>
-                     </property>
-                     <property name="toolTip">
-                      <string>Find SpCas9 guides in the loaded sequence</string>
+                      <string>Apply</string>
                      </property>
                      <property name="minimumHeight">
                       <number>52</number>
@@ -578,7 +678,7 @@
                   <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.QWidget1.hint1">
                    <!-- style name: hint -->
                    <property name="text">
-                    <string>Load a DNA sequence above, then search.</string>
+                    <string>Each edit states the residue you expect to find. If the sequence has something else there, the edit is refused rather than applied silently — that catches an off-by-one before it reaches an order form.</string>
                    </property>
                    <property name="minimumHeight">
                     <number>18</number>
@@ -593,10 +693,13 @@
                   </widget>
                  </item>
                  <item>
-                  <widget class="QTableWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.QWidget1.QTableWidget1">
+                  <widget class="QTextBrowser" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.QWidget1.QTextBrowser1">
+                   <property name="styleSheet">
+                    <string>font-family: Consolas, 'DejaVu Sans Mono', monospace;</string>
+                   </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>Consolas</family>
                      <bold>false</bold>
                      <italic>false</italic>
                     </font>
@@ -661,7 +764,7 @@
                    <item>
                     <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea3.QWidget1.QLabel1">
                      <property name="text">
-                      <string>Temperature (°C)</string>
+                      <string>Keep spacers with GC% between</string>
                      </property>
                      <property name="font">
                       <font>
@@ -689,7 +792,7 @@
                    <item>
                     <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea3.QWidget1.QLabel2">
                      <property name="text">
-                      <string>Pair-probability cutoff</string>
+                      <string>and</string>
                      </property>
                      <property name="font">
                       <font>
@@ -715,10 +818,27 @@
                     </widget>
                    </item>
                    <item>
+                    <widget class="QCheckBox" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea3.QWidget1.QCheckBox1">
+                     <property name="text">
+                      <string>Only show spacers that pass</string>
+                     </property>
+                     <property name="font">
+                      <font>
+                       <family>Segoe UI Variable Text</family>
+                       <bold>false</bold>
+                       <italic>false</italic>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
                     <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea3.QWidget1.primary1">
                      <!-- style name: primary -->
                      <property name="text">
-                      <string>Fold the sequence above</string>
+                      <string>Find SpCas9 guides in the loaded sequence</string>
+                     </property>
+                     <property name="toolTip">
+                      <string>Find SpCas9 guides in the loaded sequence</string>
                      </property>
                      <property name="minimumHeight">
                       <number>52</number>
@@ -738,7 +858,7 @@
                   <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea3.QWidget1.hint1">
                    <!-- style name: hint -->
                    <property name="text">
-                    <string>Folds the sequence in the input box (DNA T is read as U, 4–2,000 nt). Runs locally through ViennaRNA — nothing is sent anywhere.</string>
+                    <string>Load a DNA sequence above, then search.</string>
                    </property>
                    <property name="minimumHeight">
                     <number>18</number>
@@ -753,22 +873,7 @@
                   </widget>
                  </item>
                  <item>
-                  <widget class="QTextBrowser" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea3.QWidget1.QTextBrowser1">
-                   <property name="styleSheet">
-                    <string>font-family: Consolas, 'DejaVu Sans Mono', monospace;</string>
-                   </property>
-                   <property name="font">
-                    <font>
-                     <family>Consolas</family>
-                     <bold>false</bold>
-                     <italic>false</italic>
-                    </font>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea3.QWidget1.hint2">
-                   <!-- style name: hint -->
+                  <widget class="QTableWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea3.QWidget1.QTableWidget1">
                    <property name="font">
                     <font>
                      <family>Segoe UI Variable Text</family>
@@ -817,23 +922,6 @@
                   <number>9</number>
                  </property>
                  <item>
-                  <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1.QLabel1">
-                   <property name="text">
-                    <string>Primer design, primer checking, PCR and qPCR planning, digital PCR, gel sizing, restriction digestion and assembly all live in one place: the Molecular Biology Workbench. These buttons open it with the sequence loaded above.</string>
-                   </property>
-                   <property name="minimumHeight">
-                    <number>18</number>
-                   </property>
-                   <property name="font">
-                    <font>
-                     <family>Segoe UI Variable Text</family>
-                     <bold>false</bold>
-                     <italic>false</italic>
-                    </font>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
                   <layout class="QHBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1.QVBoxLayout1.QHBoxLayout1">
                    <property name="spacing">
                     <number>8</number>
@@ -851,18 +939,9 @@
                     <number>6</number>
                    </property>
                    <item>
-                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1.QPushButton1">
+                    <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1.QLabel1">
                      <property name="text">
-                      <string>Design primers for this sequence</string>
-                     </property>
-                     <property name="toolTip">
-                      <string>Design primers for this sequence</string>
-                     </property>
-                     <property name="minimumHeight">
-                      <number>48</number>
-                     </property>
-                     <property name="minimumWidth">
-                      <number>260</number>
+                      <string>Temperature (°C)</string>
                      </property>
                      <property name="font">
                       <font>
@@ -874,18 +953,60 @@
                     </widget>
                    </item>
                    <item>
-                    <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1.hint1">
-                     <!-- style name: hint -->
-                     <property name="text">
-                      <string>Nearest-neighbour Tm, hairpin and dimer screen, product size, local specificity against a FASTA, and Primer-BLAST.</string>
-                     </property>
+                    <widget class="QDoubleSpinBox" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1.QDoubleSpinBox1">
                      <property name="minimumHeight">
-                      <number>18</number>
+                      <number>40</number>
                      </property>
                      <property name="font">
                       <font>
                        <family>Segoe UI Variable Text</family>
                        <bold>false</bold>
+                       <italic>false</italic>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1.QLabel2">
+                     <property name="text">
+                      <string>Pair-probability cutoff</string>
+                     </property>
+                     <property name="font">
+                      <font>
+                       <family>Segoe UI Variable Text</family>
+                       <bold>false</bold>
+                       <italic>false</italic>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QDoubleSpinBox" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1.QDoubleSpinBox2">
+                     <property name="minimumHeight">
+                      <number>40</number>
+                     </property>
+                     <property name="font">
+                      <font>
+                       <family>Segoe UI Variable Text</family>
+                       <bold>false</bold>
+                       <italic>false</italic>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1.primary1">
+                     <!-- style name: primary -->
+                     <property name="text">
+                      <string>Fold the sequence above</string>
+                     </property>
+                     <property name="minimumHeight">
+                      <number>52</number>
+                     </property>
+                     <property name="font">
+                      <font>
+                       <family>Segoe UI Variable Text</family>
+                       <bold>true</bold>
                        <italic>false</italic>
                       </font>
                      </property>
@@ -894,254 +1015,40 @@
                   </layout>
                  </item>
                  <item>
-                  <layout class="QHBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1.QVBoxLayout1.QHBoxLayout2">
-                   <property name="spacing">
-                    <number>8</number>
-                   </property>
-                   <property name="leftMargin">
-                    <number>6</number>
-                   </property>
-                   <property name="topMargin">
-                    <number>6</number>
-                   </property>
-                   <property name="rightMargin">
-                    <number>6</number>
-                   </property>
-                   <property name="bottomMargin">
-                    <number>6</number>
-                   </property>
-                   <item>
-                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1.QPushButton2">
-                     <property name="text">
-                      <string>Cut this sequence with enzymes</string>
-                     </property>
-                     <property name="toolTip">
-                      <string>Cut this sequence with enzymes</string>
-                     </property>
-                     <property name="minimumHeight">
-                      <number>48</number>
-                     </property>
-                     <property name="minimumWidth">
-                      <number>260</number>
-                     </property>
-                     <property name="font">
-                      <font>
-                       <family>Segoe UI Variable Text</family>
-                       <bold>false</bold>
-                       <italic>false</italic>
-                      </font>
-                     </property>
-                    </widget>
-                   </item>
-                   <item>
-                    <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1.hint2">
-                     <!-- style name: hint -->
-                     <property name="text">
-                      <string>Real cut offsets and overhangs, circular templates, and which ends can be ligated to which.</string>
-                     </property>
-                     <property name="minimumHeight">
-                      <number>18</number>
-                     </property>
-                     <property name="font">
-                      <font>
-                       <family>Segoe UI Variable Text</family>
-                       <bold>false</bold>
-                       <italic>false</italic>
-                      </font>
-                     </property>
-                    </widget>
-                   </item>
-                  </layout>
-                 </item>
-                 <item>
-                  <layout class="QHBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1.QVBoxLayout1.QHBoxLayout3">
-                   <property name="spacing">
-                    <number>8</number>
-                   </property>
-                   <property name="leftMargin">
-                    <number>6</number>
-                   </property>
-                   <property name="topMargin">
-                    <number>6</number>
-                   </property>
-                   <property name="rightMargin">
-                    <number>6</number>
-                   </property>
-                   <property name="bottomMargin">
-                    <number>6</number>
-                   </property>
-                   <item>
-                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1.QPushButton3">
-                     <property name="text">
-                      <string>Assemble this into a construct</string>
-                     </property>
-                     <property name="toolTip">
-                      <string>Assemble this into a construct</string>
-                     </property>
-                     <property name="minimumHeight">
-                      <number>48</number>
-                     </property>
-                     <property name="minimumWidth">
-                      <number>260</number>
-                     </property>
-                     <property name="font">
-                      <font>
-                       <family>Segoe UI Variable Text</family>
-                       <bold>false</bold>
-                       <italic>false</italic>
-                      </font>
-                     </property>
-                    </widget>
-                   </item>
-                   <item>
-                    <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1.hint3">
-                     <!-- style name: hint -->
-                     <property name="text">
-                      <string>Gibson by terminal homology and Golden Gate by fusion site, each refusing a design that cannot work.</string>
-                     </property>
-                     <property name="minimumHeight">
-                      <number>18</number>
-                     </property>
-                     <property name="font">
-                      <font>
-                       <family>Segoe UI Variable Text</family>
-                       <bold>false</bold>
-                       <italic>false</italic>
-                      </font>
-                     </property>
-                    </widget>
-                   </item>
-                  </layout>
-                 </item>
-                 <item>
-                  <layout class="QHBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1.QVBoxLayout1.QHBoxLayout4">
-                   <property name="spacing">
-                    <number>8</number>
-                   </property>
-                   <property name="leftMargin">
-                    <number>6</number>
-                   </property>
-                   <property name="topMargin">
-                    <number>6</number>
-                   </property>
-                   <property name="rightMargin">
-                    <number>6</number>
-                   </property>
-                   <property name="bottomMargin">
-                    <number>6</number>
-                   </property>
-                   <item>
-                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1.QPushButton4">
-                     <property name="text">
-                      <string>Check this as a coding sequence</string>
-                     </property>
-                     <property name="toolTip">
-                      <string>Check this as a coding sequence</string>
-                     </property>
-                     <property name="minimumHeight">
-                      <number>48</number>
-                     </property>
-                     <property name="minimumWidth">
-                      <number>260</number>
-                     </property>
-                     <property name="font">
-                      <font>
-                       <family>Segoe UI Variable Text</family>
-                       <bold>false</bold>
-                       <italic>false</italic>
-                      </font>
-                     </property>
-                    </widget>
-                   </item>
-                   <item>
-                    <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1.hint4">
-                     <!-- style name: hint -->
-                     <property name="text">
-                      <string>Reading frame, internal stops, what a variant does to the protein, and expression flags.</string>
-                     </property>
-                     <property name="minimumHeight">
-                      <number>18</number>
-                     </property>
-                     <property name="font">
-                      <font>
-                       <family>Segoe UI Variable Text</family>
-                       <bold>false</bold>
-                       <italic>false</italic>
-                      </font>
-                     </property>
-                    </widget>
-                   </item>
-                  </layout>
-                 </item>
-                 <item>
-                  <layout class="QHBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1.QVBoxLayout1.QHBoxLayout5">
-                   <property name="spacing">
-                    <number>8</number>
-                   </property>
-                   <property name="leftMargin">
-                    <number>6</number>
-                   </property>
-                   <property name="topMargin">
-                    <number>6</number>
-                   </property>
-                   <property name="rightMargin">
-                    <number>6</number>
-                   </property>
-                   <property name="bottomMargin">
-                    <number>6</number>
-                   </property>
-                   <item>
-                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1.QPushButton5">
-                     <property name="text">
-                      <string>Scan a guide against a reference</string>
-                     </property>
-                     <property name="toolTip">
-                      <string>Scan a guide against a reference</string>
-                     </property>
-                     <property name="minimumHeight">
-                      <number>48</number>
-                     </property>
-                     <property name="minimumWidth">
-                      <number>260</number>
-                     </property>
-                     <property name="font">
-                      <font>
-                       <family>Segoe UI Variable Text</family>
-                       <bold>false</bold>
-                       <italic>false</italic>
-                      </font>
-                     </property>
-                    </widget>
-                   </item>
-                   <item>
-                    <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1.hint5">
-                     <!-- style name: hint -->
-                     <property name="text">
-                      <string>Every site within the mismatch budget, with its seed mismatches.</string>
-                     </property>
-                     <property name="minimumHeight">
-                      <number>18</number>
-                     </property>
-                     <property name="font">
-                      <font>
-                       <family>Segoe UI Variable Text</family>
-                       <bold>false</bold>
-                       <italic>false</italic>
-                      </font>
-                     </property>
-                    </widget>
-                   </item>
-                  </layout>
-                 </item>
-                 <item>
-                  <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1.hint6">
+                  <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1.hint1">
                    <!-- style name: hint -->
                    <property name="text">
-                    <string>qPCR analysis of a plate or a CSV -- delta delta Ct and primer efficiency -- is in Transcriptomics, next to the expression data it belongs with.</string>
+                    <string>Folds the sequence in the input box (DNA T is read as U, 4–2,000 nt). Runs locally through ViennaRNA — nothing is sent anywhere.</string>
                    </property>
                    <property name="minimumHeight">
                     <number>18</number>
                    </property>
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QTextBrowser" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1.QTextBrowser1">
+                   <property name="styleSheet">
+                    <string>font-family: Consolas, 'DejaVu Sans Mono', monospace;</string>
+                   </property>
+                   <property name="font">
+                    <font>
+                     <family>Consolas</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1.hint2">
+                   <!-- style name: hint -->
                    <property name="font">
                     <font>
                      <family>Segoe UI Variable Text</family>
@@ -1190,6 +1097,23 @@
                   <number>9</number>
                  </property>
                  <item>
+                  <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1.QLabel1">
+                   <property name="text">
+                    <string>Primer design, primer checking, PCR and qPCR planning, digital PCR, gel sizing, restriction digestion and assembly all live in one place: the Molecular Biology Workbench. These buttons open it with the sequence loaded above.</string>
+                   </property>
+                   <property name="minimumHeight">
+                    <number>18</number>
+                   </property>
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
                   <layout class="QHBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1.QVBoxLayout1.QHBoxLayout1">
                    <property name="spacing">
                     <number>8</number>
@@ -1207,50 +1131,36 @@
                     <number>6</number>
                    </property>
                    <item>
-                    <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1.QLabel1">
-                     <property name="text">
-                      <string>Mode</string>
-                     </property>
-                     <property name="font">
-                      <font>
-                       <family>Segoe UI Variable Text</family>
-                       <bold>false</bold>
-                       <italic>false</italic>
-                      </font>
-                     </property>
-                    </widget>
-                   </item>
-                   <item>
-                    <widget class="QComboBox" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1.QComboBox1">
-                     <property name="minimumHeight">
-                      <number>40</number>
-                     </property>
-                     <property name="font">
-                      <font>
-                       <family>Segoe UI Variable Text</family>
-                       <bold>false</bold>
-                       <italic>false</italic>
-                      </font>
-                     </property>
-                     <item>
-                      <property name="text">
-                       <string>Global (Needleman–Wunsch)</string>
-                      </property>
-                     </item>
-                     <item>
-                      <property name="text">
-                       <string>Local (Smith–Waterman)</string>
-                      </property>
-                     </item>
-                    </widget>
-                   </item>
-                   <item>
                     <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1.QPushButton1">
                      <property name="text">
-                      <string>Align sequences</string>
+                      <string>Design primers for this sequence</string>
+                     </property>
+                     <property name="toolTip">
+                      <string>Design primers for this sequence</string>
                      </property>
                      <property name="minimumHeight">
                       <number>48</number>
+                     </property>
+                     <property name="minimumWidth">
+                      <number>260</number>
+                     </property>
+                     <property name="font">
+                      <font>
+                       <family>Segoe UI Variable Text</family>
+                       <bold>false</bold>
+                       <italic>false</italic>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1.hint1">
+                     <!-- style name: hint -->
+                     <property name="text">
+                      <string>Nearest-neighbour Tm, hairpin and dimer screen, product size, local specificity against a FASTA, and Primer-BLAST.</string>
+                     </property>
+                     <property name="minimumHeight">
+                      <number>18</number>
                      </property>
                      <property name="font">
                       <font>
@@ -1264,61 +1174,253 @@
                   </layout>
                  </item>
                  <item>
-                  <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1.QLabel2">
+                  <layout class="QHBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1.QVBoxLayout1.QHBoxLayout2">
+                   <property name="spacing">
+                    <number>8</number>
+                   </property>
+                   <property name="leftMargin">
+                    <number>6</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>6</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>6</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>6</number>
+                   </property>
+                   <item>
+                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1.QPushButton2">
+                     <property name="text">
+                      <string>Cut this sequence with enzymes</string>
+                     </property>
+                     <property name="toolTip">
+                      <string>Cut this sequence with enzymes</string>
+                     </property>
+                     <property name="minimumHeight">
+                      <number>48</number>
+                     </property>
+                     <property name="minimumWidth">
+                      <number>260</number>
+                     </property>
+                     <property name="font">
+                      <font>
+                       <family>Segoe UI Variable Text</family>
+                       <bold>false</bold>
+                       <italic>false</italic>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1.hint2">
+                     <!-- style name: hint -->
+                     <property name="text">
+                      <string>Real cut offsets and overhangs, circular templates, and which ends can be ligated to which.</string>
+                     </property>
+                     <property name="minimumHeight">
+                      <number>18</number>
+                     </property>
+                     <property name="font">
+                      <font>
+                       <family>Segoe UI Variable Text</family>
+                       <bold>false</bold>
+                       <italic>false</italic>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
+                  <layout class="QHBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1.QVBoxLayout1.QHBoxLayout3">
+                   <property name="spacing">
+                    <number>8</number>
+                   </property>
+                   <property name="leftMargin">
+                    <number>6</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>6</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>6</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>6</number>
+                   </property>
+                   <item>
+                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1.QPushButton3">
+                     <property name="text">
+                      <string>Assemble this into a construct</string>
+                     </property>
+                     <property name="toolTip">
+                      <string>Assemble this into a construct</string>
+                     </property>
+                     <property name="minimumHeight">
+                      <number>48</number>
+                     </property>
+                     <property name="minimumWidth">
+                      <number>260</number>
+                     </property>
+                     <property name="font">
+                      <font>
+                       <family>Segoe UI Variable Text</family>
+                       <bold>false</bold>
+                       <italic>false</italic>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1.hint3">
+                     <!-- style name: hint -->
+                     <property name="text">
+                      <string>Gibson by terminal homology and Golden Gate by fusion site, each refusing a design that cannot work.</string>
+                     </property>
+                     <property name="minimumHeight">
+                      <number>18</number>
+                     </property>
+                     <property name="font">
+                      <font>
+                       <family>Segoe UI Variable Text</family>
+                       <bold>false</bold>
+                       <italic>false</italic>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
+                  <layout class="QHBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1.QVBoxLayout1.QHBoxLayout4">
+                   <property name="spacing">
+                    <number>8</number>
+                   </property>
+                   <property name="leftMargin">
+                    <number>6</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>6</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>6</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>6</number>
+                   </property>
+                   <item>
+                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1.QPushButton4">
+                     <property name="text">
+                      <string>Check this as a coding sequence</string>
+                     </property>
+                     <property name="toolTip">
+                      <string>Check this as a coding sequence</string>
+                     </property>
+                     <property name="minimumHeight">
+                      <number>48</number>
+                     </property>
+                     <property name="minimumWidth">
+                      <number>260</number>
+                     </property>
+                     <property name="font">
+                      <font>
+                       <family>Segoe UI Variable Text</family>
+                       <bold>false</bold>
+                       <italic>false</italic>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1.hint4">
+                     <!-- style name: hint -->
+                     <property name="text">
+                      <string>Reading frame, internal stops, what a variant does to the protein, and expression flags.</string>
+                     </property>
+                     <property name="minimumHeight">
+                      <number>18</number>
+                     </property>
+                     <property name="font">
+                      <font>
+                       <family>Segoe UI Variable Text</family>
+                       <bold>false</bold>
+                       <italic>false</italic>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
+                  <layout class="QHBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1.QVBoxLayout1.QHBoxLayout5">
+                   <property name="spacing">
+                    <number>8</number>
+                   </property>
+                   <property name="leftMargin">
+                    <number>6</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>6</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>6</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>6</number>
+                   </property>
+                   <item>
+                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1.QPushButton5">
+                     <property name="text">
+                      <string>Scan a guide against a reference</string>
+                     </property>
+                     <property name="toolTip">
+                      <string>Scan a guide against a reference</string>
+                     </property>
+                     <property name="minimumHeight">
+                      <number>48</number>
+                     </property>
+                     <property name="minimumWidth">
+                      <number>260</number>
+                     </property>
+                     <property name="font">
+                      <font>
+                       <family>Segoe UI Variable Text</family>
+                       <bold>false</bold>
+                       <italic>false</italic>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1.hint5">
+                     <!-- style name: hint -->
+                     <property name="text">
+                      <string>Every site within the mismatch budget, with its seed mismatches.</string>
+                     </property>
+                     <property name="minimumHeight">
+                      <number>18</number>
+                     </property>
+                     <property name="font">
+                      <font>
+                       <family>Segoe UI Variable Text</family>
+                       <bold>false</bold>
+                       <italic>false</italic>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1.hint6">
+                   <!-- style name: hint -->
                    <property name="text">
-                    <string>Second sequence (FASTA or raw sequence):</string>
+                    <string>qPCR analysis of a plate or a CSV -- delta delta Ct and primer efficiency -- is in Transcriptomics, next to the expression data it belongs with.</string>
                    </property>
                    <property name="minimumHeight">
                     <number>18</number>
-                   </property>
-                   <property name="font">
-                    <font>
-                     <family>Segoe UI Variable Text</family>
-                     <bold>false</bold>
-                     <italic>false</italic>
-                    </font>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <widget class="QPlainTextEdit" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1.QPlainTextEdit1">
-                   <property name="placeholderText">
-                    <string>&gt;reference
-Paste a second sequence here</string>
-                   </property>
-                   <property name="maximumHeight">
-                    <number>110</number>
-                   </property>
-                   <property name="font">
-                    <font>
-                     <family>Segoe UI Variable Text</family>
-                     <bold>false</bold>
-                     <italic>false</italic>
-                    </font>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <widget class="QTextBrowser" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1.QTextBrowser1">
-                   <property name="styleSheet">
-                    <string>font-family: Consolas, 'DejaVu Sans Mono', monospace;</string>
-                   </property>
-                   <property name="font">
-                    <font>
-                     <family>Consolas</family>
-                     <bold>false</bold>
-                     <italic>false</italic>
-                    </font>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1.QPushButton2">
-                   <property name="text">
-                    <string>Export alignment (TXT)</string>
-                   </property>
-                   <property name="minimumHeight">
-                    <number>48</number>
                    </property>
                    <property name="font">
                     <font>
@@ -1385,10 +1487,21 @@ Paste a second sequence here</string>
                     <number>6</number>
                    </property>
                    <item>
-                    <widget class="QLineEdit" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea6.QWidget1.QLineEdit1">
-                     <property name="placeholderText">
-                      <string>IUPAC motif, e.g. NGG or GAATTC</string>
+                    <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea6.QWidget1.QLabel1">
+                     <property name="text">
+                      <string>Mode</string>
                      </property>
+                     <property name="font">
+                      <font>
+                       <family>Segoe UI Variable Text</family>
+                       <bold>false</bold>
+                       <italic>false</italic>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QComboBox" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea6.QWidget1.QComboBox1">
                      <property name="minimumHeight">
                       <number>40</number>
                      </property>
@@ -1399,26 +1512,22 @@ Paste a second sequence here</string>
                        <italic>false</italic>
                       </font>
                      </property>
-                    </widget>
-                   </item>
-                   <item>
-                    <widget class="QCheckBox" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea6.QWidget1.QCheckBox1">
-                     <property name="text">
-                      <string>Both strands</string>
-                     </property>
-                     <property name="font">
-                      <font>
-                       <family>Segoe UI Variable Text</family>
-                       <bold>false</bold>
-                       <italic>false</italic>
-                      </font>
-                     </property>
+                     <item>
+                      <property name="text">
+                       <string>Global (Needleman–Wunsch)</string>
+                      </property>
+                     </item>
+                     <item>
+                      <property name="text">
+                       <string>Local (Smith–Waterman)</string>
+                      </property>
+                     </item>
                     </widget>
                    </item>
                    <item>
                     <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea6.QWidget1.QPushButton1">
                      <property name="text">
-                      <string>Search motif</string>
+                      <string>Align sequences</string>
                      </property>
                      <property name="minimumHeight">
                       <number>48</number>
@@ -1435,21 +1544,9 @@ Paste a second sequence here</string>
                   </layout>
                  </item>
                  <item>
-                  <widget class="QTableWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea6.QWidget1.QTableWidget1">
-                   <property name="font">
-                    <font>
-                     <family>Segoe UI Variable Text</family>
-                     <bold>false</bold>
-                     <italic>false</italic>
-                    </font>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea6.QWidget1.hint1">
-                   <!-- style name: hint -->
+                  <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea6.QWidget1.QLabel2">
                    <property name="text">
-                    <string>Search degenerate DNA/RNA motifs using IUPAC symbols.</string>
+                    <string>Second sequence (FASTA or raw sequence):</string>
                    </property>
                    <property name="minimumHeight">
                     <number>18</number>
@@ -1464,9 +1561,41 @@ Paste a second sequence here</string>
                   </widget>
                  </item>
                  <item>
+                  <widget class="QPlainTextEdit" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea6.QWidget1.QPlainTextEdit1">
+                   <property name="placeholderText">
+                    <string>&gt;reference
+Paste a second sequence here</string>
+                   </property>
+                   <property name="maximumHeight">
+                    <number>110</number>
+                   </property>
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QTextBrowser" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea6.QWidget1.QTextBrowser1">
+                   <property name="styleSheet">
+                    <string>font-family: Consolas, 'DejaVu Sans Mono', monospace;</string>
+                   </property>
+                   <property name="font">
+                    <font>
+                     <family>Consolas</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
                   <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea6.QWidget1.QPushButton2">
                    <property name="text">
-                    <string>Export motif hits (CSV)</string>
+                    <string>Export alignment (TXT)</string>
                    </property>
                    <property name="minimumHeight">
                     <number>48</number>
@@ -1536,21 +1665,10 @@ Paste a second sequence here</string>
                     <number>6</number>
                    </property>
                    <item>
-                    <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea7.QWidget1.QLabel1">
-                     <property name="text">
-                      <string>Hydropathy window</string>
+                    <widget class="QLineEdit" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea7.QWidget1.QLineEdit1">
+                     <property name="placeholderText">
+                      <string>IUPAC motif, e.g. NGG or GAATTC</string>
                      </property>
-                     <property name="font">
-                      <font>
-                       <family>Segoe UI Variable Text</family>
-                       <bold>false</bold>
-                       <italic>false</italic>
-                      </font>
-                     </property>
-                    </widget>
-                   </item>
-                   <item>
-                    <widget class="QSpinBox" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea7.QWidget1.QSpinBox1">
                      <property name="minimumHeight">
                       <number>40</number>
                      </property>
@@ -1564,9 +1682,23 @@ Paste a second sequence here</string>
                     </widget>
                    </item>
                    <item>
+                    <widget class="QCheckBox" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea7.QWidget1.QCheckBox1">
+                     <property name="text">
+                      <string>Both strands</string>
+                     </property>
+                     <property name="font">
+                      <font>
+                       <family>Segoe UI Variable Text</family>
+                       <bold>false</bold>
+                       <italic>false</italic>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
                     <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea7.QWidget1.QPushButton1">
                      <property name="text">
-                      <string>Save plot</string>
+                      <string>Search motif</string>
                      </property>
                      <property name="minimumHeight">
                       <number>48</number>
@@ -1583,9 +1715,24 @@ Paste a second sequence here</string>
                   </layout>
                  </item>
                  <item>
-                  <widget class="Plot" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea7.QWidget1.Plot1">
+                  <widget class="QTableWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea7.QWidget1.QTableWidget1">
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea7.QWidget1.hint1">
+                   <!-- style name: hint -->
+                   <property name="text">
+                    <string>Search degenerate DNA/RNA motifs using IUPAC symbols.</string>
+                   </property>
                    <property name="minimumHeight">
-                    <number>220</number>
+                    <number>18</number>
                    </property>
                    <property name="font">
                     <font>
@@ -1597,9 +1744,12 @@ Paste a second sequence here</string>
                   </widget>
                  </item>
                  <item>
-                  <widget class="Plot" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea7.QWidget1.Plot2">
+                  <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea7.QWidget1.QPushButton2">
+                   <property name="text">
+                    <string>Export motif hits (CSV)</string>
+                   </property>
                    <property name="minimumHeight">
-                    <number>220</number>
+                    <number>48</number>
                    </property>
                    <property name="font">
                     <font>
@@ -1666,9 +1816,9 @@ Paste a second sequence here</string>
                     <number>6</number>
                    </property>
                    <item>
-                    <widget class="QCheckBox" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea8.QWidget1.QCheckBox1">
+                    <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea8.QWidget1.QLabel1">
                      <property name="text">
-                      <string>Unique cutters only</string>
+                      <string>Hydropathy window</string>
                      </property>
                      <property name="font">
                       <font>
@@ -1680,24 +1830,7 @@ Paste a second sequence here</string>
                     </widget>
                    </item>
                    <item>
-                    <widget class="QCheckBox" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea8.QWidget1.QCheckBox2">
-                     <property name="text">
-                      <string>Linear sequence</string>
-                     </property>
-                     <property name="font">
-                      <font>
-                       <family>Segoe UI Variable Text</family>
-                       <bold>false</bold>
-                       <italic>false</italic>
-                      </font>
-                     </property>
-                    </widget>
-                   </item>
-                   <item>
-                    <widget class="QLineEdit" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea8.QWidget1.QLineEdit1">
-                     <property name="placeholderText">
-                      <string>Specific enzymes, comma separated (blank = all common)</string>
-                     </property>
+                    <widget class="QSpinBox" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea8.QWidget1.QSpinBox1">
                      <property name="minimumHeight">
                       <number>40</number>
                      </property>
@@ -1713,7 +1846,7 @@ Paste a second sequence here</string>
                    <item>
                     <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea8.QWidget1.QPushButton1">
                      <property name="text">
-                      <string>Find sites</string>
+                      <string>Save plot</string>
                      </property>
                      <property name="minimumHeight">
                       <number>48</number>
@@ -1730,7 +1863,10 @@ Paste a second sequence here</string>
                   </layout>
                  </item>
                  <item>
-                  <widget class="QTableWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea8.QWidget1.QTableWidget1">
+                  <widget class="Plot" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea8.QWidget1.Plot1">
+                   <property name="minimumHeight">
+                    <number>220</number>
+                   </property>
                    <property name="font">
                     <font>
                      <family>Segoe UI Variable Text</family>
@@ -1741,12 +1877,9 @@ Paste a second sequence here</string>
                   </widget>
                  </item>
                  <item>
-                  <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea8.QWidget1.QPushButton2">
-                   <property name="text">
-                    <string>Export table (CSV)</string>
-                   </property>
+                  <widget class="Plot" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea8.QWidget1.Plot2">
                    <property name="minimumHeight">
-                    <number>48</number>
+                    <number>220</number>
                    </property>
                    <property name="font">
                     <font>
@@ -1759,21 +1892,6 @@ Paste a second sequence here</string>
                  </item>
                 </layout>
                </widget>
-              </widget>
-              <widget class="QTextBrowser" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QTextBrowser1">
-               <property name="styleSheet">
-                <string>font-family: Consolas, 'DejaVu Sans Mono', monospace;</string>
-               </property>
-               <property name="visible">
-                <bool>false</bool>
-               </property>
-               <property name="font">
-                <font>
-                 <family>Consolas</family>
-                 <bold>false</bold>
-                 <italic>false</italic>
-                </font>
-               </property>
               </widget>
               <widget class="QScrollArea" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea9">
                <property name="visible">
@@ -1828,9 +1946,9 @@ Paste a second sequence here</string>
                     <number>6</number>
                    </property>
                    <item>
-                    <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea9.QWidget1.QLabel1">
+                    <widget class="QCheckBox" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea9.QWidget1.QCheckBox1">
                      <property name="text">
-                      <string>Min length (aa)</string>
+                      <string>Unique cutters only</string>
                      </property>
                      <property name="font">
                       <font>
@@ -1842,7 +1960,24 @@ Paste a second sequence here</string>
                     </widget>
                    </item>
                    <item>
-                    <widget class="QSpinBox" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea9.QWidget1.QSpinBox1">
+                    <widget class="QCheckBox" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea9.QWidget1.QCheckBox2">
+                     <property name="text">
+                      <string>Linear sequence</string>
+                     </property>
+                     <property name="font">
+                      <font>
+                       <family>Segoe UI Variable Text</family>
+                       <bold>false</bold>
+                       <italic>false</italic>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QLineEdit" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea9.QWidget1.QLineEdit1">
+                     <property name="placeholderText">
+                      <string>Specific enzymes, comma separated (blank = all common)</string>
+                     </property>
                      <property name="minimumHeight">
                       <number>40</number>
                      </property>
@@ -1856,7 +1991,152 @@ Paste a second sequence here</string>
                     </widget>
                    </item>
                    <item>
-                    <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea9.QWidget1.QLabel2">
+                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea9.QWidget1.QPushButton1">
+                     <property name="text">
+                      <string>Find sites</string>
+                     </property>
+                     <property name="minimumHeight">
+                      <number>48</number>
+                     </property>
+                     <property name="font">
+                      <font>
+                       <family>Segoe UI Variable Text</family>
+                       <bold>false</bold>
+                       <italic>false</italic>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
+                  <widget class="QTableWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea9.QWidget1.QTableWidget1">
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea9.QWidget1.QPushButton2">
+                   <property name="text">
+                    <string>Export table (CSV)</string>
+                   </property>
+                   <property name="minimumHeight">
+                    <number>48</number>
+                   </property>
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </widget>
+              </widget>
+              <widget class="QTextBrowser" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QTextBrowser1">
+               <property name="styleSheet">
+                <string>font-family: Consolas, 'DejaVu Sans Mono', monospace;</string>
+               </property>
+               <property name="visible">
+                <bool>false</bool>
+               </property>
+               <property name="font">
+                <font>
+                 <family>Consolas</family>
+                 <bold>false</bold>
+                 <italic>false</italic>
+                </font>
+               </property>
+              </widget>
+              <widget class="QScrollArea" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea10">
+               <property name="visible">
+                <bool>false</bool>
+               </property>
+               <property name="font">
+                <font>
+                 <family>Segoe UI Variable Text</family>
+                 <bold>false</bold>
+                 <italic>false</italic>
+                </font>
+               </property>
+               <widget class="QWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea10.QWidget1">
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>false</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+                <layout class="QVBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea10.QWidget1.QVBoxLayout1">
+                 <property name="spacing">
+                  <number>8</number>
+                 </property>
+                 <property name="leftMargin">
+                  <number>9</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>9</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>9</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>9</number>
+                 </property>
+                 <item>
+                  <layout class="QHBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea10.QWidget1.QVBoxLayout1.QHBoxLayout1">
+                   <property name="spacing">
+                    <number>8</number>
+                   </property>
+                   <property name="leftMargin">
+                    <number>6</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>6</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>6</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>6</number>
+                   </property>
+                   <item>
+                    <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea10.QWidget1.QLabel1">
+                     <property name="text">
+                      <string>Min length (aa)</string>
+                     </property>
+                     <property name="font">
+                      <font>
+                       <family>Segoe UI Variable Text</family>
+                       <bold>false</bold>
+                       <italic>false</italic>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QSpinBox" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea10.QWidget1.QSpinBox1">
+                     <property name="minimumHeight">
+                      <number>40</number>
+                     </property>
+                     <property name="font">
+                      <font>
+                       <family>Segoe UI Variable Text</family>
+                       <bold>false</bold>
+                       <italic>false</italic>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea10.QWidget1.QLabel2">
                      <property name="text">
                       <string>Codon table</string>
                      </property>
@@ -1870,7 +2150,7 @@ Paste a second sequence here</string>
                     </widget>
                    </item>
                    <item>
-                    <widget class="QComboBox" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea9.QWidget1.QComboBox1">
+                    <widget class="QComboBox" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea10.QWidget1.QComboBox1">
                      <property name="minimumHeight">
                       <number>40</number>
                      </property>
@@ -2109,7 +2389,7 @@ Paste a second sequence here</string>
                     </widget>
                    </item>
                    <item>
-                    <widget class="QCheckBox" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea9.QWidget1.QCheckBox1">
+                    <widget class="QCheckBox" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea10.QWidget1.QCheckBox1">
                      <property name="text">
                       <string>ATG start only</string>
                      </property>
@@ -2123,7 +2403,7 @@ Paste a second sequence here</string>
                     </widget>
                    </item>
                    <item>
-                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea9.QWidget1.QPushButton1">
+                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea10.QWidget1.QPushButton1">
                      <property name="text">
                       <string>Find ORFs</string>
                      </property>
@@ -2142,7 +2422,7 @@ Paste a second sequence here</string>
                   </layout>
                  </item>
                  <item>
-                  <widget class="QTableWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea9.QWidget1.QTableWidget1">
+                  <widget class="QTableWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea10.QWidget1.QTableWidget1">
                    <property name="font">
                     <font>
                      <family>Segoe UI Variable Text</family>
@@ -2153,7 +2433,7 @@ Paste a second sequence here</string>
                   </widget>
                  </item>
                  <item>
-                  <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea9.QWidget1.hint1">
+                  <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea10.QWidget1.hint1">
                    <!-- style name: hint -->
                    <property name="text">
                     <string>Double-click an ORF to load its protein into the input box.</string>
@@ -2173,7 +2453,7 @@ Paste a second sequence here</string>
                 </layout>
                </widget>
               </widget>
-              <widget class="QScrollArea" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea10">
+              <widget class="QScrollArea" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea11">
                <property name="visible">
                 <bool>false</bool>
                </property>
@@ -2184,7 +2464,7 @@ Paste a second sequence here</string>
                  <italic>false</italic>
                 </font>
                </property>
-               <widget class="QWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea10.QWidget1">
+               <widget class="QWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea11.QWidget1">
                 <property name="font">
                  <font>
                   <family>Segoe UI Variable Text</family>
@@ -2192,7 +2472,7 @@ Paste a second sequence here</string>
                   <italic>false</italic>
                  </font>
                 </property>
-                <layout class="QVBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea10.QWidget1.QVBoxLayout1">
+                <layout class="QVBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea11.QWidget1.QVBoxLayout1">
                  <property name="spacing">
                   <number>8</number>
                  </property>
@@ -2209,7 +2489,7 @@ Paste a second sequence here</string>
                   <number>9</number>
                  </property>
                  <item>
-                  <widget class="Plot" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea10.QWidget1.Plot1">
+                  <widget class="Plot" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea11.QWidget1.Plot1">
                    <property name="minimumHeight">
                     <number>220</number>
                    </property>
@@ -2223,7 +2503,7 @@ Paste a second sequence here</string>
                   </widget>
                  </item>
                  <item>
-                  <layout class="QHBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea10.QWidget1.QVBoxLayout1.QHBoxLayout1">
+                  <layout class="QHBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea11.QWidget1.QVBoxLayout1.QHBoxLayout1">
                    <property name="spacing">
                     <number>8</number>
                    </property>
@@ -2240,7 +2520,7 @@ Paste a second sequence here</string>
                     <number>6</number>
                    </property>
                    <item>
-                    <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea10.QWidget1.QLabel1">
+                    <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea11.QWidget1.QLabel1">
                      <property name="text">
                       <string>Window</string>
                      </property>
@@ -2254,7 +2534,7 @@ Paste a second sequence here</string>
                     </widget>
                    </item>
                    <item>
-                    <widget class="QSpinBox" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea10.QWidget1.QSpinBox1">
+                    <widget class="QSpinBox" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea11.QWidget1.QSpinBox1">
                      <property name="minimumHeight">
                       <number>40</number>
                      </property>
@@ -2268,7 +2548,7 @@ Paste a second sequence here</string>
                     </widget>
                    </item>
                    <item>
-                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea10.QWidget1.QPushButton1">
+                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea11.QWidget1.QPushButton1">
                      <property name="text">
                       <string>Save plot</string>
                      </property>
@@ -2287,7 +2567,7 @@ Paste a second sequence here</string>
                   </layout>
                  </item>
                  <item>
-                  <widget class="Plot" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea10.QWidget1.Plot2">
+                  <widget class="Plot" name="moduleSurface.moduleCard1.moduleScrollArea1.SequencePanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea11.QWidget1.Plot2">
                    <property name="minimumHeight">
                     <number>220</number>
                    </property>
@@ -2718,6 +2998,11 @@ Or paste a protein sequence, or several FASTA records at once.</string>
  <customwidgets>
   <customwidget>
    <class>ModuleFrame</class>
+   <extends>QWidget</extends>
+   <header>biointel</header>
+  </customwidget>
+  <customwidget>
+   <class>NimPanel</class>
    <extends>QWidget</extends>
    <header>biointel</header>
   </customwidget>

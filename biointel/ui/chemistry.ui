@@ -399,18 +399,16 @@
                 <string>What these numbers mean</string>
                </attribute>
               </tab>
-              <widget class="QTextBrowser" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QTextBrowser1">
-               <property name="visible">
-                <bool>false</bool>
-               </property>
-               <property name="font">
-                <font>
-                 <family>Segoe UI Variable Text</family>
-                 <bold>false</bold>
-                 <italic>false</italic>
-                </font>
-               </property>
-              </widget>
+              <tab index="7">
+               <attribute name="title">
+                <string>GenMol (NVIDIA)</string>
+               </attribute>
+              </tab>
+              <tab index="8">
+               <attribute name="title">
+                <string>MolMIM (NVIDIA)</string>
+               </attribute>
+              </tab>
               <widget class="QScrollArea" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1">
                <property name="visible">
                 <bool>false</bool>
@@ -422,7 +420,7 @@
                  <italic>false</italic>
                 </font>
                </property>
-               <widget class="QWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.QWidget1">
+               <widget class="NimPanel" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.NimPanel1">
                 <property name="font">
                  <font>
                   <family>Segoe UI Variable Text</family>
@@ -430,7 +428,7 @@
                   <italic>false</italic>
                  </font>
                 </property>
-                <layout class="QVBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.QWidget1.QVBoxLayout1">
+                <layout class="QVBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.NimPanel1.QVBoxLayout1">
                  <property name="spacing">
                   <number>8</number>
                  </property>
@@ -447,44 +445,27 @@
                   <number>9</number>
                  </property>
                  <item>
-                  <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.QWidget1.QLabel1">
+                  <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.NimPanel1.h21">
+                   <!-- style name: h2 -->
                    <property name="text">
-                    <string>&lt;b&gt;SMARTS substructure search&lt;/b&gt;</string>
-                   </property>
-                   <property name="font">
-                    <font>
-                     <family>Segoe UI Variable Text</family>
-                     <bold>false</bold>
-                     <italic>false</italic>
-                    </font>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <widget class="QLineEdit" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.QWidget1.QLineEdit1">
-                   <property name="text">
-                    <string>c1ccccc1</string>
-                   </property>
-                   <property name="placeholderText">
-                    <string>SMARTS pattern, e.g. c1ccccc1</string>
+                    <string>MolMIM — optimise around a seed molecule</string>
                    </property>
                    <property name="minimumHeight">
-                    <number>40</number>
+                    <number>18</number>
                    </property>
                    <property name="font">
                     <font>
                      <family>Segoe UI Variable Text</family>
-                     <bold>false</bold>
+                     <bold>true</bold>
                      <italic>false</italic>
                     </font>
                    </property>
                   </widget>
                  </item>
                  <item>
-                  <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.QWidget1.hint1">
-                   <!-- style name: hint -->
+                  <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.NimPanel1.QLabel1">
                    <property name="text">
-                    <string>Search the loaded batch collection or paste a list below as 'name, SMILES'. SMARTS is a query language, not ordinary SMILES.</string>
+                    <string>This model runs on NVIDIA's machines, not on this computer. What you enter below is sent there over the network. It needs your own key from build.nvidia.com; the key is kept for this session only and is never written to disk.</string>
                    </property>
                    <property name="minimumHeight">
                     <number>18</number>
@@ -499,7 +480,162 @@
                   </widget>
                  </item>
                  <item>
-                  <widget class="QPlainTextEdit" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.QWidget1.QPlainTextEdit1">
+                  <widget class="QGroupBox" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.NimPanel1.QGroupBox1">
+                   <property name="text">
+                    <string>Input</string>
+                   </property>
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                   <layout class="QGridLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.NimPanel1.QGroupBox1.QGridLayout1">
+                    <property name="spacing">
+                     <number>8</number>
+                    </property>
+                    <property name="leftMargin">
+                     <number>9</number>
+                    </property>
+                    <property name="topMargin">
+                     <number>9</number>
+                    </property>
+                    <property name="rightMargin">
+                     <number>9</number>
+                    </property>
+                    <property name="bottomMargin">
+                     <number>9</number>
+                    </property>
+                    <item>
+                     <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.NimPanel1.QGroupBox1.QLabel1">
+                      <property name="text">
+                       <string>API key</string>
+                      </property>
+                      <property name="font">
+                       <font>
+                        <family>Segoe UI Variable Text</family>
+                        <bold>false</bold>
+                        <italic>false</italic>
+                       </font>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLineEdit" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.NimPanel1.QGroupBox1.QLineEdit1">
+                      <property name="placeholderText">
+                       <string>Paste your key, or set NGC_API_KEY before starting</string>
+                      </property>
+                      <property name="minimumHeight">
+                       <number>40</number>
+                      </property>
+                      <property name="font">
+                       <font>
+                        <family>Segoe UI Variable Text</family>
+                        <bold>false</bold>
+                        <italic>false</italic>
+                       </font>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.NimPanel1.QGroupBox1.QLabel2">
+                      <property name="text">
+                       <string>Seed SMILES</string>
+                      </property>
+                      <property name="font">
+                       <font>
+                        <family>Segoe UI Variable Text</family>
+                        <bold>false</bold>
+                        <italic>false</italic>
+                       </font>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLineEdit" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.NimPanel1.QGroupBox1.QLineEdit2">
+                      <property name="placeholderText">
+                       <string>e.g. CC(=O)OC1=CC=CC=C1C(=O)O</string>
+                      </property>
+                      <property name="minimumHeight">
+                       <number>40</number>
+                      </property>
+                      <property name="font">
+                       <font>
+                        <family>Segoe UI Variable Text</family>
+                        <bold>false</bold>
+                        <italic>false</italic>
+                       </font>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.NimPanel1.QGroupBox1.QLabel3">
+                      <property name="text">
+                       <string>How many</string>
+                      </property>
+                      <property name="font">
+                       <font>
+                        <family>Segoe UI Variable Text</family>
+                        <bold>false</bold>
+                        <italic>false</italic>
+                       </font>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QSpinBox" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.NimPanel1.QGroupBox1.QSpinBox1">
+                      <property name="minimumHeight">
+                       <number>40</number>
+                      </property>
+                      <property name="font">
+                       <font>
+                        <family>Segoe UI Variable Text</family>
+                        <bold>false</bold>
+                        <italic>false</italic>
+                       </font>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.NimPanel1.QGroupBox1.QLabel4">
+                      <property name="text">
+                       <string>Iterations</string>
+                      </property>
+                      <property name="font">
+                       <font>
+                        <family>Segoe UI Variable Text</family>
+                        <bold>false</bold>
+                        <italic>false</italic>
+                       </font>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QSpinBox" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.NimPanel1.QGroupBox1.QSpinBox2">
+                      <property name="minimumHeight">
+                       <number>40</number>
+                      </property>
+                      <property name="font">
+                       <font>
+                        <family>Segoe UI Variable Text</family>
+                        <bold>false</bold>
+                        <italic>false</italic>
+                       </font>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.NimPanel1.QPushButton1">
+                   <property name="text">
+                    <string>Send to NVIDIA</string>
+                   </property>
+                   <property name="minimumHeight">
+                    <number>48</number>
+                   </property>
                    <property name="font">
                     <font>
                      <family>Segoe UI Variable Text</family>
@@ -510,75 +646,7 @@
                   </widget>
                  </item>
                  <item>
-                  <layout class="QHBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.QWidget1.QVBoxLayout1.QHBoxLayout1">
-                   <property name="spacing">
-                    <number>8</number>
-                   </property>
-                   <property name="leftMargin">
-                    <number>6</number>
-                   </property>
-                   <property name="topMargin">
-                    <number>6</number>
-                   </property>
-                   <property name="rightMargin">
-                    <number>6</number>
-                   </property>
-                   <property name="bottomMargin">
-                    <number>6</number>
-                   </property>
-                   <item>
-                    <widget class="QCheckBox" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.QWidget1.QCheckBox1">
-                     <property name="text">
-                      <string>Use stereochemistry</string>
-                     </property>
-                     <property name="font">
-                      <font>
-                       <family>Segoe UI Variable Text</family>
-                       <bold>false</bold>
-                       <italic>false</italic>
-                      </font>
-                     </property>
-                    </widget>
-                   </item>
-                   <item>
-                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.QWidget1.primary1">
-                     <!-- style name: primary -->
-                     <property name="text">
-                      <string>Search substructure</string>
-                     </property>
-                     <property name="minimumHeight">
-                      <number>52</number>
-                     </property>
-                     <property name="font">
-                      <font>
-                       <family>Segoe UI Variable Text</family>
-                       <bold>true</bold>
-                       <italic>false</italic>
-                      </font>
-                     </property>
-                    </widget>
-                   </item>
-                   <item>
-                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.QWidget1.QPushButton1">
-                     <property name="text">
-                      <string>Export CSV</string>
-                     </property>
-                     <property name="minimumHeight">
-                      <number>48</number>
-                     </property>
-                     <property name="font">
-                      <font>
-                       <family>Segoe UI Variable Text</family>
-                       <bold>false</bold>
-                       <italic>false</italic>
-                      </font>
-                     </property>
-                    </widget>
-                   </item>
-                  </layout>
-                 </item>
-                 <item>
-                  <widget class="QTableWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.QWidget1.QTableWidget1">
+                  <widget class="QTextBrowser" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea1.NimPanel1.QTextBrowser1">
                    <property name="font">
                     <font>
                      <family>Segoe UI Variable Text</family>
@@ -602,7 +670,7 @@
                  <italic>false</italic>
                 </font>
                </property>
-               <widget class="QWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.QWidget1">
+               <widget class="NimPanel" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.NimPanel1">
                 <property name="font">
                  <font>
                   <family>Segoe UI Variable Text</family>
@@ -610,7 +678,7 @@
                   <italic>false</italic>
                  </font>
                 </property>
-                <layout class="QVBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.QWidget1.QVBoxLayout1">
+                <layout class="QVBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.NimPanel1.QVBoxLayout1">
                  <property name="spacing">
                   <number>8</number>
                  </property>
@@ -627,152 +695,27 @@
                   <number>9</number>
                  </property>
                  <item>
-                  <layout class="QHBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.QWidget1.QVBoxLayout1.QHBoxLayout1">
-                   <property name="spacing">
-                    <number>8</number>
-                   </property>
-                   <property name="leftMargin">
-                    <number>6</number>
-                   </property>
-                   <property name="topMargin">
-                    <number>6</number>
-                   </property>
-                   <property name="rightMargin">
-                    <number>6</number>
-                   </property>
-                   <property name="bottomMargin">
-                    <number>6</number>
-                   </property>
-                   <item>
-                    <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.QWidget1.hint1">
-                     <!-- style name: hint -->
-                     <property name="text">
-                      <string>No compound file loaded</string>
-                     </property>
-                     <property name="font">
-                      <font>
-                       <family>Segoe UI Variable Text</family>
-                       <bold>false</bold>
-                       <italic>false</italic>
-                      </font>
-                     </property>
-                    </widget>
-                   </item>
-                   <item>
-                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.QWidget1.QPushButton1">
-                     <property name="text">
-                      <string>Load CSV / TSV / SDF / MOL / TXT</string>
-                     </property>
-                     <property name="toolTip">
-                      <string>Load CSV / TSV / SDF / MOL / TXT</string>
-                     </property>
-                     <property name="minimumHeight">
-                      <number>48</number>
-                     </property>
-                     <property name="font">
-                      <font>
-                       <family>Segoe UI Variable Text</family>
-                       <bold>false</bold>
-                       <italic>false</italic>
-                      </font>
-                     </property>
-                    </widget>
-                   </item>
-                   <item>
-                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.QWidget1.primary1">
-                     <!-- style name: primary -->
-                     <property name="text">
-                      <string>Analyse all</string>
-                     </property>
-                     <property name="minimumHeight">
-                      <number>52</number>
-                     </property>
-                     <property name="font">
-                      <font>
-                       <family>Segoe UI Variable Text</family>
-                       <bold>true</bold>
-                       <italic>false</italic>
-                      </font>
-                     </property>
-                    </widget>
-                   </item>
-                  </layout>
-                 </item>
-                 <item>
-                  <widget class="QCheckBox" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.QWidget1.QCheckBox1">
+                  <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.NimPanel1.h21">
+                   <!-- style name: h2 -->
                    <property name="text">
-                    <string>Generate 3D conformers on SDF export (slower)</string>
+                    <string>GenMol — generate molecules from a SAFE string</string>
+                   </property>
+                   <property name="minimumHeight">
+                    <number>18</number>
                    </property>
                    <property name="font">
                     <font>
                      <family>Segoe UI Variable Text</family>
-                     <bold>false</bold>
+                     <bold>true</bold>
                      <italic>false</italic>
                     </font>
                    </property>
                   </widget>
                  </item>
                  <item>
-                  <layout class="QHBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.QWidget1.QVBoxLayout1.QHBoxLayout2">
-                   <property name="spacing">
-                    <number>8</number>
-                   </property>
-                   <property name="leftMargin">
-                    <number>6</number>
-                   </property>
-                   <property name="topMargin">
-                    <number>6</number>
-                   </property>
-                   <property name="rightMargin">
-                    <number>6</number>
-                   </property>
-                   <property name="bottomMargin">
-                    <number>6</number>
-                   </property>
-                   <item>
-                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.QWidget1.QPushButton2">
-                     <property name="text">
-                      <string>Export descriptor CSV</string>
-                     </property>
-                     <property name="minimumHeight">
-                      <number>48</number>
-                     </property>
-                     <property name="font">
-                      <font>
-                       <family>Segoe UI Variable Text</family>
-                       <bold>false</bold>
-                       <italic>false</italic>
-                      </font>
-                     </property>
-                    </widget>
-                   </item>
-                   <item>
-                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.QWidget1.QPushButton3">
-                     <property name="text">
-                      <string>Export valid structures as SDF</string>
-                     </property>
-                     <property name="toolTip">
-                      <string>Export valid structures as SDF</string>
-                     </property>
-                     <property name="minimumHeight">
-                      <number>48</number>
-                     </property>
-                     <property name="font">
-                      <font>
-                       <family>Segoe UI Variable Text</family>
-                       <bold>false</bold>
-                       <italic>false</italic>
-                      </font>
-                     </property>
-                    </widget>
-                   </item>
-                  </layout>
-                 </item>
-                 <item>
-                  <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.QWidget1.hint2">
-                   <!-- style name: hint -->
+                  <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.NimPanel1.QLabel1">
                    <property name="text">
-                    <string>Import a compound collection to calculate descriptors in batch.</string>
+                    <string>This model runs on NVIDIA's machines, not on this computer. What you enter below is sent there over the network. It needs your own key from build.nvidia.com; the key is kept for this session only and is never written to disk.</string>
                    </property>
                    <property name="minimumHeight">
                     <number>18</number>
@@ -787,7 +730,198 @@
                   </widget>
                  </item>
                  <item>
-                  <widget class="QTableWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.QWidget1.QTableWidget1">
+                  <widget class="QGroupBox" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.NimPanel1.QGroupBox1">
+                   <property name="text">
+                    <string>Input</string>
+                   </property>
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                   <layout class="QGridLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.NimPanel1.QGroupBox1.QGridLayout1">
+                    <property name="spacing">
+                     <number>8</number>
+                    </property>
+                    <property name="leftMargin">
+                     <number>9</number>
+                    </property>
+                    <property name="topMargin">
+                     <number>9</number>
+                    </property>
+                    <property name="rightMargin">
+                     <number>9</number>
+                    </property>
+                    <property name="bottomMargin">
+                     <number>9</number>
+                    </property>
+                    <item>
+                     <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.NimPanel1.QGroupBox1.QLabel1">
+                      <property name="text">
+                       <string>API key</string>
+                      </property>
+                      <property name="font">
+                       <font>
+                        <family>Segoe UI Variable Text</family>
+                        <bold>false</bold>
+                        <italic>false</italic>
+                       </font>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLineEdit" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.NimPanel1.QGroupBox1.QLineEdit1">
+                      <property name="placeholderText">
+                       <string>Paste your key, or set NGC_API_KEY before starting</string>
+                      </property>
+                      <property name="minimumHeight">
+                       <number>40</number>
+                      </property>
+                      <property name="font">
+                       <font>
+                        <family>Segoe UI Variable Text</family>
+                        <bold>false</bold>
+                        <italic>false</italic>
+                       </font>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.NimPanel1.QGroupBox1.QLabel2">
+                      <property name="text">
+                       <string>SAFE string</string>
+                      </property>
+                      <property name="font">
+                       <font>
+                        <family>Segoe UI Variable Text</family>
+                        <bold>false</bold>
+                        <italic>false</italic>
+                       </font>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLineEdit" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.NimPanel1.QGroupBox1.QLineEdit2">
+                      <property name="placeholderText">
+                       <string>e.g. C1=CC=CC=C1[*{1-5}]</string>
+                      </property>
+                      <property name="minimumHeight">
+                       <number>40</number>
+                      </property>
+                      <property name="font">
+                       <font>
+                        <family>Segoe UI Variable Text</family>
+                        <bold>false</bold>
+                        <italic>false</italic>
+                       </font>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.NimPanel1.QGroupBox1.QLabel3">
+                      <property name="text">
+                       <string>How many</string>
+                      </property>
+                      <property name="font">
+                       <font>
+                        <family>Segoe UI Variable Text</family>
+                        <bold>false</bold>
+                        <italic>false</italic>
+                       </font>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QSpinBox" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.NimPanel1.QGroupBox1.QSpinBox1">
+                      <property name="minimumHeight">
+                       <number>40</number>
+                      </property>
+                      <property name="font">
+                       <font>
+                        <family>Segoe UI Variable Text</family>
+                        <bold>false</bold>
+                        <italic>false</italic>
+                       </font>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.NimPanel1.QGroupBox1.QLabel4">
+                      <property name="text">
+                       <string>Temperature</string>
+                      </property>
+                      <property name="font">
+                       <font>
+                        <family>Segoe UI Variable Text</family>
+                        <bold>false</bold>
+                        <italic>false</italic>
+                       </font>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QDoubleSpinBox" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.NimPanel1.QGroupBox1.QDoubleSpinBox1">
+                      <property name="minimumHeight">
+                       <number>40</number>
+                      </property>
+                      <property name="font">
+                       <font>
+                        <family>Segoe UI Variable Text</family>
+                        <bold>false</bold>
+                        <italic>false</italic>
+                       </font>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.NimPanel1.QGroupBox1.QLabel5">
+                      <property name="text">
+                       <string>Drop duplicates</string>
+                      </property>
+                      <property name="font">
+                       <font>
+                        <family>Segoe UI Variable Text</family>
+                        <bold>false</bold>
+                        <italic>false</italic>
+                       </font>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QCheckBox" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.NimPanel1.QGroupBox1.QCheckBox1">
+                      <property name="font">
+                       <font>
+                        <family>Segoe UI Variable Text</family>
+                        <bold>false</bold>
+                        <italic>false</italic>
+                       </font>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.NimPanel1.QPushButton1">
+                   <property name="text">
+                    <string>Send to NVIDIA</string>
+                   </property>
+                   <property name="minimumHeight">
+                    <number>48</number>
+                   </property>
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QTextBrowser" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea2.NimPanel1.QTextBrowser1">
                    <property name="font">
                     <font>
                      <family>Segoe UI Variable Text</family>
@@ -799,6 +933,18 @@
                  </item>
                 </layout>
                </widget>
+              </widget>
+              <widget class="QTextBrowser" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QTextBrowser1">
+               <property name="visible">
+                <bool>false</bool>
+               </property>
+               <property name="font">
+                <font>
+                 <family>Segoe UI Variable Text</family>
+                 <bold>false</bold>
+                 <italic>false</italic>
+                </font>
+               </property>
               </widget>
               <widget class="QScrollArea" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea3">
                <property name="visible">
@@ -838,10 +984,27 @@
                  <item>
                   <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea3.QWidget1.QLabel1">
                    <property name="text">
-                    <string>&lt;b&gt;Compare the loaded molecule against a list&lt;/b&gt;</string>
+                    <string>&lt;b&gt;SMARTS substructure search&lt;/b&gt;</string>
+                   </property>
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLineEdit" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea3.QWidget1.QLineEdit1">
+                   <property name="text">
+                    <string>c1ccccc1</string>
+                   </property>
+                   <property name="placeholderText">
+                    <string>SMARTS pattern, e.g. c1ccccc1</string>
                    </property>
                    <property name="minimumHeight">
-                    <number>18</number>
+                    <number>40</number>
                    </property>
                    <property name="font">
                     <font>
@@ -856,7 +1019,7 @@
                   <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea3.QWidget1.hint1">
                    <!-- style name: hint -->
                    <property name="text">
-                    <string>One per line: 'name, SMILES'. Tanimoto similarity on Morgan (ECFP4-like) fingerprints.</string>
+                    <string>Search the loaded batch collection or paste a list below as 'name, SMILES'. SMARTS is a query language, not ordinary SMILES.</string>
                    </property>
                    <property name="minimumHeight">
                     <number>18</number>
@@ -872,12 +1035,9 @@
                  </item>
                  <item>
                   <widget class="QPlainTextEdit" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea3.QWidget1.QPlainTextEdit1">
-                   <property name="styleSheet">
-                    <string>font-family: Consolas, 'DejaVu Sans Mono', monospace;</string>
-                   </property>
                    <property name="font">
                     <font>
-                     <family>Consolas</family>
+                     <family>Segoe UI Variable Text</family>
                      <bold>false</bold>
                      <italic>false</italic>
                     </font>
@@ -902,12 +1062,9 @@
                     <number>6</number>
                    </property>
                    <item>
-                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea3.QWidget1.QPushButton1">
+                    <widget class="QCheckBox" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea3.QWidget1.QCheckBox1">
                      <property name="text">
-                      <string>Load list from file...</string>
-                     </property>
-                     <property name="minimumHeight">
-                      <number>48</number>
+                      <string>Use stereochemistry</string>
                      </property>
                      <property name="font">
                       <font>
@@ -922,7 +1079,7 @@
                     <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea3.QWidget1.primary1">
                      <!-- style name: primary -->
                      <property name="text">
-                      <string>Compare</string>
+                      <string>Search substructure</string>
                      </property>
                      <property name="minimumHeight">
                       <number>52</number>
@@ -937,7 +1094,7 @@
                     </widget>
                    </item>
                    <item>
-                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea3.QWidget1.QPushButton2">
+                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea3.QWidget1.QPushButton1">
                      <property name="text">
                       <string>Export CSV</string>
                      </property>
@@ -980,7 +1137,385 @@
                  <italic>false</italic>
                 </font>
                </property>
-               <widget class="Plot" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.Plot1">
+               <widget class="QWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1">
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>false</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+                <layout class="QVBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1.QVBoxLayout1">
+                 <property name="spacing">
+                  <number>8</number>
+                 </property>
+                 <property name="leftMargin">
+                  <number>9</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>9</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>9</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>9</number>
+                 </property>
+                 <item>
+                  <layout class="QHBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1.QVBoxLayout1.QHBoxLayout1">
+                   <property name="spacing">
+                    <number>8</number>
+                   </property>
+                   <property name="leftMargin">
+                    <number>6</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>6</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>6</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>6</number>
+                   </property>
+                   <item>
+                    <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1.hint1">
+                     <!-- style name: hint -->
+                     <property name="text">
+                      <string>No compound file loaded</string>
+                     </property>
+                     <property name="font">
+                      <font>
+                       <family>Segoe UI Variable Text</family>
+                       <bold>false</bold>
+                       <italic>false</italic>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1.QPushButton1">
+                     <property name="text">
+                      <string>Load CSV / TSV / SDF / MOL / TXT</string>
+                     </property>
+                     <property name="toolTip">
+                      <string>Load CSV / TSV / SDF / MOL / TXT</string>
+                     </property>
+                     <property name="minimumHeight">
+                      <number>48</number>
+                     </property>
+                     <property name="font">
+                      <font>
+                       <family>Segoe UI Variable Text</family>
+                       <bold>false</bold>
+                       <italic>false</italic>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1.primary1">
+                     <!-- style name: primary -->
+                     <property name="text">
+                      <string>Analyse all</string>
+                     </property>
+                     <property name="minimumHeight">
+                      <number>52</number>
+                     </property>
+                     <property name="font">
+                      <font>
+                       <family>Segoe UI Variable Text</family>
+                       <bold>true</bold>
+                       <italic>false</italic>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
+                  <widget class="QCheckBox" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1.QCheckBox1">
+                   <property name="text">
+                    <string>Generate 3D conformers on SDF export (slower)</string>
+                   </property>
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <layout class="QHBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1.QVBoxLayout1.QHBoxLayout2">
+                   <property name="spacing">
+                    <number>8</number>
+                   </property>
+                   <property name="leftMargin">
+                    <number>6</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>6</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>6</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>6</number>
+                   </property>
+                   <item>
+                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1.QPushButton2">
+                     <property name="text">
+                      <string>Export descriptor CSV</string>
+                     </property>
+                     <property name="minimumHeight">
+                      <number>48</number>
+                     </property>
+                     <property name="font">
+                      <font>
+                       <family>Segoe UI Variable Text</family>
+                       <bold>false</bold>
+                       <italic>false</italic>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1.QPushButton3">
+                     <property name="text">
+                      <string>Export valid structures as SDF</string>
+                     </property>
+                     <property name="toolTip">
+                      <string>Export valid structures as SDF</string>
+                     </property>
+                     <property name="minimumHeight">
+                      <number>48</number>
+                     </property>
+                     <property name="font">
+                      <font>
+                       <family>Segoe UI Variable Text</family>
+                       <bold>false</bold>
+                       <italic>false</italic>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1.hint2">
+                   <!-- style name: hint -->
+                   <property name="text">
+                    <string>Import a compound collection to calculate descriptors in batch.</string>
+                   </property>
+                   <property name="minimumHeight">
+                    <number>18</number>
+                   </property>
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QTableWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea4.QWidget1.QTableWidget1">
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </widget>
+              </widget>
+              <widget class="QScrollArea" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5">
+               <property name="visible">
+                <bool>false</bool>
+               </property>
+               <property name="font">
+                <font>
+                 <family>Segoe UI Variable Text</family>
+                 <bold>false</bold>
+                 <italic>false</italic>
+                </font>
+               </property>
+               <widget class="QWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1">
+                <property name="font">
+                 <font>
+                  <family>Segoe UI Variable Text</family>
+                  <bold>false</bold>
+                  <italic>false</italic>
+                 </font>
+                </property>
+                <layout class="QVBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1.QVBoxLayout1">
+                 <property name="spacing">
+                  <number>8</number>
+                 </property>
+                 <property name="leftMargin">
+                  <number>9</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>9</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>9</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>9</number>
+                 </property>
+                 <item>
+                  <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1.QLabel1">
+                   <property name="text">
+                    <string>&lt;b&gt;Compare the loaded molecule against a list&lt;/b&gt;</string>
+                   </property>
+                   <property name="minimumHeight">
+                    <number>18</number>
+                   </property>
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1.hint1">
+                   <!-- style name: hint -->
+                   <property name="text">
+                    <string>One per line: 'name, SMILES'. Tanimoto similarity on Morgan (ECFP4-like) fingerprints.</string>
+                   </property>
+                   <property name="minimumHeight">
+                    <number>18</number>
+                   </property>
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QPlainTextEdit" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1.QPlainTextEdit1">
+                   <property name="styleSheet">
+                    <string>font-family: Consolas, 'DejaVu Sans Mono', monospace;</string>
+                   </property>
+                   <property name="font">
+                    <font>
+                     <family>Consolas</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <layout class="QHBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1.QVBoxLayout1.QHBoxLayout1">
+                   <property name="spacing">
+                    <number>8</number>
+                   </property>
+                   <property name="leftMargin">
+                    <number>6</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>6</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>6</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>6</number>
+                   </property>
+                   <item>
+                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1.QPushButton1">
+                     <property name="text">
+                      <string>Load list from file...</string>
+                     </property>
+                     <property name="minimumHeight">
+                      <number>48</number>
+                     </property>
+                     <property name="font">
+                      <font>
+                       <family>Segoe UI Variable Text</family>
+                       <bold>false</bold>
+                       <italic>false</italic>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1.primary1">
+                     <!-- style name: primary -->
+                     <property name="text">
+                      <string>Compare</string>
+                     </property>
+                     <property name="minimumHeight">
+                      <number>52</number>
+                     </property>
+                     <property name="font">
+                      <font>
+                       <family>Segoe UI Variable Text</family>
+                       <bold>true</bold>
+                       <italic>false</italic>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QPushButton" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1.QPushButton2">
+                     <property name="text">
+                      <string>Export CSV</string>
+                     </property>
+                     <property name="minimumHeight">
+                      <number>48</number>
+                     </property>
+                     <property name="font">
+                      <font>
+                       <family>Segoe UI Variable Text</family>
+                       <bold>false</bold>
+                       <italic>false</italic>
+                      </font>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
+                  <widget class="QTableWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea5.QWidget1.QTableWidget1">
+                   <property name="font">
+                    <font>
+                     <family>Segoe UI Variable Text</family>
+                     <bold>false</bold>
+                     <italic>false</italic>
+                    </font>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </widget>
+              </widget>
+              <widget class="QScrollArea" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea6">
+               <property name="visible">
+                <bool>false</bool>
+               </property>
+               <property name="font">
+                <font>
+                 <family>Segoe UI Variable Text</family>
+                 <bold>false</bold>
+                 <italic>false</italic>
+                </font>
+               </property>
+               <widget class="Plot" name="moduleSurface.moduleCard1.moduleScrollArea1.ChemPanel1.ScrollSplitter1.QScrollArea1.ScrollTabWidget1.QScrollArea6.Plot1">
                 <property name="minimumHeight">
                  <number>220</number>
                 </property>
@@ -1194,6 +1729,11 @@
   </customwidget>
   <customwidget>
    <class>ModuleFrame</class>
+   <extends>QWidget</extends>
+   <header>biointel</header>
+  </customwidget>
+  <customwidget>
+   <class>NimPanel</class>
    <extends>QWidget</extends>
    <header>biointel</header>
   </customwidget>

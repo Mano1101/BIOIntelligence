@@ -15,6 +15,7 @@ from . import core_chem as cc
 from . import core_data as cd
 from .widgets import JobMixin, Plot, explain_error, safe_name
 from .ui_tabs import ScrollTabWidget, ScrollSplitter
+from .mod_nim_panel import NimPanel
 
 
 class ChemPanel(QWidget, JobMixin):
@@ -105,6 +106,8 @@ class ChemPanel(QWidget, JobMixin):
         self.notes = QTextBrowser()
         self.notes.setHtml(_NOTES)
         self.tabs.addTab(self.notes, "What these numbers mean")
+        self.tabs.addTab(NimPanel("genmol", self.shell), "GenMol (NVIDIA)")
+        self.tabs.addTab(NimPanel("molmim", self.shell), "MolMIM (NVIDIA)")
         split.addWidget(self.tabs)
         split.setSizes([450, 840])
         split.setChildrenCollapsible(False)

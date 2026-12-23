@@ -323,3 +323,52 @@ def test_no_model_can_be_called_without_a_key(monkeypatch):
         with pytest.raises(nim.NimError, match="build.nvidia.com"):
             call()
     assert sent.url is None, "something was sent without a key"
+
+
+# ===================================================================== the
+# interface. Nine models, each on the page that owns its subject, and none
+# of them on a page of its own.
+
+def test_every_model_the_client_can_reach_is_reachable_in_the_interface(qapp):
+    """A model in the client and on no page is a feature nobody can use."""
+    from biointel import shell as sm
+    from biointel.mod_nim_panel import NimPanel
+
+    window = sm.Shell()
+    on_screen = set()
+    for index in range(len(sm.NAV_ITEMS)):
+        frame = window.frame(index)
+        if frame is None:
+            continue
+        on_screen |= {p.model for p in frame.findChildren(NimPanel)}
+    on_screen.add("diffdock")           # its own tab on Molecular Docking
+    missing = sorted(set(nim.MODELS) - on_screen)
+    assert not missing, f"in the client but on no page: {missing}"
+
+
+def test_the_models_did_not_grow_the_navigation(qapp):
+    """New capability goes where its subject already lives."""
+    from biointel import shell as sm
+    assert not any("NVIDIA" in name or "NIM" in name for name in sm.NAV_ITEMS)
+
+
+def test_every_panel_says_the_work_happens_elsewhere(qapp):
+    from PySide6.QtWidgets import QLabel
+    from biointel.mod_nim_panel import NimPanel, SPECS
+    for model in SPECS:
+        panel = NimPanel(model)
+        words = " ".join(l.text() for l in panel.findChildren(QLabel)).lower()
+        assert "nvidia's machines" in words, model
+        assert "never written to disk" in words, model
+
+
+def test_a_panel_is_described_for_every_model_but_diffdock():
+    """DiffDock has its own tab on the Docking page, beside Vina."""
+    from biointel.mod_nim_panel import SPECS
+    assert set(SPECS) == set(nim.MODELS) - {"diffdock"}
+
+
+def test_an_undescribed_model_is_refused_rather_than_drawn_empty(qapp):
+    from biointel.mod_nim_panel import NimPanel
+    with pytest.raises(KeyError, match="No panel is described"):
+        NimPanel("alphafold9")
