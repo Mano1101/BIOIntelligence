@@ -265,6 +265,24 @@ RESOURCES: tuple[Resource, ...] = (
               "organism, so each organism is queried separately."),
     ),
     Resource(
+        key="nvidia_nim", name="NVIDIA NIM (hosted BioNeMo)",
+        hosts=("health.api.nvidia.com",),
+        base="https://health.api.nvidia.com/v1",
+        health_url="https://health.api.nvidia.com/v1/biology/mit/diffdock",
+        licence=("NVIDIA API terms; the user's own NGC account and key. The "
+                 "models run on NVIDIA's machines, not here, so what is sent "
+                 "leaves this computer -- do not send anything confidential."),
+        rate_per_second=0.5,
+        used_for=("Docking a ligand with DiffDock when no local engine is "
+                  "installed, using the user's own NGC API key."),
+        note=("Needs an API key the user creates at build.nvidia.com. No key "
+              "is bundled, none is written to disk and none is compiled in. "
+              "The hosted path is /v1/biology/mit/diffdock; the local Docker "
+              "NIM uses a different path and needs a GPU, which is not "
+              "implemented here. A health check POSTs nothing -- the URL is "
+              "recorded so the resource can be named, not polled."),
+    ),
+    Resource(
         key="phylo", name="Biomni / Phylo API",
         hosts=("api.phylo.bio", "biomni.phylo.bio", "docs.biomni.phylo.bio"),
         base="https://api.phylo.bio/v1",

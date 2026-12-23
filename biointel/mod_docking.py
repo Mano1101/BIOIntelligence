@@ -28,6 +28,7 @@ from .widgets import JobMixin, Plot, explain_error
 from . import core_dock_engine as engine
 from . import core_docking as vina
 from . import core_ensemble_docking as ensemble
+from . import core_nim as nim
 from . import core_ensemble_intelligence as intelligence
 from . import core_interaction_chemistry as chemistry
 from . import core_dock_staged as staged
@@ -126,10 +127,113 @@ class DockingPanel(QWidget, JobMixin):
         self.tabs.addTab(self._tab_stability(), "Pose stability")
         self.tabs.addTab(self._tab_simulate(), "Live simulation")
         self.tabs.addTab(self._tab_vina(), "AutoDock Vina")
+        self.tabs.addTab(self._tab_nim(), "DiffDock (NVIDIA)")
         self.tabs.addTab(self._tab_ensemble(), "Conformation ensemble")
         self.tabs.addTab(self._tab_ensemble_analysis(), "Ensemble analysis")
         self.tabs.addTab(self._tab_limits(), "What this cannot do")
         root.addWidget(self.tabs, 1)
+
+
+    # ------------------------------------------------------ DiffDock (NIM)
+    def _tab_nim(self):
+        """DiffDock, run on NVIDIA's machines.
+
+        The Vina tab beside this one needs Vina installed and PDBQT input.
+        This needs neither, and no GPU: the receptor and the ligand are sent
+        to NVIDIA's hosted endpoint. That is also the reason it is opt-in and
+        says so plainly -- the user's own structure leaves the computer.
+        """
+        page = QWidget()
+        lay = QVBoxLayout(page)
+        lay.addWidget(QLabel(
+            "Dock without a local engine. DiffDock runs on NVIDIA's machines, "
+            "so the receptor and the ligand are sent there over the network "
+            "and nothing is computed here. It needs your own key from "
+            "build.nvidia.com; the key is kept for this session only and is "
+            "never written to disk."))
+
+        box = QGroupBox("NVIDIA NIM")
+        form = QFormLayout(box)
+        form.setLabelAlignment(Qt.AlignRight | Qt.AlignVCenter)
+
+        self.nim_key = QLineEdit()
+        self.nim_key.setEchoMode(QLineEdit.Password)
+        self.nim_key.setPlaceholderText(
+            "Paste your key, or set NGC_API_KEY before starting")
+        form.addRow("API key", self.nim_key)
+
+        rec_row = QHBoxLayout()
+        self.nim_rec = QLineEdit()
+        self.nim_rec.setPlaceholderText("A PDB file of the protein")
+        rec_pick = QPushButton("Browse")
+        rec_pick.clicked.connect(
+            lambda: self._pick_into(self.nim_rec, "Protein (*.pdb)"))
+        rec_row.addWidget(self.nim_rec, 1)
+        rec_row.addWidget(rec_pick)
+        form.addRow("Receptor", rec_row)
+
+        self.nim_lig = QLineEdit()
+        self.nim_lig.setPlaceholderText("SMILES, e.g. CC(=O)OC1=CC=CC=C1C(=O)O")
+        form.addRow("Ligand (SMILES)", self.nim_lig)
+
+        self.nim_poses = QSpinBox()
+        self.nim_poses.setRange(1, nim.MAX_POSES)
+        self.nim_poses.setValue(10)
+        form.addRow("Poses", self.nim_poses)
+
+        lay.addWidget(box)
+
+        self.btn_nim = QPushButton("Dock on NVIDIA")
+        self.btn_nim.clicked.connect(self.run_nim)
+        lay.addWidget(self.btn_nim)
+
+        self.nim_out = QTextBrowser()
+        self.nim_out.setHtml(
+            "<p style='color:#8899aa'>Nothing sent yet.</p>")
+        lay.addWidget(self.nim_out, 1)
+        return page
+
+    def run_nim(self):
+        receptor = self.nim_rec.text().strip()
+        ligand = self.nim_lig.text().strip()
+        if not receptor or not Path(receptor).is_file():
+            self.nim_out.setHtml("<p>Choose a PDB file for the receptor.</p>")
+            return
+        if not ligand:
+            self.nim_out.setHtml("<p>Enter a ligand as SMILES.</p>")
+            return
+        pdb_text = Path(receptor).read_text(errors="replace")
+        key = self.nim_key.text().strip()
+        poses = self.nim_poses.value()
+
+        def work():
+            return nim.dock(pdb_text, ligand, key=key, num_poses=poses)
+
+        self.run_job(work, (), self._nim_done,
+                     busy="Docking on NVIDIA's servers...",
+                     buttons=(self.btn_nim,))
+
+    def _nim_done(self, result, error):
+        if error:
+            self.nim_out.setHtml(
+                "<p><b>Not docked.</b></p><p>" + html.escape(str(error))
+                + "</p>")
+            return
+        rows = "".join(
+            f"<tr><td>{p['rank']}</td><td>{p['confidence']:.4f}</td></tr>"
+            for p in result["poses"])
+        if not rows:
+            rows = ("<tr><td colspan='2'>No poses were returned. That is an "
+                    "answer, not a failure.</td></tr>")
+        self.nim_out.setHtml(
+            f"<p><b>{result['count']} pose(s)</b> from {html.escape(result['source'])}.</p>"
+            "<table border='1' cellpadding='4' cellspacing='0'>"
+            "<tr><th>Rank</th><th>Confidence</th></tr>" + rows + "</table>"
+            f"<p><b>Method.</b> {html.escape(result['method'])}</p>"
+            f"<p><b>What this cannot tell you.</b> "
+            f"{html.escape(result['limitations'])}</p>"
+            f"<p><b>Reference.</b> {html.escape(result['reference'])}</p>")
+        self._nim_result = result
 
     # ----------------------------------------------------------- dock tab
     def _tab_dock(self):
