@@ -1,0 +1,30 @@
+# What BIOINTELLIGENCE needs in order to start.
+#
+# These fourteen are not a guess. tools/probe_startup_imports.py launches the
+# application, opens all 34 pages, and records every third-party package that
+# actually gets imported. This is that list. If one of them is missing the
+# application does not open.
+#
+# Everything else the project can use -- OpenMM, scanpy, flowkit, pysam and
+# the rest -- is in requirements-optional.txt. Those are imported only when
+# the page that needs them is used, and each page says so when its package is
+# absent. They are kept out of this file on purpose: several have no Windows
+# wheel, and one of them failing to install used to stop the whole build.
+#
+# Versions are not pinned here; requirements-lock.txt records the versions one
+# verified run actually used.
+
+PySide6>=6.5
+numpy
+pandas
+scipy
+matplotlib
+statsmodels
+scikit-learn            # import sklearn
+networkx
+biopython               # import Bio
+pillow                  # import PIL
+scikit-image            # import skimage
+rdkit
+requests
+psutil

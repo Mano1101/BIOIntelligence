@@ -1,0 +1,1354 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BIOINTELLIGENCE page: Workspace v3
+
+     Open this in Qt Designer, change it, save it, and restart the
+     application. Wording, tooltips, fonts, colours, per-widget
+     stylesheets, sizes, tab titles and layout spacing are read back.
+
+     Adding, deleting or moving widgets is not read back: the Python
+     code holds the controls and their connections, so a control
+     removed here would still exist in the running page, and a new
+     one dragged in would have nothing wired to it. The application
+     lists anything it could not apply under Help -> Interface files.
+
+     Delete this file to go back to the shipped layout.
+-->
+<ui version="4.0">
+ <class />
+ <widget class="Workspace" name="Workspace">
+  <property name="styleSheet">
+   <string>background:#eef4fb;</string>
+  </property>
+  <property name="minimumHeight">
+   <number>243</number>
+  </property>
+  <property name="minimumWidth">
+   <number>981</number>
+  </property>
+  <property name="font">
+   <font>
+    <family>IBM Plex Sans</family>
+    <bold>false</bold>
+    <italic>false</italic>
+   </font>
+  </property>
+  <layout class="QVBoxLayout" name="Workspace.QVBoxLayout1">
+   <property name="spacing">
+    <number>0</number>
+   </property>
+   <property name="leftMargin">
+    <number>0</number>
+   </property>
+   <property name="topMargin">
+    <number>0</number>
+   </property>
+   <property name="rightMargin">
+    <number>0</number>
+   </property>
+   <property name="bottomMargin">
+    <number>0</number>
+   </property>
+   <item>
+    <widget class="QWidget" name="Workspace.QWidget1">
+     <property name="styleSheet">
+      <string>background:#0d2a4d;</string>
+     </property>
+     <property name="minimumHeight">
+      <number>52</number>
+     </property>
+     <property name="maximumHeight">
+      <number>52</number>
+     </property>
+     <property name="font">
+      <font>
+       <family>IBM Plex Sans</family>
+       <bold>false</bold>
+       <italic>false</italic>
+      </font>
+     </property>
+     <layout class="QHBoxLayout" name="Workspace.QWidget1.QHBoxLayout1">
+      <property name="spacing">
+       <number>12</number>
+      </property>
+      <property name="leftMargin">
+       <number>14</number>
+      </property>
+      <property name="topMargin">
+       <number>0</number>
+      </property>
+      <property name="rightMargin">
+       <number>14</number>
+      </property>
+      <property name="bottomMargin">
+       <number>0</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="Workspace.QWidget1.QLabel1">
+        <property name="text">
+         <string>BIOINTELLIGENCE</string>
+        </property>
+        <property name="styleSheet">
+         <string>color:#ffffff; background:transparent; letter-spacing:0.5px;</string>
+        </property>
+        <property name="font">
+         <font>
+          <family>IBM Plex Sans</family>
+          <bold>true</bold>
+          <italic>false</italic>
+         </font>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="Workspace.QWidget1.QLabel2">
+        <property name="text">
+         <string>Workspace v3  ·  12 categories  ·  52 subcategories  ·  298 methods</string>
+        </property>
+        <property name="styleSheet">
+         <string>color:#bcd3ee; background:transparent;</string>
+        </property>
+        <property name="font">
+         <font>
+          <family>IBM Plex Sans</family>
+          <bold>false</bold>
+          <italic>false</italic>
+         </font>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLineEdit" name="Workspace.QWidget1.QLineEdit1">
+        <property name="placeholderText">
+         <string>Filter methods…</string>
+        </property>
+        <property name="styleSheet">
+         <string>QLineEdit { color:#eaf3ff; background: rgba(255,255,255,0.10); border:1px solid rgba(255,255,255,0.20); border-radius:15px; padding:0 12px; }</string>
+        </property>
+        <property name="minimumHeight">
+         <number>30</number>
+        </property>
+        <property name="minimumWidth">
+         <number>280</number>
+        </property>
+        <property name="maximumHeight">
+         <number>30</number>
+        </property>
+        <property name="maximumWidth">
+         <number>280</number>
+        </property>
+        <property name="font">
+         <font>
+          <family>IBM Plex Sans</family>
+          <bold>false</bold>
+          <italic>false</italic>
+         </font>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="Workspace.QVBoxLayout1.QHBoxLayout1">
+     <property name="spacing">
+      <number>0</number>
+     </property>
+     <property name="leftMargin">
+      <number>0</number>
+     </property>
+     <property name="topMargin">
+      <number>0</number>
+     </property>
+     <property name="rightMargin">
+      <number>0</number>
+     </property>
+     <property name="bottomMargin">
+      <number>0</number>
+     </property>
+     <item>
+      <widget class="Rail" name="Workspace.Rail1">
+       <property name="styleSheet">
+        <string>background:#0d2a4d;</string>
+       </property>
+       <property name="minimumWidth">
+        <number>56</number>
+       </property>
+       <property name="maximumWidth">
+        <number>56</number>
+       </property>
+       <property name="font">
+        <font>
+         <family>IBM Plex Sans</family>
+         <bold>false</bold>
+         <italic>false</italic>
+        </font>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="Column" name="Workspace.Column1">
+       <property name="styleSheet">
+        <string>background:#ffffff;</string>
+       </property>
+       <property name="minimumWidth">
+        <number>288</number>
+       </property>
+       <property name="maximumWidth">
+        <number>288</number>
+       </property>
+       <property name="font">
+        <font>
+         <family>IBM Plex Sans</family>
+         <bold>false</bold>
+         <italic>false</italic>
+        </font>
+       </property>
+       <layout class="QVBoxLayout" name="Workspace.Column1.QVBoxLayout1">
+        <property name="spacing">
+         <number>0</number>
+        </property>
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="Workspace.Column1.QLabel1">
+          <property name="text">
+           <string>  Categories</string>
+          </property>
+          <property name="styleSheet">
+           <string>color:#0f2742; background:#ffffff; padding-left:12px; border-bottom:1px solid #d3e0ef;</string>
+          </property>
+          <property name="minimumHeight">
+           <number>44</number>
+          </property>
+          <property name="maximumHeight">
+           <number>44</number>
+          </property>
+          <property name="font">
+           <font>
+            <family>IBM Plex Sans</family>
+            <bold>true</bold>
+            <italic>false</italic>
+           </font>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QListWidget" name="Workspace.Column1.QListWidget1">
+          <property name="styleSheet">
+           <string>QListWidget { background:#ffffff; border:none; outline:none; padding:6px 8px; }</string>
+          </property>
+          <property name="font">
+           <font>
+            <family>IBM Plex Sans</family>
+            <bold>false</bold>
+            <italic>false</italic>
+           </font>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QFrame" name="Workspace.QFrame1">
+       <property name="styleSheet">
+        <string>background:#d3e0ef;</string>
+       </property>
+       <property name="minimumWidth">
+        <number>1</number>
+       </property>
+       <property name="maximumWidth">
+        <number>1</number>
+       </property>
+       <property name="font">
+        <font>
+         <family>IBM Plex Sans</family>
+         <bold>false</bold>
+         <italic>false</italic>
+        </font>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="Column" name="Workspace.Column2">
+       <property name="styleSheet">
+        <string>background:#ffffff;</string>
+       </property>
+       <property name="minimumWidth">
+        <number>268</number>
+       </property>
+       <property name="maximumWidth">
+        <number>268</number>
+       </property>
+       <property name="font">
+        <font>
+         <family>IBM Plex Sans</family>
+         <bold>false</bold>
+         <italic>false</italic>
+        </font>
+       </property>
+       <layout class="QVBoxLayout" name="Workspace.Column2.QVBoxLayout1">
+        <property name="spacing">
+         <number>0</number>
+        </property>
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="Workspace.Column2.QLabel1">
+          <property name="text">
+           <string>  Subcategories</string>
+          </property>
+          <property name="styleSheet">
+           <string>color:#0f2742; background:#ffffff; padding-left:12px; border-bottom:1px solid #d3e0ef;</string>
+          </property>
+          <property name="minimumHeight">
+           <number>44</number>
+          </property>
+          <property name="maximumHeight">
+           <number>44</number>
+          </property>
+          <property name="font">
+           <font>
+            <family>IBM Plex Sans</family>
+            <bold>true</bold>
+            <italic>false</italic>
+           </font>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QListWidget" name="Workspace.Column2.QListWidget1">
+          <property name="styleSheet">
+           <string>QListWidget { background:#ffffff; border:none; outline:none; padding:6px 8px; }</string>
+          </property>
+          <property name="font">
+           <font>
+            <family>IBM Plex Sans</family>
+            <bold>false</bold>
+            <italic>false</italic>
+           </font>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QFrame" name="Workspace.QFrame2">
+       <property name="styleSheet">
+        <string>background:#d3e0ef;</string>
+       </property>
+       <property name="minimumWidth">
+        <number>1</number>
+       </property>
+       <property name="maximumWidth">
+        <number>1</number>
+       </property>
+       <property name="font">
+        <font>
+         <family>IBM Plex Sans</family>
+         <bold>false</bold>
+         <italic>false</italic>
+        </font>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QWidget" name="Workspace.QWidget2">
+       <property name="font">
+        <font>
+         <family>IBM Plex Sans</family>
+         <bold>false</bold>
+         <italic>false</italic>
+        </font>
+       </property>
+       <layout class="QVBoxLayout" name="Workspace.QWidget2.QVBoxLayout1">
+        <property name="spacing">
+         <number>2</number>
+        </property>
+        <property name="leftMargin">
+         <number>20</number>
+        </property>
+        <property name="topMargin">
+         <number>16</number>
+        </property>
+        <property name="rightMargin">
+         <number>20</number>
+        </property>
+        <property name="bottomMargin">
+         <number>12</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="Workspace.QWidget2.QLabel1">
+          <property name="text">
+           <string>06 MICROSCOPY &amp; IMAGE INTELLIGENCE</string>
+          </property>
+          <property name="styleSheet">
+           <string>color:#5b7390; letter-spacing:1px;</string>
+          </property>
+          <property name="font">
+           <font>
+            <family>IBM Plex Sans</family>
+            <bold>true</bold>
+            <italic>false</italic>
+           </font>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="Workspace.QWidget2.QLabel2">
+          <property name="text">
+           <string>6.1 Cell Imaging</string>
+          </property>
+          <property name="styleSheet">
+           <string>color:#0f2742;</string>
+          </property>
+          <property name="font">
+           <font>
+            <family>IBM Plex Sans</family>
+            <bold>true</bold>
+            <italic>false</italic>
+           </font>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="Workspace.QWidget2.QLabel3">
+          <property name="text">
+           <string>11 method(s).  Select one to open its research workspace.</string>
+          </property>
+          <property name="styleSheet">
+           <string>color:#5b7390;</string>
+          </property>
+          <property name="font">
+           <font>
+            <family>IBM Plex Sans</family>
+            <bold>false</bold>
+            <italic>false</italic>
+           </font>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QScrollArea" name="Workspace.QWidget2.QScrollArea1">
+          <property name="styleSheet">
+           <string>background:transparent;</string>
+          </property>
+          <property name="font">
+           <font>
+            <family>IBM Plex Sans</family>
+            <bold>false</bold>
+            <italic>false</italic>
+           </font>
+          </property>
+          <widget class="QWidget" name="Workspace.QWidget2.QScrollArea1.QWidget1">
+           <property name="font">
+            <font>
+             <family>IBM Plex Sans</family>
+             <bold>false</bold>
+             <italic>false</italic>
+            </font>
+           </property>
+           <layout class="QGridLayout" name="Workspace.QWidget2.QScrollArea1.QWidget1.QGridLayout1">
+            <property name="spacing">
+             <number>14</number>
+            </property>
+            <property name="leftMargin">
+             <number>0</number>
+            </property>
+            <property name="topMargin">
+             <number>0</number>
+            </property>
+            <property name="rightMargin">
+             <number>6</number>
+            </property>
+            <property name="bottomMargin">
+             <number>0</number>
+            </property>
+            <item>
+             <widget class="MethodTile" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile1">
+              <property name="styleSheet">
+               <string>QFrame { background: transparent; border: none; }</string>
+              </property>
+              <property name="minimumHeight">
+               <number>228</number>
+              </property>
+              <property name="maximumHeight">
+               <number>228</number>
+              </property>
+              <property name="font">
+               <font>
+                <family>IBM Plex Sans</family>
+                <bold>false</bold>
+                <italic>false</italic>
+               </font>
+              </property>
+              <layout class="QVBoxLayout" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile1.QVBoxLayout1">
+               <property name="spacing">
+                <number>3</number>
+               </property>
+               <property name="leftMargin">
+                <number>12</number>
+               </property>
+               <property name="topMargin">
+                <number>112</number>
+               </property>
+               <property name="rightMargin">
+                <number>12</number>
+               </property>
+               <property name="bottomMargin">
+                <number>34</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile1.QLabel1">
+                 <property name="text">
+                  <string>Image import &amp; metadata</string>
+                 </property>
+                 <property name="styleSheet">
+                  <string>color:#0f2742; background:transparent;</string>
+                 </property>
+                 <property name="maximumHeight">
+                  <number>38</number>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>IBM Plex Sans</family>
+                   <bold>true</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile1.QLabel2">
+                 <property name="text">
+                  <string>Pixel arrays with physical units/channels/Z/T.</string>
+                 </property>
+                 <property name="styleSheet">
+                  <string>color:#5b7390; background:transparent;</string>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>IBM Plex Sans</family>
+                   <bold>false</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="MethodTile" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile2">
+              <property name="styleSheet">
+               <string>QFrame { background: transparent; border: none; }</string>
+              </property>
+              <property name="minimumHeight">
+               <number>228</number>
+              </property>
+              <property name="maximumHeight">
+               <number>228</number>
+              </property>
+              <property name="font">
+               <font>
+                <family>IBM Plex Sans</family>
+                <bold>false</bold>
+                <italic>false</italic>
+               </font>
+              </property>
+              <layout class="QVBoxLayout" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile2.QVBoxLayout1">
+               <property name="spacing">
+                <number>3</number>
+               </property>
+               <property name="leftMargin">
+                <number>12</number>
+               </property>
+               <property name="topMargin">
+                <number>112</number>
+               </property>
+               <property name="rightMargin">
+                <number>12</number>
+               </property>
+               <property name="bottomMargin">
+                <number>34</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile2.QLabel1">
+                 <property name="text">
+                  <string>Pre-processing</string>
+                 </property>
+                 <property name="styleSheet">
+                  <string>color:#0f2742; background:transparent;</string>
+                 </property>
+                 <property name="maximumHeight">
+                  <number>38</number>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>IBM Plex Sans</family>
+                   <bold>true</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile2.QLabel2">
+                 <property name="text">
+                  <string>Illumination/noise correction.</string>
+                 </property>
+                 <property name="styleSheet">
+                  <string>color:#5b7390; background:transparent;</string>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>IBM Plex Sans</family>
+                   <bold>false</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="MethodTile" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile3">
+              <property name="styleSheet">
+               <string>QFrame { background: transparent; border: none; }</string>
+              </property>
+              <property name="minimumHeight">
+               <number>228</number>
+              </property>
+              <property name="maximumHeight">
+               <number>228</number>
+              </property>
+              <property name="font">
+               <font>
+                <family>IBM Plex Sans</family>
+                <bold>false</bold>
+                <italic>false</italic>
+               </font>
+              </property>
+              <layout class="QVBoxLayout" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile3.QVBoxLayout1">
+               <property name="spacing">
+                <number>3</number>
+               </property>
+               <property name="leftMargin">
+                <number>12</number>
+               </property>
+               <property name="topMargin">
+                <number>112</number>
+               </property>
+               <property name="rightMargin">
+                <number>12</number>
+               </property>
+               <property name="bottomMargin">
+                <number>34</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile3.QLabel1">
+                 <property name="text">
+                  <string>Registration &amp; stitching</string>
+                 </property>
+                 <property name="styleSheet">
+                  <string>color:#0f2742; background:transparent;</string>
+                 </property>
+                 <property name="maximumHeight">
+                  <number>38</number>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>IBM Plex Sans</family>
+                   <bold>true</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile3.QLabel2">
+                 <property name="text">
+                  <string>Align channels/tiles.</string>
+                 </property>
+                 <property name="styleSheet">
+                  <string>color:#5b7390; background:transparent;</string>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>IBM Plex Sans</family>
+                   <bold>false</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="MethodTile" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile4">
+              <property name="styleSheet">
+               <string>QFrame { background: transparent; border: none; }</string>
+              </property>
+              <property name="minimumHeight">
+               <number>228</number>
+              </property>
+              <property name="maximumHeight">
+               <number>228</number>
+              </property>
+              <property name="font">
+               <font>
+                <family>IBM Plex Sans</family>
+                <bold>false</bold>
+                <italic>false</italic>
+               </font>
+              </property>
+              <layout class="QVBoxLayout" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile4.QVBoxLayout1">
+               <property name="spacing">
+                <number>3</number>
+               </property>
+               <property name="leftMargin">
+                <number>12</number>
+               </property>
+               <property name="topMargin">
+                <number>112</number>
+               </property>
+               <property name="rightMargin">
+                <number>12</number>
+               </property>
+               <property name="bottomMargin">
+                <number>34</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile4.QLabel1">
+                 <property name="text">
+                  <string>Segmentation</string>
+                 </property>
+                 <property name="styleSheet">
+                  <string>color:#0f2742; background:transparent;</string>
+                 </property>
+                 <property name="maximumHeight">
+                  <number>38</number>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>IBM Plex Sans</family>
+                   <bold>true</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile4.QLabel2">
+                 <property name="text">
+                  <string>Instance segmentation (DL or classical).</string>
+                 </property>
+                 <property name="styleSheet">
+                  <string>color:#5b7390; background:transparent;</string>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>IBM Plex Sans</family>
+                   <bold>false</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="MethodTile" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile5">
+              <property name="styleSheet">
+               <string>QFrame { background: transparent; border: none; }</string>
+              </property>
+              <property name="minimumHeight">
+               <number>228</number>
+              </property>
+              <property name="maximumHeight">
+               <number>228</number>
+              </property>
+              <property name="font">
+               <font>
+                <family>IBM Plex Sans</family>
+                <bold>false</bold>
+                <italic>false</italic>
+               </font>
+              </property>
+              <layout class="QVBoxLayout" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile5.QVBoxLayout1">
+               <property name="spacing">
+                <number>3</number>
+               </property>
+               <property name="leftMargin">
+                <number>12</number>
+               </property>
+               <property name="topMargin">
+                <number>112</number>
+               </property>
+               <property name="rightMargin">
+                <number>12</number>
+               </property>
+               <property name="bottomMargin">
+                <number>34</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile5.QLabel1">
+                 <property name="text">
+                  <string>Counting &amp; density</string>
+                 </property>
+                 <property name="styleSheet">
+                  <string>color:#0f2742; background:transparent;</string>
+                 </property>
+                 <property name="maximumHeight">
+                  <number>38</number>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>IBM Plex Sans</family>
+                   <bold>true</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile5.QLabel2">
+                 <property name="text">
+                  <string>Count per calibrated area.</string>
+                 </property>
+                 <property name="styleSheet">
+                  <string>color:#5b7390; background:transparent;</string>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>IBM Plex Sans</family>
+                   <bold>false</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="MethodTile" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile6">
+              <property name="styleSheet">
+               <string>QFrame { background: transparent; border: none; }</string>
+              </property>
+              <property name="minimumHeight">
+               <number>228</number>
+              </property>
+              <property name="maximumHeight">
+               <number>228</number>
+              </property>
+              <property name="font">
+               <font>
+                <family>IBM Plex Sans</family>
+                <bold>false</bold>
+                <italic>false</italic>
+               </font>
+              </property>
+              <layout class="QVBoxLayout" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile6.QVBoxLayout1">
+               <property name="spacing">
+                <number>3</number>
+               </property>
+               <property name="leftMargin">
+                <number>12</number>
+               </property>
+               <property name="topMargin">
+                <number>112</number>
+               </property>
+               <property name="rightMargin">
+                <number>12</number>
+               </property>
+               <property name="bottomMargin">
+                <number>34</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile6.QLabel1">
+                 <property name="text">
+                  <string>Intensity &amp; colocalisation</string>
+                 </property>
+                 <property name="styleSheet">
+                  <string>color:#0f2742; background:transparent;</string>
+                 </property>
+                 <property name="maximumHeight">
+                  <number>38</number>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>IBM Plex Sans</family>
+                   <bold>true</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile6.QLabel2">
+                 <property name="text">
+                  <string>Pearson/Manders.</string>
+                 </property>
+                 <property name="styleSheet">
+                  <string>color:#5b7390; background:transparent;</string>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>IBM Plex Sans</family>
+                   <bold>false</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="MethodTile" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile7">
+              <property name="styleSheet">
+               <string>QFrame { background: transparent; border: none; }</string>
+              </property>
+              <property name="minimumHeight">
+               <number>228</number>
+              </property>
+              <property name="maximumHeight">
+               <number>228</number>
+              </property>
+              <property name="font">
+               <font>
+                <family>IBM Plex Sans</family>
+                <bold>false</bold>
+                <italic>false</italic>
+               </font>
+              </property>
+              <layout class="QVBoxLayout" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile7.QVBoxLayout1">
+               <property name="spacing">
+                <number>3</number>
+               </property>
+               <property name="leftMargin">
+                <number>12</number>
+               </property>
+               <property name="topMargin">
+                <number>112</number>
+               </property>
+               <property name="rightMargin">
+                <number>12</number>
+               </property>
+               <property name="bottomMargin">
+                <number>34</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile7.QLabel1">
+                 <property name="text">
+                  <string>Morphology &amp; tracking</string>
+                 </property>
+                 <property name="styleSheet">
+                  <string>color:#0f2742; background:transparent;</string>
+                 </property>
+                 <property name="maximumHeight">
+                  <number>38</number>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>IBM Plex Sans</family>
+                   <bold>true</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile7.QLabel2">
+                 <property name="text">
+                  <string>Shape metrics; tracks.</string>
+                 </property>
+                 <property name="styleSheet">
+                  <string>color:#5b7390; background:transparent;</string>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>IBM Plex Sans</family>
+                   <bold>false</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="MethodTile" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile8">
+              <property name="styleSheet">
+               <string>QFrame { background: transparent; border: none; }</string>
+              </property>
+              <property name="minimumHeight">
+               <number>228</number>
+              </property>
+              <property name="maximumHeight">
+               <number>228</number>
+              </property>
+              <property name="font">
+               <font>
+                <family>IBM Plex Sans</family>
+                <bold>false</bold>
+                <italic>false</italic>
+               </font>
+              </property>
+              <layout class="QVBoxLayout" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile8.QVBoxLayout1">
+               <property name="spacing">
+                <number>3</number>
+               </property>
+               <property name="leftMargin">
+                <number>12</number>
+               </property>
+               <property name="topMargin">
+                <number>112</number>
+               </property>
+               <property name="rightMargin">
+                <number>12</number>
+               </property>
+               <property name="bottomMargin">
+                <number>34</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile8.QLabel1">
+                 <property name="text">
+                  <string>3D image analysis</string>
+                 </property>
+                 <property name="styleSheet">
+                  <string>color:#0f2742; background:transparent;</string>
+                 </property>
+                 <property name="maximumHeight">
+                  <number>38</number>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>IBM Plex Sans</family>
+                   <bold>true</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile8.QLabel2">
+                 <property name="text">
+                  <string>Volume segmentation/rendering.</string>
+                 </property>
+                 <property name="styleSheet">
+                  <string>color:#5b7390; background:transparent;</string>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>IBM Plex Sans</family>
+                   <bold>false</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="MethodTile" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile9">
+              <property name="styleSheet">
+               <string>QFrame { background: transparent; border: none; }</string>
+              </property>
+              <property name="minimumHeight">
+               <number>228</number>
+              </property>
+              <property name="maximumHeight">
+               <number>228</number>
+              </property>
+              <property name="font">
+               <font>
+                <family>IBM Plex Sans</family>
+                <bold>false</bold>
+                <italic>false</italic>
+               </font>
+              </property>
+              <layout class="QVBoxLayout" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile9.QVBoxLayout1">
+               <property name="spacing">
+                <number>3</number>
+               </property>
+               <property name="leftMargin">
+                <number>12</number>
+               </property>
+               <property name="topMargin">
+                <number>112</number>
+               </property>
+               <property name="rightMargin">
+                <number>12</number>
+               </property>
+               <property name="bottomMargin">
+                <number>34</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile9.QLabel1">
+                 <property name="text">
+                  <string>Deep-learning instance segmentation (Cellpose / StarDist / Omnipose)</string>
+                 </property>
+                 <property name="styleSheet">
+                  <string>color:#0f2742; background:transparent;</string>
+                 </property>
+                 <property name="maximumHeight">
+                  <number>38</number>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>IBM Plex Sans</family>
+                   <bold>true</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile9.QLabel2">
+                 <property name="text">
+                  <string>Separates individual cells/nuclei/objects using learned shape and image-context representations.</string>
+                 </property>
+                 <property name="styleSheet">
+                  <string>color:#5b7390; background:transparent;</string>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>IBM Plex Sans</family>
+                   <bold>false</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="MethodTile" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile10">
+              <property name="styleSheet">
+               <string>QFrame { background: transparent; border: none; }</string>
+              </property>
+              <property name="minimumHeight">
+               <number>228</number>
+              </property>
+              <property name="maximumHeight">
+               <number>228</number>
+              </property>
+              <property name="font">
+               <font>
+                <family>IBM Plex Sans</family>
+                <bold>false</bold>
+                <italic>false</italic>
+               </font>
+              </property>
+              <layout class="QVBoxLayout" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile10.QVBoxLayout1">
+               <property name="spacing">
+                <number>3</number>
+               </property>
+               <property name="leftMargin">
+                <number>12</number>
+               </property>
+               <property name="topMargin">
+                <number>112</number>
+               </property>
+               <property name="rightMargin">
+                <number>12</number>
+               </property>
+               <property name="bottomMargin">
+                <number>34</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile10.QLabel1">
+                 <property name="text">
+                  <string>Image deconvolution (widefield / confocal)</string>
+                 </property>
+                 <property name="styleSheet">
+                  <string>color:#0f2742; background:transparent;</string>
+                 </property>
+                 <property name="maximumHeight">
+                  <number>38</number>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>IBM Plex Sans</family>
+                   <bold>true</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile10.QLabel2">
+                 <property name="text">
+                  <string>Estimates a sharper object image from blurred observations using a measured or modelled point-spread function.</string>
+                 </property>
+                 <property name="styleSheet">
+                  <string>color:#5b7390; background:transparent;</string>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>IBM Plex Sans</family>
+                   <bold>false</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="MethodTile" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile11">
+              <property name="styleSheet">
+               <string>QFrame { background: transparent; border: none; }</string>
+              </property>
+              <property name="minimumHeight">
+               <number>228</number>
+              </property>
+              <property name="maximumHeight">
+               <number>228</number>
+              </property>
+              <property name="font">
+               <font>
+                <family>IBM Plex Sans</family>
+                <bold>false</bold>
+                <italic>false</italic>
+               </font>
+              </property>
+              <layout class="QVBoxLayout" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile11.QVBoxLayout1">
+               <property name="spacing">
+                <number>3</number>
+               </property>
+               <property name="leftMargin">
+                <number>12</number>
+               </property>
+               <property name="topMargin">
+                <number>112</number>
+               </property>
+               <property name="rightMargin">
+                <number>12</number>
+               </property>
+               <property name="bottomMargin">
+                <number>34</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile11.QLabel1">
+                 <property name="text">
+                  <string>Object tracking and lineage reconstruction</string>
+                 </property>
+                 <property name="styleSheet">
+                  <string>color:#0f2742; background:transparent;</string>
+                 </property>
+                 <property name="maximumHeight">
+                  <number>38</number>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>IBM Plex Sans</family>
+                   <bold>true</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="Workspace.QWidget2.QScrollArea1.QWidget1.MethodTile11.QLabel2">
+                 <property name="text">
+                  <string>Links segmented objects across time using motion, appearance and division-event constraints.</string>
+                 </property>
+                 <property name="styleSheet">
+                  <string>color:#5b7390; background:transparent;</string>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>IBM Plex Sans</family>
+                   <bold>false</bold>
+                   <italic>false</italic>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="Workspace.QWidget2.QLabel4">
+          <property name="text">
+           <string>Photographs are illustrations of the subject or instrument, credited to their source and shown only where that source states a licence this build may redistribute. They are never this method's output and never your data. Tiles show a schematic of what each method produces — drawn by this application, not experimental data and not anybody's results.</string>
+          </property>
+          <property name="styleSheet">
+           <string>color:#5b7390; padding-top:6px;</string>
+          </property>
+          <property name="font">
+           <font>
+            <family>IBM Plex Sans</family>
+            <bold>false</bold>
+            <italic>false</italic>
+           </font>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>Column</class>
+   <extends>QWidget</extends>
+   <header>biointel</header>
+  </customwidget>
+  <customwidget>
+   <class>MethodTile</class>
+   <extends>QFrame</extends>
+   <header>biointel</header>
+  </customwidget>
+  <customwidget>
+   <class>Rail</class>
+   <extends>QWidget</extends>
+   <header>biointel</header>
+  </customwidget>
+  <customwidget>
+   <class>Workspace</class>
+   <extends>QWidget</extends>
+   <header>biointel</header>
+  </customwidget>
+ </customwidgets>
+ <resources />
+ <connections />
+</ui>

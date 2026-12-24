@@ -1,0 +1,47 @@
+Where to get real scientific images you are allowed to use
+==========================================================
+
+The pictures that ship with BIOINTELLIGENCE are rendered by tools_render_art.py.
+If you want real photographs, micrographs or structure renders, download them
+yourself from a source whose licence allows it, then drop them in this folder
+with the slot name (see README.txt).
+
+ALWAYS check the licence on the individual image, not just the site. "Free to
+view" is not the same as "free to redistribute inside an application". If you
+ever ship or publish BIOINTELLIGENCE with someone else's image in it, keep the
+credit line the licence asks for.
+
+Public domain / open licence sources
+------------------------------------
+  NIAID / NIH Image Gallery      flickr.com/photos/niaid        (CC BY 2.0)
+  NCI Visuals Online             visualsonline.cancer.gov       (mostly public domain)
+  Wellcome Collection            wellcomecollection.org         (many CC BY 4.0)
+  EMBL-EBI / PDBe                ebi.ac.uk                      (check per image)
+  RCSB PDB Molecule of the Month rcsb.org/motm                  (CC BY 4.0, credit David Goodsell)
+  NASA / ESA                     images.nasa.gov                (public domain)
+  Wikimedia Commons              commons.wikimedia.org          (licence varies - read it)
+  Unsplash / Pexels              unsplash.com, pexels.com       (free licence, lab photography)
+
+You can also render your own structure pictures: open a PDB file in the app's
+Structure module, set the style and colouring you want, and use "Save image".
+Those are yours, they match your actual work, and there is no licence question.
+
+Search terms that tend to give a good card picture
+--------------------------------------------------
+  sequence         DNA double helix render, DNA sequencing gel
+  variants         protein domain diagram, point mutation
+  chemistry        molecular model render, ball and stick molecule
+  structure        protein ribbon diagram, cartoon representation
+  structlab        protein surface binding pocket
+  dynamics         molecular dynamics simulation, solvated protein
+  transcriptomics  RNA-seq volcano plot, gene expression heatmap
+  assays           ELISA microplate, 96 well plate pipetting
+  flow             flow cytometry dot plot, cell sorter
+  imaging          fluorescence microscopy nuclei DAPI, confocal cells
+  omics            multi-omics integration diagram
+  expression       human tissue expression atlas
+  pathways         protein interaction network
+  simulation       systems biology model, oscillation plot
+  cellstim         cell culture plate, stimulated cells microscopy
+  discovery        molecular docking ligand binding site
+  design           statistics power curve, experiment planning

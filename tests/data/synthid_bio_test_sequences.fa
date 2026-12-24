@@ -1,0 +1,19 @@
+; Three protein sequences and the mean g-values they are expected to score,
+; taken from Google DeepMind's SynthID Bio repository
+; (https://github.com/google-deepmind/synthidbio), file
+; synthidbio_sequence/third_party/ProteinMPNN/test_data/test_sequences.fa and
+; the expected values in test_compute_g_values.py. That repository's software
+; is licensed under the Apache License 2.0; these records are included here so
+; this project's own detector can be checked against the authors' published
+; numbers rather than against itself.
+;
+; Scored with ngram_len=4 and 25 watermark keys all set to 0:
+;   test_seq_1             mean_g_value = 0.7286
+;   test_seq_2             mean_g_value = 0.7714
+;   test_seq_3_multichain  mean_g_value = 0.5512
+>test_seq_1
+KMYEYKKIGDEYVVAIYNESEMMTALTTFCKDKNIKSGTITGIGQIKEITLKYFNPETKEETEIKLEEQMTVANILGYIGTYEDNVFLNIHITIGKADFSALAGHLISAIVDGFCILKVKDYKENLNYKYDEKLGLYIPDFKS
+>test_seq_2
+KLYEYKKIGDEYVVNIYDNTEIVKSILEFCEEKNILSGTIQGIGQIKEIELQFFDPETKESVKEKINDQLDVAVILGYIGTYEDKIFLDLHIVIGKADFSALAGHLISAISDGNMTLVIRDFKVKVNYKYDEETGLYKLDFNS
+>test_seq_3_multichain
+NMYSYKKIGNKYIVSINNHTEIVKALNAFCKEKGILSGSINGIGAIGELTLRFFNPKTKAYDDKTFREQMEISNLTGNISSMNEQVYLHLHITVGRSDYSALAGHLLSAIQNGAGEFVVEDYSERISRTYNPDLGLNIYDFER/NMYSYKKIGNKYIVSINNHTEIVKALNAFCKEKGILSGSINGIGAIGELTLRFFNPKXXXXDDKTFREQMEISNLTGNISSMNEQVYLHLHITVGRSDYSALAGHLLSAIQNGAGEFVVEDYSERISRTYNPDLGLNIYDFER

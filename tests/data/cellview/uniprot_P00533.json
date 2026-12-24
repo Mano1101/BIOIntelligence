@@ -1,0 +1,198 @@
+{
+ "entryType": "UniProtKB reviewed (Swiss-Prot)",
+ "primaryAccession": "P00533",
+ "organism": {
+  "scientificName": "Homo sapiens",
+  "taxonId": 9606
+ },
+ "proteinDescription": {
+  "recommendedName": {
+   "fullName": {
+    "value": "Epidermal growth factor receptor"
+   }
+  }
+ },
+ "genes": [
+  {
+   "geneName": {
+    "value": "EGFR"
+   }
+  }
+ ],
+ "sequence": {
+  "length": 1210,
+  "molWeight": 134277
+ },
+ "comments": [
+  {
+   "commentType": "FUNCTION",
+   "texts": [
+    {
+     "value": "Receptor tyrosine kinase binding ligands of the EGF family and activating several signaling cascades."
+    }
+   ]
+  },
+  {
+   "commentType": "SUBCELLULAR LOCATION",
+   "subcellularLocations": [
+    {
+     "location": {
+      "value": "Cell membrane",
+      "evidences": [
+       {
+        "evidenceCode": "ECO:0000269",
+        "source": "PubMed",
+        "id": "12620237"
+       }
+      ]
+     }
+    },
+    {
+     "location": {
+      "value": "Endoplasmic reticulum membrane",
+      "evidences": [
+       {
+        "evidenceCode": "ECO:0000250"
+       }
+      ]
+     }
+    },
+    {
+     "location": {
+      "value": "Golgi apparatus membrane",
+      "evidences": [
+       {
+        "evidenceCode": "ECO:0000250"
+       }
+      ]
+     }
+    },
+    {
+     "location": {
+      "value": "Nucleus membrane",
+      "evidences": [
+       {
+        "evidenceCode": "ECO:0000269",
+        "source": "PubMed",
+        "id": "20674546"
+       }
+      ]
+     }
+    },
+    {
+     "location": {
+      "value": "Endosome",
+      "evidences": [
+       {
+        "evidenceCode": "ECO:0000269",
+        "source": "PubMed",
+        "id": "19262564"
+       }
+      ]
+     }
+    },
+    {
+     "location": {
+      "value": "Secreted",
+      "evidences": [
+       {
+        "evidenceCode": "ECO:0000256"
+       }
+      ]
+     }
+    },
+    {
+     "location": {
+      "value": "Flagellar pocket",
+      "evidences": [
+       {
+        "evidenceCode": "ECO:0000256"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "features": [
+  {
+   "type": "Signal",
+   "location": {
+    "start": {
+     "value": 1
+    },
+    "end": {
+     "value": 24
+    }
+   }
+  },
+  {
+   "type": "Transmembrane",
+   "description": "Helical",
+   "location": {
+    "start": {
+     "value": 646
+    },
+    "end": {
+     "value": 668
+    }
+   }
+  },
+  {
+   "type": "Domain",
+   "description": "Protein kinase",
+   "location": {
+    "start": {
+     "value": 712
+    },
+    "end": {
+     "value": 979
+    }
+   }
+  },
+  {
+   "type": "Modified residue",
+   "description": "Phosphotyrosine",
+   "location": {
+    "start": {
+     "value": 1092
+    },
+    "end": {
+     "value": 1092
+    }
+   }
+  },
+  {
+   "type": "Glycosylation",
+   "description": "N-linked (GlcNAc...) asparagine",
+   "location": {
+    "start": {
+     "value": 56
+    },
+    "end": {
+     "value": 56
+    }
+   }
+  }
+ ],
+ "uniProtKBCrossReferences": [
+  {
+   "database": "PDB",
+   "id": "1M17"
+  },
+  {
+   "database": "PDB",
+   "id": "2ITY"
+  },
+  {
+   "database": "Ensembl",
+   "id": "ENST00000275493.7",
+   "properties": [
+    {
+     "key": "GeneId",
+     "value": "ENSG00000146648.21"
+    }
+   ]
+  }
+ ]
+}
