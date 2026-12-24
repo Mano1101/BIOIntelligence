@@ -563,10 +563,12 @@ class Shell(QMainWindow):
         self.overview.open_module.connect(self._page_selected)
         self.overview.open_group.connect(lambda key: self._group_selected(f"group:{key}"))
         self.group_page = GroupPage(self)
-        # refresh_history() fills these; Overview's project record owns them.
-        # They used to belong to the Home page, which was built eagerly here
-        # purely so the shell could reach these three tables.
-        self.project_record = self.overview.project_record
+        # refresh_history() fills these. The record is built here, not by a
+        # page: it is shown in Research Hub's first tab, which is built only
+        # when that page is first opened, while refresh_history() runs from
+        # the first project load onwards. Owning it here keeps the two apart.
+        from .mod_project_record import ProjectRecord
+        self.project_record = ProjectRecord(self)
         self.seq_table = self.project_record.seq_table
         self.hist_table = self.project_record.hist_table
         self.file_table = self.project_record.file_table

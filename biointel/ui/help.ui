@@ -135,7 +135,7 @@
         <widget class="QWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.QWidget1">
          <property name="font">
           <font>
-           <family>Segoe UI Variable Text</family>
+           <family>IBM Plex Sans</family>
            <bold>false</bold>
            <italic>false</italic>
           </font>
@@ -160,7 +160,7 @@
            <widget class="QTextBrowser" name="moduleSurface.moduleCard1.moduleScrollArea1.QWidget1.QTextBrowser1">
             <property name="font">
              <font>
-              <family>Segoe UI Variable Text</family>
+              <family>IBM Plex Sans</family>
               <bold>false</bold>
               <italic>false</italic>
              </font>

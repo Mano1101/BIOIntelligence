@@ -135,7 +135,7 @@
         <widget class="MolBioPanel" name="moduleSurface.moduleCard1.moduleScrollArea1.MolBioPanel1">
          <property name="font">
           <font>
-           <family>Segoe UI Variable Text</family>
+           <family>IBM Plex Sans</family>
            <bold>false</bold>
            <italic>false</italic>
           </font>
@@ -164,7 +164,7 @@
             </property>
             <property name="font">
              <font>
-              <family>Segoe UI Variable Text</family>
+              <family>IBM Plex Sans</family>
               <bold>true</bold>
               <italic>false</italic>
              </font>
@@ -182,7 +182,7 @@
             </property>
             <property name="font">
              <font>
-              <family>Segoe UI Variable Text</family>
+              <family>IBM Plex Sans</family>
               <bold>false</bold>
               <italic>false</italic>
              </font>
@@ -193,7 +193,7 @@
            <widget class="ScrollTabWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.MolBioPanel1.ScrollTabWidget1">
             <property name="font">
              <font>
-              <family>Segoe UI Variable Text</family>
+              <family>IBM Plex Sans</family>
               <bold>false</bold>
               <italic>false</italic>
              </font>
@@ -254,7 +254,7 @@
              </property>
              <property name="font">
               <font>
-               <family>Segoe UI Variable Text</family>
+               <family>IBM Plex Sans</family>
                <bold>false</bold>
                <italic>false</italic>
               </font>
@@ -262,7 +262,7 @@
              <widget class="QWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.MolBioPanel1.ScrollTabWidget1.QScrollArea1.QWidget1">
               <property name="font">
                <font>
-                <family>Segoe UI Variable Text</family>
+                <family>IBM Plex Sans</family>
                 <bold>false</bold>
                 <italic>false</italic>
                </font>
@@ -293,7 +293,7 @@
                  </property>
                  <property name="font">
                   <font>
-                   <family>Segoe UI Variable Text</family>
+                   <family>IBM Plex Sans</family>
                    <bold>false</bold>
                    <italic>false</italic>
                   </font>
@@ -307,7 +307,7 @@
                  </property>
                  <property name="font">
                   <font>
-                   <family>Segoe UI Variable Text</family>
+                   <family>IBM Plex Sans</family>
                    <bold>false</bold>
                    <italic>false</italic>
                   </font>
@@ -335,7 +335,7 @@
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -355,7 +355,7 @@
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -369,7 +369,7 @@
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -383,7 +383,7 @@
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -412,7 +412,7 @@
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -426,7 +426,7 @@
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -450,7 +450,7 @@
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -464,7 +464,7 @@
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -478,7 +478,7 @@
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -492,7 +492,7 @@
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -530,7 +530,7 @@
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>true</bold>
                      <italic>false</italic>
                     </font>
@@ -547,7 +547,7 @@
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>false</bold>
                      <italic>false</italic>
                     </font>
@@ -564,7 +564,7 @@
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>false</bold>
                      <italic>false</italic>
                     </font>
@@ -581,7 +581,7 @@
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>false</bold>
                      <italic>false</italic>
                     </font>
@@ -598,7 +598,7 @@
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>false</bold>
                      <italic>false</italic>
                     </font>
@@ -615,7 +615,7 @@
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>false</bold>
                      <italic>false</italic>
                     </font>
@@ -631,7 +631,7 @@
                  </property>
                  <property name="font">
                   <font>
-                   <family>Segoe UI Variable Text</family>
+                   <family>IBM Plex Sans</family>
                    <bold>false</bold>
                    <italic>false</italic>
                   </font>
@@ -647,7 +647,7 @@
              </property>
              <property name="font">
               <font>
-               <family>Segoe UI Variable Text</family>
+               <family>IBM Plex Sans</family>
                <bold>false</bold>
                <italic>false</italic>
               </font>
@@ -655,7 +655,7 @@
              <widget class="QWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.MolBioPanel1.ScrollTabWidget1.QScrollArea2.QWidget1">
               <property name="font">
                <font>
-                <family>Segoe UI Variable Text</family>
+                <family>IBM Plex Sans</family>
                 <bold>false</bold>
                 <italic>false</italic>
                </font>
@@ -686,7 +686,7 @@
                  </property>
                  <property name="font">
                   <font>
-                   <family>Segoe UI Variable Text</family>
+                   <family>IBM Plex Sans</family>
                    <bold>false</bold>
                    <italic>false</italic>
                   </font>
@@ -700,7 +700,7 @@
                  </property>
                  <property name="font">
                   <font>
-                   <family>Segoe UI Variable Text</family>
+                   <family>IBM Plex Sans</family>
                    <bold>false</bold>
                    <italic>false</italic>
                   </font>
@@ -728,7 +728,7 @@
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -745,7 +745,7 @@
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -759,7 +759,7 @@
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -773,7 +773,7 @@
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -907,7 +907,7 @@
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -921,7 +921,7 @@
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -935,7 +935,7 @@
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -952,7 +952,7 @@
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -972,7 +972,7 @@
                  </property>
                  <property name="font">
                   <font>
-                   <family>Segoe UI Variable Text</family>
+                   <family>IBM Plex Sans</family>
                    <bold>false</bold>
                    <italic>false</italic>
                   </font>
@@ -1006,7 +1006,7 @@
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>false</bold>
                      <italic>false</italic>
                     </font>
@@ -1024,7 +1024,7 @@
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>true</bold>
                      <italic>false</italic>
                     </font>
@@ -1040,7 +1040,7 @@
                  </property>
                  <property name="font">
                   <font>
-                   <family>Segoe UI Variable Text</family>
+                   <family>IBM Plex Sans</family>
                    <bold>false</bold>
                    <italic>false</italic>
                   </font>
@@ -1056,7 +1056,7 @@
              </property>
              <property name="font">
               <font>
-               <family>Segoe UI Variable Text</family>
+               <family>IBM Plex Sans</family>
                <bold>false</bold>
                <italic>false</italic>
               </font>
@@ -1064,7 +1064,7 @@
              <widget class="QWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.MolBioPanel1.ScrollTabWidget1.QScrollArea3.QWidget1">
               <property name="font">
                <font>
-                <family>Segoe UI Variable Text</family>
+                <family>IBM Plex Sans</family>
                 <bold>false</bold>
                 <italic>false</italic>
                </font>
@@ -1095,7 +1095,7 @@
                  </property>
                  <property name="font">
                   <font>
-                   <family>Segoe UI Variable Text</family>
+                   <family>IBM Plex Sans</family>
                    <bold>false</bold>
                    <italic>false</italic>
                   </font>
@@ -1112,7 +1112,7 @@
                  </property>
                  <property name="font">
                   <font>
-                   <family>Segoe UI Variable Text</family>
+                   <family>IBM Plex Sans</family>
                    <bold>false</bold>
                    <italic>false</italic>
                   </font>
@@ -1126,7 +1126,7 @@
                  </property>
                  <property name="font">
                   <font>
-                   <family>Segoe UI Variable Text</family>
+                   <family>IBM Plex Sans</family>
                    <bold>false</bold>
                    <italic>false</italic>
                   </font>
@@ -1154,7 +1154,7 @@
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -1168,7 +1168,7 @@
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -1182,7 +1182,7 @@
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -1199,7 +1199,7 @@
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -1213,7 +1213,7 @@
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -1230,7 +1230,7 @@
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -1268,7 +1268,7 @@
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>true</bold>
                      <italic>false</italic>
                     </font>
@@ -1285,7 +1285,7 @@
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>false</bold>
                      <italic>false</italic>
                     </font>
@@ -1302,7 +1302,7 @@
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>false</bold>
                      <italic>false</italic>
                     </font>
@@ -1318,7 +1318,7 @@
                  </property>
                  <property name="font">
                   <font>
-                   <family>Segoe UI Variable Text</family>
+                   <family>IBM Plex Sans</family>
                    <bold>false</bold>
                    <italic>false</italic>
                   </font>
@@ -1334,7 +1334,7 @@
              </property>
              <property name="font">
               <font>
-               <family>Segoe UI Variable Text</family>
+               <family>IBM Plex Sans</family>
                <bold>false</bold>
                <italic>false</italic>
               </font>
@@ -1342,7 +1342,7 @@
              <widget class="QWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.MolBioPanel1.ScrollTabWidget1.QScrollArea4.QWidget1">
               <property name="font">
                <font>
-                <family>Segoe UI Variable Text</family>
+                <family>IBM Plex Sans</family>
                 <bold>false</bold>
                 <italic>false</italic>
                </font>
@@ -1373,7 +1373,7 @@
                  </property>
                  <property name="font">
                   <font>
-                   <family>Segoe UI Variable Text</family>
+                   <family>IBM Plex Sans</family>
                    <bold>false</bold>
                    <italic>false</italic>
                   </font>
@@ -1391,7 +1391,7 @@ vector=GGTC...</string>
                  </property>
                  <property name="font">
                   <font>
-                   <family>Segoe UI Variable Text</family>
+                   <family>IBM Plex Sans</family>
                    <bold>false</bold>
                    <italic>false</italic>
                   </font>
@@ -1405,7 +1405,7 @@ vector=GGTC...</string>
                  </property>
                  <property name="font">
                   <font>
-                   <family>Segoe UI Variable Text</family>
+                   <family>IBM Plex Sans</family>
                    <bold>false</bold>
                    <italic>false</italic>
                   </font>
@@ -1433,7 +1433,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -1447,7 +1447,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -1461,7 +1461,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -1475,7 +1475,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -1489,7 +1489,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -1552,7 +1552,7 @@ vector=GGTC...</string>
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>true</bold>
                      <italic>false</italic>
                     </font>
@@ -1569,7 +1569,7 @@ vector=GGTC...</string>
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>false</bold>
                      <italic>false</italic>
                     </font>
@@ -1586,7 +1586,7 @@ vector=GGTC...</string>
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>false</bold>
                      <italic>false</italic>
                     </font>
@@ -1603,7 +1603,7 @@ vector=GGTC...</string>
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>false</bold>
                      <italic>false</italic>
                     </font>
@@ -1619,7 +1619,7 @@ vector=GGTC...</string>
                  </property>
                  <property name="font">
                   <font>
-                   <family>Segoe UI Variable Text</family>
+                   <family>IBM Plex Sans</family>
                    <bold>false</bold>
                    <italic>false</italic>
                   </font>
@@ -1635,7 +1635,7 @@ vector=GGTC...</string>
              </property>
              <property name="font">
               <font>
-               <family>Segoe UI Variable Text</family>
+               <family>IBM Plex Sans</family>
                <bold>false</bold>
                <italic>false</italic>
               </font>
@@ -1643,7 +1643,7 @@ vector=GGTC...</string>
              <widget class="QWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.MolBioPanel1.ScrollTabWidget1.QScrollArea5.QWidget1">
               <property name="font">
                <font>
-                <family>Segoe UI Variable Text</family>
+                <family>IBM Plex Sans</family>
                 <bold>false</bold>
                 <italic>false</italic>
                </font>
@@ -1671,7 +1671,7 @@ vector=GGTC...</string>
                  </property>
                  <property name="font">
                   <font>
-                   <family>Segoe UI Variable Text</family>
+                   <family>IBM Plex Sans</family>
                    <bold>false</bold>
                    <italic>false</italic>
                   </font>
@@ -1688,7 +1688,7 @@ vector=GGTC...</string>
                  </property>
                  <property name="font">
                   <font>
-                   <family>Segoe UI Variable Text</family>
+                   <family>IBM Plex Sans</family>
                    <bold>false</bold>
                    <italic>false</italic>
                   </font>
@@ -1702,7 +1702,7 @@ vector=GGTC...</string>
                  </property>
                  <property name="font">
                   <font>
-                   <family>Segoe UI Variable Text</family>
+                   <family>IBM Plex Sans</family>
                    <bold>false</bold>
                    <italic>false</italic>
                   </font>
@@ -1730,7 +1730,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -1747,7 +1747,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -1761,7 +1761,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -1799,7 +1799,7 @@ vector=GGTC...</string>
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>true</bold>
                      <italic>false</italic>
                     </font>
@@ -1816,7 +1816,7 @@ vector=GGTC...</string>
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>false</bold>
                      <italic>false</italic>
                     </font>
@@ -1833,7 +1833,7 @@ vector=GGTC...</string>
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>false</bold>
                      <italic>false</italic>
                     </font>
@@ -1850,7 +1850,7 @@ vector=GGTC...</string>
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>false</bold>
                      <italic>false</italic>
                     </font>
@@ -1866,7 +1866,7 @@ vector=GGTC...</string>
                  </property>
                  <property name="font">
                   <font>
-                   <family>Segoe UI Variable Text</family>
+                   <family>IBM Plex Sans</family>
                    <bold>false</bold>
                    <italic>false</italic>
                   </font>
@@ -1882,7 +1882,7 @@ vector=GGTC...</string>
              </property>
              <property name="font">
               <font>
-               <family>Segoe UI Variable Text</family>
+               <family>IBM Plex Sans</family>
                <bold>false</bold>
                <italic>false</italic>
               </font>
@@ -1890,7 +1890,7 @@ vector=GGTC...</string>
              <widget class="QWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.MolBioPanel1.ScrollTabWidget1.QScrollArea6.QWidget1">
               <property name="font">
                <font>
-                <family>Segoe UI Variable Text</family>
+                <family>IBM Plex Sans</family>
                 <bold>false</bold>
                 <italic>false</italic>
                </font>
@@ -1921,7 +1921,7 @@ vector=GGTC...</string>
                  </property>
                  <property name="font">
                   <font>
-                   <family>Segoe UI Variable Text</family>
+                   <family>IBM Plex Sans</family>
                    <bold>false</bold>
                    <italic>false</italic>
                   </font>
@@ -1935,7 +1935,7 @@ vector=GGTC...</string>
                  </property>
                  <property name="font">
                   <font>
-                   <family>Segoe UI Variable Text</family>
+                   <family>IBM Plex Sans</family>
                    <bold>false</bold>
                    <italic>false</italic>
                   </font>
@@ -1963,7 +1963,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -1980,7 +1980,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -1994,7 +1994,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -2008,7 +2008,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -2022,7 +2022,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -2039,7 +2039,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -2076,7 +2076,7 @@ vector=GGTC...</string>
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>false</bold>
                      <italic>false</italic>
                     </font>
@@ -2093,7 +2093,7 @@ vector=GGTC...</string>
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>false</bold>
                      <italic>false</italic>
                     </font>
@@ -2111,7 +2111,7 @@ vector=GGTC...</string>
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>true</bold>
                      <italic>false</italic>
                     </font>
@@ -2127,7 +2127,7 @@ vector=GGTC...</string>
                  </property>
                  <property name="font">
                   <font>
-                   <family>Segoe UI Variable Text</family>
+                   <family>IBM Plex Sans</family>
                    <bold>false</bold>
                    <italic>false</italic>
                   </font>
@@ -2143,7 +2143,7 @@ vector=GGTC...</string>
              </property>
              <property name="font">
               <font>
-               <family>Segoe UI Variable Text</family>
+               <family>IBM Plex Sans</family>
                <bold>false</bold>
                <italic>false</italic>
               </font>
@@ -2151,7 +2151,7 @@ vector=GGTC...</string>
              <widget class="QWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.MolBioPanel1.ScrollTabWidget1.QScrollArea7.QWidget1">
               <property name="font">
                <font>
-                <family>Segoe UI Variable Text</family>
+                <family>IBM Plex Sans</family>
                 <bold>false</bold>
                 <italic>false</italic>
                </font>
@@ -2182,7 +2182,7 @@ vector=GGTC...</string>
                  </property>
                  <property name="font">
                   <font>
-                   <family>Segoe UI Variable Text</family>
+                   <family>IBM Plex Sans</family>
                    <bold>false</bold>
                    <italic>false</italic>
                   </font>
@@ -2196,7 +2196,7 @@ vector=GGTC...</string>
                  </property>
                  <property name="font">
                   <font>
-                   <family>Segoe UI Variable Text</family>
+                   <family>IBM Plex Sans</family>
                    <bold>false</bold>
                    <italic>false</italic>
                   </font>
@@ -2224,7 +2224,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -2238,7 +2238,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -2252,7 +2252,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -2266,7 +2266,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -2280,7 +2280,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -2294,7 +2294,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -2332,7 +2332,7 @@ vector=GGTC...</string>
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>true</bold>
                      <italic>false</italic>
                     </font>
@@ -2352,7 +2352,7 @@ vector=GGTC...</string>
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>false</bold>
                      <italic>false</italic>
                     </font>
@@ -2368,7 +2368,7 @@ vector=GGTC...</string>
                  </property>
                  <property name="font">
                   <font>
-                   <family>Segoe UI Variable Text</family>
+                   <family>IBM Plex Sans</family>
                    <bold>false</bold>
                    <italic>false</italic>
                   </font>
@@ -2384,7 +2384,7 @@ vector=GGTC...</string>
              </property>
              <property name="font">
               <font>
-               <family>Segoe UI Variable Text</family>
+               <family>IBM Plex Sans</family>
                <bold>false</bold>
                <italic>false</italic>
               </font>
@@ -2392,7 +2392,7 @@ vector=GGTC...</string>
              <widget class="QWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.MolBioPanel1.ScrollTabWidget1.QScrollArea8.QWidget1">
               <property name="font">
                <font>
-                <family>Segoe UI Variable Text</family>
+                <family>IBM Plex Sans</family>
                 <bold>false</bold>
                 <italic>false</italic>
                </font>
@@ -2420,7 +2420,7 @@ vector=GGTC...</string>
                  </property>
                  <property name="font">
                   <font>
-                   <family>Segoe UI Variable Text</family>
+                   <family>IBM Plex Sans</family>
                    <bold>false</bold>
                    <italic>false</italic>
                   </font>
@@ -2448,7 +2448,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -2462,7 +2462,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -2476,7 +2476,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -2490,7 +2490,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -2504,7 +2504,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -2518,7 +2518,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -2556,7 +2556,7 @@ vector=GGTC...</string>
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>true</bold>
                      <italic>false</italic>
                     </font>
@@ -2573,7 +2573,7 @@ vector=GGTC...</string>
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>false</bold>
                      <italic>false</italic>
                     </font>
@@ -2589,7 +2589,7 @@ vector=GGTC...</string>
                  </property>
                  <property name="font">
                   <font>
-                   <family>Segoe UI Variable Text</family>
+                   <family>IBM Plex Sans</family>
                    <bold>false</bold>
                    <italic>false</italic>
                   </font>
@@ -2617,7 +2617,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -2631,7 +2631,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -2645,7 +2645,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -2659,7 +2659,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -2673,7 +2673,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -2687,7 +2687,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -2725,7 +2725,7 @@ vector=GGTC...</string>
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>true</bold>
                      <italic>false</italic>
                     </font>
@@ -2742,7 +2742,7 @@ vector=GGTC...</string>
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>false</bold>
                      <italic>false</italic>
                     </font>
@@ -2762,7 +2762,7 @@ vector=GGTC...</string>
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>false</bold>
                      <italic>false</italic>
                     </font>
@@ -2782,7 +2782,7 @@ vector=GGTC...</string>
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>false</bold>
                      <italic>false</italic>
                     </font>
@@ -2802,7 +2802,7 @@ vector=GGTC...</string>
                  </property>
                  <property name="font">
                   <font>
-                   <family>Segoe UI Variable Text</family>
+                   <family>IBM Plex Sans</family>
                    <bold>false</bold>
                    <italic>false</italic>
                   </font>
@@ -2816,7 +2816,7 @@ vector=GGTC...</string>
                  </property>
                  <property name="font">
                   <font>
-                   <family>Segoe UI Variable Text</family>
+                   <family>IBM Plex Sans</family>
                    <bold>false</bold>
                    <italic>false</italic>
                   </font>
@@ -2832,7 +2832,7 @@ vector=GGTC...</string>
              </property>
              <property name="font">
               <font>
-               <family>Segoe UI Variable Text</family>
+               <family>IBM Plex Sans</family>
                <bold>false</bold>
                <italic>false</italic>
               </font>
@@ -2840,7 +2840,7 @@ vector=GGTC...</string>
              <widget class="QWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.MolBioPanel1.ScrollTabWidget1.QScrollArea9.QWidget1">
               <property name="font">
                <font>
-                <family>Segoe UI Variable Text</family>
+                <family>IBM Plex Sans</family>
                 <bold>false</bold>
                 <italic>false</italic>
                </font>
@@ -2868,7 +2868,7 @@ vector=GGTC...</string>
                  </property>
                  <property name="font">
                   <font>
-                   <family>Segoe UI Variable Text</family>
+                   <family>IBM Plex Sans</family>
                    <bold>false</bold>
                    <italic>false</italic>
                   </font>
@@ -2896,7 +2896,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -2913,7 +2913,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -2927,7 +2927,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -2941,7 +2941,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -2955,7 +2955,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -2969,7 +2969,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -3007,7 +3007,7 @@ vector=GGTC...</string>
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>true</bold>
                      <italic>false</italic>
                     </font>
@@ -3023,7 +3023,7 @@ vector=GGTC...</string>
                  </property>
                  <property name="font">
                   <font>
-                   <family>Segoe UI Variable Text</family>
+                   <family>IBM Plex Sans</family>
                    <bold>false</bold>
                    <italic>false</italic>
                   </font>
@@ -3051,7 +3051,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -3068,7 +3068,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -3082,7 +3082,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -3099,7 +3099,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -3113,7 +3113,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -3127,7 +3127,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -3141,7 +3141,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -3155,7 +3155,7 @@ vector=GGTC...</string>
                     </property>
                     <property name="font">
                      <font>
-                      <family>Segoe UI Variable Text</family>
+                      <family>IBM Plex Sans</family>
                       <bold>false</bold>
                       <italic>false</italic>
                      </font>
@@ -3196,7 +3196,7 @@ vector=GGTC...</string>
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>true</bold>
                      <italic>false</italic>
                     </font>
@@ -3213,7 +3213,7 @@ vector=GGTC...</string>
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>false</bold>
                      <italic>false</italic>
                     </font>
@@ -3233,7 +3233,7 @@ vector=GGTC...</string>
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>false</bold>
                      <italic>false</italic>
                     </font>
@@ -3251,7 +3251,7 @@ vector=GGTC...</string>
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>true</bold>
                      <italic>false</italic>
                     </font>
@@ -3268,7 +3268,7 @@ vector=GGTC...</string>
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>false</bold>
                      <italic>false</italic>
                     </font>
@@ -3285,7 +3285,7 @@ vector=GGTC...</string>
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>false</bold>
                      <italic>false</italic>
                     </font>
@@ -3301,7 +3301,7 @@ vector=GGTC...</string>
                  </property>
                  <property name="font">
                   <font>
-                   <family>Segoe UI Variable Text</family>
+                   <family>IBM Plex Sans</family>
                    <bold>false</bold>
                    <italic>false</italic>
                   </font>
@@ -3314,7 +3314,7 @@ vector=GGTC...</string>
             <widget class="QScrollArea" name="moduleSurface.moduleCard1.moduleScrollArea1.MolBioPanel1.ScrollTabWidget1.QScrollArea10">
              <property name="font">
               <font>
-               <family>Segoe UI Variable Text</family>
+               <family>IBM Plex Sans</family>
                <bold>false</bold>
                <italic>false</italic>
               </font>
@@ -3322,7 +3322,7 @@ vector=GGTC...</string>
              <widget class="QWidget" name="moduleSurface.moduleCard1.moduleScrollArea1.MolBioPanel1.ScrollTabWidget1.QScrollArea10.QWidget1">
               <property name="font">
                <font>
-                <family>Segoe UI Variable Text</family>
+                <family>IBM Plex Sans</family>
                 <bold>false</bold>
                 <italic>false</italic>
                </font>
@@ -3353,7 +3353,7 @@ vector=GGTC...</string>
                  </property>
                  <property name="font">
                   <font>
-                   <family>Segoe UI Variable Text</family>
+                   <family>IBM Plex Sans</family>
                    <bold>false</bold>
                    <italic>false</italic>
                   </font>
@@ -3370,7 +3370,7 @@ vector=GGTC...</string>
                  </property>
                  <property name="font">
                   <font>
-                   <family>Segoe UI Variable Text</family>
+                   <family>IBM Plex Sans</family>
                    <bold>false</bold>
                    <italic>false</italic>
                   </font>
@@ -3405,7 +3405,7 @@ vector=GGTC...</string>
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>true</bold>
                      <italic>false</italic>
                     </font>
@@ -3422,7 +3422,7 @@ vector=GGTC...</string>
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>false</bold>
                      <italic>false</italic>
                     </font>
@@ -3439,7 +3439,7 @@ vector=GGTC...</string>
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>false</bold>
                      <italic>false</italic>
                     </font>
@@ -3456,7 +3456,7 @@ vector=GGTC...</string>
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>false</bold>
                      <italic>false</italic>
                     </font>
@@ -3473,7 +3473,7 @@ vector=GGTC...</string>
                    </property>
                    <property name="font">
                     <font>
-                     <family>Segoe UI Variable Text</family>
+                     <family>IBM Plex Sans</family>
                      <bold>false</bold>
                      <italic>false</italic>
                     </font>
@@ -3489,7 +3489,7 @@ vector=GGTC...</string>
                  </property>
                  <property name="font">
                   <font>
-                   <family>Segoe UI Variable Text</family>
+                   <family>IBM Plex Sans</family>
                    <bold>false</bold>
                    <italic>false</italic>
                   </font>

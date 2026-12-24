@@ -52,6 +52,12 @@ class ResearchHubPanel(QWidget, JobMixin):
             grid.addWidget(btn, i//4, i%4)
         root.addWidget(shortcuts)
         self.tabs=ScrollTabWidget()
+        # The project's own sequences, analysis history and files. Off
+        # Overview at MM's request; this page's subject is the project's work,
+        # so it belongs here. The shell built it, so the tables it fills are
+        # the ones shown: this reparents that one widget, it does not copy it.
+        if getattr(self.shell, "project_record", None) is not None:
+            self.tabs.addTab(self.shell.project_record, "This project")
         self.tabs.addTab(self._digital_twin(),"Digital Twin Cell")
         self.tabs.addTab(self._universal(),"Universal search")
         self.tabs.addTab(self._cross_dataset_explorer(),"Cross-dataset explorer")

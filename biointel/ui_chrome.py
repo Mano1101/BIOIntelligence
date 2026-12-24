@@ -7288,6 +7288,7 @@ def shadow(widget, blur=28, dy=6, alpha=60, color=(20, 70, 130)):
 # this module and the other one -- 8,880 characters, 96.4% identical --
 # and had already drifted apart: only one copy could draw a cell.
 from .ui_icons import Icon, draw_icon          # noqa: E402,F401
+from . import ui_blueprint                     # noqa: E402
 
 
 _QT_WEIGHT_CSS = {QFont.Normal: 400, QFont.Medium: 500, QFont.DemiBold: 600,
@@ -7354,15 +7355,16 @@ class PillButton(QWidget):
 class Header(QWidget):
     """The branded bar.
 
-    Two heights. The dashboard gets the full 88px with the helix artwork; every
-    working page gets a 44px strip, because on a working page the vertical
-    space belongs to the results. A technique that pushed half its output below
-    the fold to make room for decoration had its priorities the wrong way
-    round.
+    One height, 54px, on every page, as the confirmed Workspace design has
+    it. It used to be 88px on the dashboard with a photographic helix across
+    it and 44px elsewhere, so the application changed shape as you moved
+    through it and the front page spent a sixth of the window on a picture
+    that said nothing. The band is flat navy now; what it carries is the
+    name, what is in the catalogue, and the search.
     """
 
-    TALL = 88
-    SHORT = 44
+    TALL = 54
+    SHORT = 54
 
     def __init__(self, version="", parent=None):
         super().__init__(parent)
@@ -7376,33 +7378,42 @@ class Header(QWidget):
         logo = QLabel()
         logo_pixmap = pix("logo")
         if logo_pixmap is not None:
+            # Scaled to the band. It was drawn at its own size, which was
+            # taller than the band once the band came down to 54px, so it
+            # spilled over the wordmark and sat on top of it.
+            side = self.TALL - 16
+            logo_pixmap = logo_pixmap.scaled(side, side, Qt.KeepAspectRatio,
+                                             Qt.SmoothTransformation)
             logo.setPixmap(logo_pixmap)
             logo.setFixedSize(logo_pixmap.size())
         logo.setStyleSheet("background:transparent;")
         lay.addWidget(logo, 0, Qt.AlignVCenter)
-        lay.addSpacing(6)
+        lay.addSpacing(9)
 
         txt = QVBoxLayout()
-        txt.setSpacing(4)
-        txt.setContentsMargins(0, 12, 0, 16)
+        txt.setSpacing(0)
+        txt.setContentsMargins(0, 0, 0, 0)
         title = QLabel()
         title.setTextFormat(Qt.RichText)
-        title.setFont(font(27, QFont.Bold))
-        title.setStyleSheet("background:transparent; font-size:27px; font-weight:700;")
+        title.setFont(font(15, QFont.DemiBold))
+        title.setStyleSheet("background:transparent; font-size:15px; font-weight:600;")
         title.setText(
             '<span style="color:#00e8f0;">BIO</span>'
             '<span style="color:#ffffff;">INTELLIGENCE</span>'
-            '<sup style="color:#ffffff; font-size:15px;">&reg;</sup>'
+            '<sup style="color:#9fc4ee; font-size:8px;">&reg;</sup>'
         )
         subtitle = "RESEARCH OS  •  COMPUTATIONAL BIOLOGY WORKSPACE"
         if version:
             subtitle += f"  •  {version}"
-        sub = label(subtitle, 13, QFont.Medium, "#e6f2ff")
+        sub = label(subtitle, 11, QFont.Normal, "#bcd3ee")
+        # One line, as the confirmed design has it. Stacked, the two lines
+        # came to more than the band is tall and the second was cut in half.
         txt.addWidget(title)
-        txt.addWidget(sub)
         self._title, self._subtitle, self._text_block = title, sub, txt
         self._logo = logo
         lay.addLayout(txt)
+        lay.addSpacing(14)
+        lay.addWidget(sub, 0, Qt.AlignVCenter)
         lay.addStretch(1)
 
         # One example button for the whole application. Every page has an
@@ -7468,26 +7479,14 @@ class Header(QWidget):
         p = QPainter(self)
         p.setRenderHint(QPainter.SmoothPixmapTransform)
         r = self.rect()
-        g = QLinearGradient(0, 0, r.width(), 0)
-        g.setColorAt(0.0, QColor("#011c4a"))
-        g.setColorAt(0.35, QColor("#00285f"))
-        g.setColorAt(0.75, QColor("#003179"))
-        g.setColorAt(1.0, QColor("#002053"))
-        p.fillRect(r, g)
+        p.fillRect(r, QColor("#0d2a4d"))     # the design's chrome colour
         # subtle vertical darkening at the bottom
         g2 = QLinearGradient(0, 0, 0, r.height())
         g2.setColorAt(0, QColor(0, 0, 0, 0))
         g2.setColorAt(1, QColor(0, 10, 40, 60))
         p.fillRect(r, g2)
-        # The helix belongs to the dashboard only. On a working page it is
-        # decoration competing with the results for the same pixels.
-        if self.compact:
-            return
-        hx = pix("header_helix")
-        scale = r.height() / hx.height()
-        tw = hx.width() * scale
-        x0 = max(500.0, r.width() * 0.311)
-        p.drawPixmap(QRectF(x0, 0, tw, r.height()), hx, QRectF(hx.rect()))
+        # No artwork. The helix photograph that used to run across this band
+        # carried no information and is not in the confirmed design.
 
 
 # --------------------------------------------------------------------------
@@ -7869,7 +7868,14 @@ class CategoryCard(QWidget):
         head.addWidget(Icon(icon, 24, "#0d1a33", 1.9))
         head.addWidget(label(title, 18, QFont.Bold, "#0a1230"))
         head.addStretch(1)
-        head.addWidget(label(count, 12, QFont.DemiBold, "#0a1230"))
+        # The count is computed from the catalogue every time this is drawn,
+        # so it must not be stored in or applied from the .ui file: a stored
+        # one goes stale the moment a module is added, and the blueprint's
+        # text would then win over the real number. It did: a group with seven
+        # modules was showing "06 MODULES" from a .ui written when it had six.
+        count_label = label(count, 12, QFont.DemiBold, "#0a1230")
+        count_label.setProperty(ui_blueprint.RUNTIME_TEXT, True)
+        head.addWidget(count_label)
         head.addSpacing(4)
         head.addWidget(Icon("chevron", 12, "#0a1230", 2.0))
         lay.addLayout(head)
@@ -8019,16 +8025,12 @@ class Content(QWidget):
             grid.setColumnStretch(col, 1)
         bl.addLayout(grid)
 
-        # The project's own contents, under the cards. This came off the Home
-        # page, which was the previous interface's front page and a second
-        # front page for the same application. The counters at the top say
-        # how many sequences and analyses there are; this says which. It also
-        # fills the space the stretch below used to leave empty, which was
-        # about two fifths of the window.
-        from .mod_project_record import ProjectRecord
-        self.project_record = ProjectRecord(parent)
-        bl.addSpacing(16)
-        bl.addWidget(self.project_record)
+        # The project's own contents (sequences, history, files) are NOT here.
+        # They sat on the retired Home page, were put here when it went, and
+        # MM asked for them off this page: Overview says how much there is,
+        # the record says which, and the record's subject is the project, not
+        # the module catalogue. It is built by the shell and shown in Research
+        # Hub's first tab.
         bl.addStretch(1)
 
         scroll = QScrollArea()
