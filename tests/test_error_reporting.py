@@ -68,7 +68,7 @@ RAW = re.compile(r"QMessageBox\.(?:warning|critical|information)\([^;\n]*?\bstr\
 
 @pytest.mark.parametrize("path", sorted(PACKAGE.glob("mod_*.py")), ids=lambda p: p.stem)
 def test_no_panel_shows_a_raw_exception_as_its_whole_message(path):
-    offenders = [f"{path.name}:{n}" for n, line in enumerate(path.read_text().splitlines(), 1)
+    offenders = [f"{path.name}:{n}" for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1)
                  if RAW.search(line)]
     assert not offenders, (
         "these pass a raw exception straight to the user; use explain_error(): "
@@ -106,7 +106,7 @@ def test_a_missing_feature_names_every_package_and_the_install_line():
 
 def test_mzml_import_checks_psims_as_well_as_pyteomics():
     """pyteomics imports fine without psims, then refuses to parse mzML."""
-    source = (PACKAGE / "mod_discovery.py").read_text()
+    source = (PACKAGE / "mod_discovery.py").read_text(encoding="utf-8")
     gate = re.search(r"optional_dependency_message\(([^)]*)\)", source)
     assert gate, "the mzML button no longer checks its dependencies"
     assert "pyteomics" in gate.group(1) and "psims" in gate.group(1), (
@@ -121,7 +121,7 @@ def test_requirements_record_psims():
     # is not quietly broken.
     root = PACKAGE.parent
     text = "\n".join(
-        (root / name).read_text()
+        (root / name).read_text(encoding="utf-8")
         for name in ("requirements.txt", "requirements-optional.txt")
         if (root / name).exists())
     assert "psims" in text, "psims is needed to parse mzML but is not recorded"

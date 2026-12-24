@@ -44,7 +44,7 @@ def test_claiming_the_identity_never_raises_off_windows():
 
 def test_identity_is_claimed_before_any_window_exists():
     """Windows ignores the ID once a window has been shown."""
-    source = pathlib.Path(shell.__file__).read_text()
+    source = pathlib.Path(shell.__file__).read_text(encoding="utf-8")
     body = source.split("\ndef main():", 1)[1]
     claim = body.index("claim_windows_taskbar_identity()")
     assert claim < body.index("QApplication(sys.argv)"), \
@@ -68,6 +68,6 @@ def test_installer_records_the_same_id():
     if not INSTALLER.is_file():
         import pytest
         pytest.skip("installer script is not in this checkout")
-    found = re.search(r'!define APPUSERMODELID\s+"([^"]+)"', INSTALLER.read_text())
+    found = re.search(r'!define APPUSERMODELID\s+"([^"]+)"', INSTALLER.read_text(encoding="utf-8"))
     assert found, "the installer does not record an AppUserModelID"
     assert found.group(1) == APP_USER_MODEL_ID

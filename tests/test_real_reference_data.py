@@ -37,7 +37,7 @@ def annotated_sse(path):
     HELIX class lives in columns 39-40: 1 is a right-handed α helix, 5 is 3-10.
     """
     alpha, helix_310, strand = set(), set(), set()
-    for line in path.read_text().splitlines():
+    for line in path.read_text(encoding="utf-8").splitlines():
         if line.startswith("HELIX"):
             target = helix_310 if line[38:40].strip() == "5" else alpha
             target.update(range(int(line[21:25]), int(line[33:37]) + 1))
@@ -70,14 +70,14 @@ def test_isoelectric_point_is_near_the_reported_value(ubiquitin_sequence):
 
 def test_alpha_helix_agrees_with_the_depositors_annotation():
     alpha, _, _ = annotated_sse(UBQ)
-    called = {r["res_id"] for r in cst.secondary_structure(UBQ.read_text())
+    called = {r["res_id"] for r in cst.secondary_structure(UBQ.read_text(encoding="utf-8"))
               if r["sse"] == "helix"}
     assert len(called & alpha) / len(alpha) >= 0.85
 
 
 def test_beta_sheet_agrees_with_the_depositors_annotation():
     _, _, strand = annotated_sse(UBQ)
-    called = {r["res_id"] for r in cst.secondary_structure(UBQ.read_text())
+    called = {r["res_id"] for r in cst.secondary_structure(UBQ.read_text(encoding="utf-8"))
               if r["sse"] == "sheet"}
     assert len(called & strand) / len(strand) >= 0.70
 
@@ -86,19 +86,19 @@ def test_the_310_helix_is_left_as_coil_rather_than_called_alpha():
     """P-SEA does not assign 3-10; guessing would be worse than leaving it."""
     _, helix_310, _ = annotated_sse(UBQ)
     assert helix_310, "1UBQ should annotate a 3-10 helix at 56-59"
-    called = {r["res_id"] for r in cst.secondary_structure(UBQ.read_text())
+    called = {r["res_id"] for r in cst.secondary_structure(UBQ.read_text(encoding="utf-8"))
               if r["sse"] == "helix"}
     assert not (called & helix_310)
 
 
 def test_total_sasa_is_in_the_published_range():
-    total = sum(r["sasa"] for r in cst.solvent_accessibility(UBQ.read_text()))
+    total = sum(r["sasa"] for r in cst.solvent_accessibility(UBQ.read_text(encoding="utf-8")))
     assert 4000 < total < 6000
 
 
 def test_superposing_a_structure_on_itself_is_zero():
     """Zero to numerical precision: the fit runs an SVD in floating point."""
-    sup = cst.superimpose(UBQ.read_text(), UBQ.read_text())
+    sup = cst.superimpose(UBQ.read_text(encoding="utf-8"), UBQ.read_text(encoding="utf-8"))
     assert sup.rmsd < 1e-4
     assert sup.n_aligned == 76
 
@@ -106,14 +106,14 @@ def test_superposing_a_structure_on_itself_is_zero():
 # --------------------------------------------- 1A8O, an all-helical fold
 def test_helix_agrees_with_the_annotation_for_an_all_helical_domain():
     alpha, _, _ = annotated_sse(A8O)
-    called = {r["res_id"] for r in cst.secondary_structure(A8O.read_text())
+    called = {r["res_id"] for r in cst.secondary_structure(A8O.read_text(encoding="utf-8"))
               if r["sse"] == "helix"}
     assert len(called & alpha) / len(alpha) >= 0.80
 
 
 def test_no_sheet_is_invented_where_none_is_annotated():
     _, _, strand = annotated_sse(A8O)
-    called = {r["res_id"] for r in cst.secondary_structure(A8O.read_text())
+    called = {r["res_id"] for r in cst.secondary_structure(A8O.read_text(encoding="utf-8"))
               if r["sse"] == "sheet"}
     assert not strand and not called
 

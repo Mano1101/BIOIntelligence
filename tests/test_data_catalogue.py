@@ -163,7 +163,7 @@ def test_a_skipped_file_is_not_counted_against_the_disk(tmp_path):
 
 
 def test_a_corrupt_manifest_is_treated_as_empty(tmp_path):
-    (tmp_path / cat.MANIFEST_NAME).write_text("{not json")
+    (tmp_path / cat.MANIFEST_NAME).write_text("{not json", encoding="utf-8")
     assert cat.read_manifest(str(tmp_path)) == {}
 
 

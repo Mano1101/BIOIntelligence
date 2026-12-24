@@ -21,7 +21,7 @@ def test_fastq_pair_discovery_and_sample_sheet(tmp_path):
 
 
 def test_fastq_discovery_reports_unmatched(tmp_path):
-    (tmp_path / 'weird.fastq').write_text('@r\nA\n+\n!\n')
+    (tmp_path / 'weird.fastq').write_text('@r\nA\n+\n!\n', encoding="utf-8")
     with pytest.raises(ValueError, match='No usable FASTQ'):
         rnaseq.discover_fastq_pairs(str(tmp_path))
 

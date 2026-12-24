@@ -251,6 +251,7 @@ class ProteinPanel(QWidget):
         """
         box = QGroupBox("Cross-check with Google DeepMind's own script (optional)")
         form = QFormLayout(box)
+        form.setRowWrapPolicy(QFormLayout.WrapLongRows)
         checkout_row = QHBoxLayout()
         self.wm_checkout = QLineEdit()
         self.wm_checkout.setPlaceholderText(

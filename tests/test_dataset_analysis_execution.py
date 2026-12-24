@@ -6,14 +6,14 @@ from biointel import core_batch_images as bi
 
 def test_import_nfcore_integer_counts(tmp_path):
     p=tmp_path/'gene_counts.tsv'
-    p.write_text('Geneid\tChr\tStart\tEnd\tStrand\tLength\ts1\ts2\nG1\t1\t1\t9\t+\t9\t10\t12\nG2\t1\t10\t20\t-\t11\t4\t5\n')
+    p.write_text('Geneid\tChr\tStart\tEnd\tStrand\tLength\ts1\ts2\nG1\t1\t1\t9\t+\t9\t10\t12\nG2\t1\t10\t20\t-\t11\t4\t5\n', encoding="utf-8")
     df=rn.import_nfcore_counts(str(p))
     assert list(df.columns)==['Gene','s1','s2']
     assert df.shape==(2,3)
 
 
 def test_import_rejects_tpm_as_counts(tmp_path):
-    p=tmp_path/'counts.csv'; p.write_text('Gene,s1,s2\nG1,1.5,2.1\n')
+    p=tmp_path/'counts.csv'; p.write_text('Gene,s1,s2\nG1,1.5,2.1\n', encoding="utf-8")
     with pytest.raises(ValueError, match='non-integer'):
         rn.import_nfcore_counts(str(p))
 

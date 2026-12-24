@@ -10,8 +10,8 @@ class DockingCoreTests(unittest.TestCase):
         self.rec = Path(self.tmp.name) / "receptor.pdbqt"
         self.lig = Path(self.tmp.name) / "ligand.pdbqt"
         atom = "ATOM      1  C   ALA A   1      10.000  11.000  12.000  1.00  0.00     0.000 C\n"
-        self.rec.write_text(atom + "ENDROOT\n")
-        self.lig.write_text("ROOT\n" + atom + "ENDROOT\nTORSDOF 0\n")
+        self.rec.write_text(atom + "ENDROOT\n", encoding="utf-8")
+        self.lig.write_text("ROOT\n" + atom + "ENDROOT\nTORSDOF 0\n", encoding="utf-8")
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -24,7 +24,7 @@ class DockingCoreTests(unittest.TestCase):
 
     def test_empty_pdbqt_rejected(self):
         p = Path(self.tmp.name) / "empty.pdbqt"
-        p.write_text("REMARK empty\n")
+        p.write_text("REMARK empty\n", encoding="utf-8")
         with self.assertRaises(ValueError):
             d.inspect_pdbqt(str(p))
 

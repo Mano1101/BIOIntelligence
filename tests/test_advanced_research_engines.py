@@ -75,7 +75,7 @@ def test_gene_single_input_no_enrichment_p_value(tmp_path, monkeypatch):
 def test_export_json(tmp_path):
     from biointel.core_reaction_discovery import export_json
     p=export_json({"ok":True},str(tmp_path/"x.json"))
-    assert json.loads(Path(p).read_text())=={"ok":True}
+    assert json.loads(Path(p).read_text(encoding="utf-8"))=={"ok":True}
 
 
 def test_source_catalog_has_licence_and_api_for_every_record():

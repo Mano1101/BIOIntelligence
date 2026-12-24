@@ -111,7 +111,7 @@ def planted_bam(tmp_path):
     """A 100 bp reference and 20 identical reads carrying A>G at position 21."""
     pysam = pytest.importorskip("pysam")
     ref = tmp_path / "ref.fa"
-    ref.write_text(">chr1\n" + "ACGT" * 25 + "\n")
+    ref.write_text(">chr1\n" + "ACGT" * 25 + "\n", encoding="utf-8")
     pysam.faidx(str(ref))
     alt = list("ACGT" * 25)
     alt[20] = "G"                                   # 1-based position 21
@@ -120,7 +120,7 @@ def planted_bam(tmp_path):
         f"r{i}\t0\tchr1\t1\t60\t100M\t*\t0\t0\t{''.join(alt)}\t{'I' * 100}"
         for i in range(20))
     sam = tmp_path / "r.sam"
-    sam.write_text(header + reads + "\n")
+    sam.write_text(header + reads + "\n", encoding="utf-8")
     bam = tmp_path / "r.bam"
     pysam.view("-b", "-o", str(bam), str(sam), catch_stdout=False)
     pysam.index(str(bam))
@@ -165,7 +165,7 @@ def test_variant_caller_rejects_a_mismatched_reference(planted_bam, tmp_path):
     import pysam
     bam, _ = planted_bam
     other = tmp_path / "other.fa"
-    other.write_text(">chrX\n" + "ACGT" * 25 + "\n")
+    other.write_text(">chrX\n" + "ACGT" * 25 + "\n", encoding="utf-8")
     pysam.faidx(str(other))
     with pytest.raises(ValueError, match="no sequence for BAM contig"):
         core_varcall.call_variants_from_bam(bam, str(other), str(tmp_path / "o.vcf"))

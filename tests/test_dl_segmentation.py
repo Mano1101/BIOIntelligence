@@ -10,7 +10,7 @@ def test_list_images_and_stable_dedup(tmp_path):
 
 
 def test_list_images_rejects_unsupported(tmp_path):
-    p = tmp_path / "x.txt"; p.write_text("x")
+    p = tmp_path / "x.txt"; p.write_text("x", encoding="utf-8")
     with pytest.raises(ValueError): d.list_images([str(p)])
 
 

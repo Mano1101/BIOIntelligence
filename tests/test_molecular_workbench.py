@@ -40,6 +40,6 @@ def test_gel_and_experiment_planner():
 def test_mechanism_path_and_manifest(tmp_path):
     r=mw.mechanism_path([{"source":"A","target":"B"},{"source":"B","target":"C"}],"A","C")
     assert r["paths"][0]["nodes"]==["A","B","C"]
-    f=tmp_path/"input.txt"; f.write_text("abc")
+    f=tmp_path/"input.txt"; f.write_text("abc", encoding="utf-8")
     manifest=mw.reproducibility_manifest({"threshold":0.5},[str(f)],{"python":"3.x"})
     assert len(manifest["input_files"][0]["sha256"])==64

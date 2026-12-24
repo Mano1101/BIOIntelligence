@@ -85,7 +85,7 @@ END
 @pytest.fixture
 def synthetic_structure(tmp_path):
     path = tmp_path / "synthetic.pdb"
-    path.write_text(SYNTHETIC_PDB)
+    path.write_text(SYNTHETIC_PDB, encoding="utf-8")
     return path
 
 
@@ -146,14 +146,14 @@ def test_copy_number_screen_reports_windows_over_a_small_bam(tmp_path):
     """Uniform coverage over one contig: no window should look amplified."""
     pysam = pytest.importorskip("pysam")
     ref = tmp_path / "ref.fa"
-    ref.write_text(">chr1\n" + "ACGT" * 500 + "\n")
+    ref.write_text(">chr1\n" + "ACGT" * 500 + "\n", encoding="utf-8")
     pysam.faidx(str(ref))
     header = "@HD\tVN:1.6\tSO:coordinate\n@SQ\tSN:chr1\tLN:2000\n"
     reads = "\n".join(
         f"r{i}\t0\tchr1\t{1 + i * 20}\t60\t100M\t*\t0\t0\t{'A' * 100}\t{'I' * 100}"
         for i in range(90))
     sam = tmp_path / "r.sam"
-    sam.write_text(header + reads + "\n")
+    sam.write_text(header + reads + "\n", encoding="utf-8")
     bam = tmp_path / "r.bam"
     pysam.view("-b", "-o", str(bam), str(sam), catch_stdout=False)
     pysam.index(str(bam))

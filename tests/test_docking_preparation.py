@@ -58,7 +58,7 @@ def receptor(tmp_path_factory):
                            5.0 + i, 9.0, 9.0, record="HETATM", element="O"))
         serial += 1
     lines.append("END\n")
-    path.write_text("".join(lines))
+    path.write_text("".join(lines), encoding="utf-8")
     return str(path)
 
 
@@ -148,7 +148,7 @@ def test_blind_docking_says_it_is_less_reliable(receptor):
 def test_a_protein_too_large_for_vina_is_flagged(tmp_path):
     path = tmp_path / "big.pdb"
     path.write_text(_atom(1, "CA", "ALA", "A", 1, 0, 0, 0)
-                    + _atom(2, "CA", "ALA", "A", 2, 200, 0, 0) + "END\n")
+                    + _atom(2, "CA", "ALA", "A", 2, 200, 0, 0) + "END\n", encoding="utf-8")
     box = dock.box_whole_protein(str(path))
     assert box["fits_vina_limit"] is False
     assert "126" in box["limitations"]
@@ -166,7 +166,7 @@ def test_every_box_passes_vinas_own_validation(receptor, placer, args):
 def test_a_single_atom_does_not_give_a_box_with_no_depth(tmp_path):
     """Vina rejects a zero dimension; a degenerate selection must still work."""
     path = tmp_path / "one.pdb"
-    path.write_text(_atom(1, "C1", "LIG", "A", 1, 1, 2, 3, record="HETATM") + "END\n")
+    path.write_text(_atom(1, "C1", "LIG", "A", 1, 1, 2, 3, record="HETATM") + "END\n", encoding="utf-8")
     box = dock.box_from_ligand(str(path), "LIG", padding=3.0)
     assert all(s > 0 for s in box["size"])
     dock.validate_box(box["centre"], box["size"])
@@ -235,7 +235,7 @@ ENDMDL
 @pytest.fixture
 def poses(tmp_path):
     path = tmp_path / "out.pdbqt"
-    path.write_text(VINA_OUT)
+    path.write_text(VINA_OUT, encoding="utf-8")
     return dock.read_poses(str(path))
 
 
@@ -248,7 +248,7 @@ def test_every_pose_is_read_with_its_score(poses):
 
 def test_a_file_that_is_not_vina_output_is_refused(tmp_path):
     path = tmp_path / "nope.pdbqt"
-    path.write_text("ATOM      1  C   UNL     1      0.0  0.0  0.0\n")
+    path.write_text("ATOM      1  C   UNL     1      0.0  0.0  0.0\n", encoding="utf-8")
     with pytest.raises(ValueError, match="MODEL"):
         dock.read_poses(str(path))
 
@@ -313,7 +313,7 @@ def test_two_poses_within_noise_are_called_alternatives(poses):
 def test_a_clear_winner_is_not_hedged(tmp_path):
     clear = VINA_OUT.replace("-8.9", "-5.1").replace("-7.2", "-4.0")
     path = tmp_path / "clear.pdbqt"
-    path.write_text(clear)
+    path.write_text(clear, encoding="utf-8")
     notes = " ".join(dock.interpret_scores(dock.read_poses(str(path)))["notes"])
     assert "cannot meaningfully separate" not in notes
 
@@ -372,9 +372,9 @@ def test_box_to_command_to_poses_to_contacts(receptor, tmp_path):
     """The route a user takes: find the site, place the box, build the run."""
     box = dock.box_from_ligand(receptor, "LIG", padding=5.0)
     out = tmp_path / "out.pdbqt"
-    out.write_text(VINA_OUT)
+    out.write_text(VINA_OUT, encoding="utf-8")
     ligand = tmp_path / "lig.pdbqt"
-    ligand.write_text("ROOT\nATOM      1  C   UNL     1      0.0  0.0  0.0\nENDROOT\n")
+    ligand.write_text("ROOT\nATOM      1  C   UNL     1      0.0  0.0  0.0\nENDROOT\n", encoding="utf-8")
     command = dock.build_vina_command("vina", receptor, str(ligand), str(out),
                                       box["centre"], box["size"])
     assert "--center_x" in command and str(box["centre"][0]) in command

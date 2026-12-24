@@ -25,20 +25,20 @@ def test_virtual_cell_rejects_bad_inputs():
     with pytest.raises(ValueError): simulate_virtual_cell(-1)
 
 def test_csv_import(tmp_path):
-    p=tmp_path/'data.csv';p.write_text('time,readout,value,replicate\n0,p65,1,R1\n')
+    p=tmp_path/'data.csv';p.write_text('time,readout,value,replicate\n0,p65,1,R1\n', encoding="utf-8")
     assert import_timecourse_csv(str(p))['row_count']==1
 
 def test_csv_missing_columns(tmp_path):
-    p=tmp_path/'bad.csv';p.write_text('time,value\n0,1\n')
+    p=tmp_path/'bad.csv';p.write_text('time,value\n0,1\n', encoding="utf-8")
     with pytest.raises(ValueError): import_timecourse_csv(str(p))
 
 def test_structure_inspection(tmp_path):
-    p=tmp_path/'x.pdb';p.write_text('ATOM      1  CA  ALA A   1      10.000  11.000  12.000  1.00 20.00           C\n')
+    p=tmp_path/'x.pdb';p.write_text('ATOM      1  CA  ALA A   1      10.000  11.000  12.000  1.00 20.00           C\n', encoding="utf-8")
     assert inspect_structure(str(p))['atom_records']==1
 
 def test_3d_html_generated(tmp_path):
     p=tmp_path/'cell.html';render_virtual_cell_3d(str(p),'A549')
-    assert 'Three.js' in p.read_text()
+    assert 'Three.js' in p.read_text(encoding="utf-8")
 
 def test_calibration_with_replicate_holdout():
     from biointel.core_virtual_cell import calibrate_virtual_cell

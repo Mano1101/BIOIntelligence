@@ -94,6 +94,7 @@ class GeneToPathwayTab(QWidget, JobMixin):
 
         box = QGroupBox("Look up a gene")
         form = QFormLayout(box)
+        form.setRowWrapPolicy(QFormLayout.WrapLongRows)
         self.gene = QLineEdit()
         self.gene.setPlaceholderText("TP53, or 7157, or P04637")
         self.gene.setToolTip(
@@ -863,6 +864,7 @@ class DatabaseManagerDialog(QDialog, JobMixin):
         lay.addWidget(intro)
 
         form = QFormLayout()
+        form.setRowWrapPolicy(QFormLayout.WrapLongRows)
         self.folder_label = QLineEdit(self.folder)
         self.folder_label.setReadOnly(True)
         pick = QPushButton("Change...")

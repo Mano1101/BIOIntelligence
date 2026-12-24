@@ -47,7 +47,7 @@ def test_load_retains_replicate_rows_and_conditions(tmp_path):
 
 def test_load_requires_schema(tmp_path):
     p = tmp_path / "bad.csv"
-    p.write_text("time,species,value\n0,A,1\n")
+    p.write_text("time,species,value\n0,A,1\n", encoding="utf-8")
     with pytest.raises(ValueError, match="condition"):
         pv.load_perturbation_observations(str(p))
 

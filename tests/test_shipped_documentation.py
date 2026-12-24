@@ -105,7 +105,7 @@ def test_start_here_uses_windows_line_endings():
 def test_the_installer_does_not_open_the_notes_uninvited():
     """It was ticked by default, so a text file opened over the application
     every time anyone installed it."""
-    text = NSI.read_text()
+    text = NSI.read_text(encoding="utf-8")
     assert "MUI_FINISHPAGE_SHOWREADME" in text, "the finish page no longer offers the notes"
     assert "MUI_FINISHPAGE_SHOWREADME_NOTCHECKED" in text, (
         "the notes checkbox is ticked by default again; it must be offered, "
@@ -114,7 +114,7 @@ def test_the_installer_does_not_open_the_notes_uninvited():
 
 @pytest.mark.skipif(not NSI.is_file(), reason="the installer script is not in this checkout")
 def test_the_file_the_installer_offers_is_actually_installed():
-    found = re.search(r'MUI_FINISHPAGE_SHOWREADME\s+"\$INSTDIR\\\\?([^"]+)"', NSI.read_text())
+    found = re.search(r'MUI_FINISHPAGE_SHOWREADME\s+"\$INSTDIR\\\\?([^"]+)"', NSI.read_text(encoding="utf-8"))
     assert found, "the finish page names no readme file"
     assert (ROOT / found.group(1)).is_file(), \
         f"the installer offers {found.group(1)}, which is not in the payload"

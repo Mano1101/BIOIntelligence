@@ -90,7 +90,7 @@ def test_friedman_requires_three_times():
 
 def test_load_rejects_missing_biological_replicate(tmp_path):
     p = tmp_path / "bad.csv"
-    p.write_text("group,time,species,value\nA,0,X,1\n")
+    p.write_text("group,time,species,value\nA,0,X,1\n", encoding="utf-8")
     with pytest.raises(ValueError, match="biological_replicate"):
         rs.load_replicate_dataset(str(p))
 

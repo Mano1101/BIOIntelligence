@@ -14,7 +14,7 @@ def test_nearest_neighbor_tm_and_dimer():
 def test_local_reference_specificity(tmp_path):
     f="ACGTCAGTACGATCGTACGA"; r="TTGACCGATGCTAGCTACGT"
     insert="GGG"+f+"A"*80+r.translate(str.maketrans("ACGT","TGCA"))[::-1]+"CCC"
-    fa=tmp_path/"ref.fa"; fa.write_text(">chr1\n"+insert+"\n")
+    fa=tmp_path/"ref.fa"; fa.write_text(">chr1\n"+insert+"\n", encoding="utf-8")
     out=a.local_primer_specificity(f,r,fa)
     assert out["hit_count"]==1
     assert out["amplicon_hits"][0]["amplicon_bp"]==len(f)+80+len(r)
@@ -60,6 +60,6 @@ def test_rtqpcr_efficiency_corrected():
 
 def test_qpcr_fluorescence_csv(tmp_path):
     path=tmp_path/"curve.csv"
-    path.write_text("cycle,fluorescence\n"+"\n".join(f"{i},{100 if i<10 else 100+(i-9)**2*5}" for i in range(1,21)))
+    path.write_text("cycle,fluorescence\n"+"\n".join(f"{i},{100 if i<10 else 100+(i-9)**2*5}" for i in range(1,21)), encoding="utf-8")
     out=a.qpcr_fluorescence_from_csv(path,baseline_cycles=8,threshold=100)
     assert out["estimated_ct"] is not None

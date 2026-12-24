@@ -11,16 +11,16 @@ class PeptideSearchTests(unittest.TestCase):
     def test_parse_fasta_and_reject_duplicate_ids(self):
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "in.fa"
-            p.write_text(">P1 protein one\nMKWVTFISLL\n>P2\nACDEFGHIK\n")
+            p.write_text(">P1 protein one\nMKWVTFISLL\n>P2\nACDEFGHIK\n", encoding="utf-8")
             self.assertEqual(len(cs.parse_fasta(str(p))), 2)
-            p.write_text(">P1 first\nAAAA\n>P1 second\nCCCC\n")
+            p.write_text(">P1 first\nAAAA\n>P1 second\nCCCC\n", encoding="utf-8")
             with self.assertRaises(ValueError):
                 cs.parse_fasta(str(p))
 
     def test_target_decoy_database(self):
         with tempfile.TemporaryDirectory() as td:
             src, out = Path(td) / "target.fa", Path(td) / "td.fa"
-            src.write_text(">P1 protein\nMKWVTFISLLK\n>P2\nACDEFGHIKR\n")
+            src.write_text(">P1 protein\nMKWVTFISLLK\n>P2\nACDEFGHIKR\n", encoding="utf-8")
             result = cs.create_target_decoy_fasta(str(src), str(out))
             records = cs.parse_fasta(str(out))
         self.assertEqual(result["total_records"], 4)
@@ -39,9 +39,9 @@ class PeptideSearchTests(unittest.TestCase):
     def test_parameter_template_patch_preserves_other_values(self):
         with tempfile.TemporaryDirectory() as td:
             src, out = Path(td) / "template.params", Path(td) / "out.params"
-            src.write_text("database_name = old.fa\nnum_threads = 2\npeptide_mass_tolerance = 20\n")
+            src.write_text("database_name = old.fa\nnum_threads = 2\npeptide_mass_tolerance = 20\n", encoding="utf-8")
             cs.patch_parameter_file(str(src), str(out), {"database_name": "new.fa", "num_threads": "8"})
-            text = out.read_text()
+            text = out.read_text(encoding="utf-8")
         self.assertIn("database_name = new.fa", text)
         self.assertIn("num_threads = 8", text)
         self.assertIn("peptide_mass_tolerance = 20", text)
@@ -49,9 +49,9 @@ class PeptideSearchTests(unittest.TestCase):
     def test_comet_params_combined_database_mode(self):
         with tempfile.TemporaryDirectory() as td:
             template, out = Path(td) / "comet.params", Path(td) / "out.params"
-            template.write_text("database_name = x\n")
+            template.write_text("database_name = x\n", encoding="utf-8")
             cs.build_comet_params(str(template), str(out), "/tmp/td.fa", 6)
-            text = out.read_text()
+            text = out.read_text(encoding="utf-8")
         self.assertIn("decoy_search = 0", text)
         self.assertIn("output_pepxmlfile = 1", text)
         self.assertIn("output_txtfile = 1", text)
@@ -59,9 +59,9 @@ class PeptideSearchTests(unittest.TestCase):
     def test_msfragger_params_sets_database_threads_and_decoy_tag(self):
         with tempfile.TemporaryDirectory() as td:
             template, out = Path(td) / "fragger.params", Path(td) / "out.params"
-            template.write_text("database_name = old.fa\\nnum_threads = 2\\n")
+            template.write_text("database_name = old.fa\\nnum_threads = 2\\n", encoding="utf-8")
             cs.build_msfragger_params(str(template), str(out), "/tmp/td.fa", 12, "DECOY_")
-            text = out.read_text()
+            text = out.read_text(encoding="utf-8")
         self.assertIn("num_threads = 12", text)
         self.assertIn("decoy_prefix = DECOY_", text)
         self.assertIn("output_format = tsv_pepXML", text)
@@ -70,7 +70,7 @@ class PeptideSearchTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "run.txt"
             p.write_text("CometVersion 2026.03\nscan\tcharge\tplain_peptide\tpeptide\txcorr\te-value\tprotein\n"
-                         "100\t2\tPEPTIDE\tK.PEPTIDE.R\t4.2\t0.0001\tP1\n")
+                         "100\t2\tPEPTIDE\tK.PEPTIDE.R\t4.2\t0.0001\tP1\n", encoding="utf-8")
             df = cs.parse_comet_txt(str(p))
         self.assertEqual(df.iloc[0]["peptide"], "PEPTIDE")
         self.assertEqual(float(df.iloc[0]["score_xcorr"]), 4.2)
@@ -93,7 +93,7 @@ class PeptideSearchTests(unittest.TestCase):
         </msms_pipeline_analysis>"""
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "a.pep.xml"
-            p.write_text(xml)
+            p.write_text(xml, encoding="utf-8")
             df = cs.parse_pepxml(str(p))
         self.assertEqual(df.iloc[0]["peptide"], "PEPTIDE")
         self.assertEqual(df.iloc[0]["score_xcorr"], 3.5)
@@ -127,7 +127,7 @@ class PeptideSearchTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "fragger.tsv"
             p.write_text("Spectrum\tPeptide\tProtein\tHyperscore\tCharge\n"
-                         "run.1.1.2\tPEPTIDE\tP1\t45.2\t2\n")
+                         "run.1.1.2\tPEPTIDE\tP1\t45.2\t2\n", encoding="utf-8")
             df = cs.parse_msfragger_tsv(str(p))
         self.assertEqual(df.iloc[0]["peptide"], "PEPTIDE")
         self.assertEqual(df.iloc[0]["score_hyperscore"], "45.2")

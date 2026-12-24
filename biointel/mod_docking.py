@@ -18,7 +18,7 @@ from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QLabel,
                                QPlainTextEdit,
                                QLineEdit, QPushButton, QTextBrowser, QGroupBox,
-                               QFormLayout, QComboBox, QDoubleSpinBox, QSpinBox,
+                               QFormLayout, QGridLayout, QComboBox, QDoubleSpinBox, QSpinBox,
                                QFileDialog, QMessageBox, QTableWidget,
                                QTableWidgetItem, QHeaderView, QCheckBox,
                                QProgressBar)
@@ -153,14 +153,30 @@ class DockingPanel(QWidget, JobMixin):
             "never written to disk."))
 
         box = QGroupBox("NVIDIA NIM")
-        form = QFormLayout(box)
-        form.setLabelAlignment(Qt.AlignRight | Qt.AlignVCenter)
+        # A two-column grid, not a QFormLayout. A form draws its label over
+        # its field when the panel is narrower than the longest label plus
+        # the field's minimum width -- which never happened on Linux and did
+        # on Windows, where the default font is wider. The same fault, caught
+        # the same way, as the qPCR pickers on Transcriptomics.
+        form = QGridLayout(box)
+        form.setColumnStretch(1, 1)
+        _row = [0]
+
+        def _add(text, field):
+            label = QLabel(text)
+            label.setWordWrap(True)
+            form.addWidget(label, _row[0], 0, Qt.AlignRight | Qt.AlignVCenter)
+            if isinstance(field, QWidget):
+                form.addWidget(field, _row[0], 1)
+            else:
+                form.addLayout(field, _row[0], 1)
+            _row[0] += 1
 
         self.nim_key = QLineEdit()
         self.nim_key.setEchoMode(QLineEdit.Password)
         self.nim_key.setPlaceholderText(
             "Paste your key, or set NGC_API_KEY before starting")
-        form.addRow("API key", self.nim_key)
+        _add("API key", self.nim_key)
 
         rec_row = QHBoxLayout()
         self.nim_rec = QLineEdit()
@@ -170,16 +186,16 @@ class DockingPanel(QWidget, JobMixin):
             lambda: self._pick_into(self.nim_rec, "Protein (*.pdb)"))
         rec_row.addWidget(self.nim_rec, 1)
         rec_row.addWidget(rec_pick)
-        form.addRow("Receptor", rec_row)
+        _add("Receptor", rec_row)
 
         self.nim_lig = QLineEdit()
         self.nim_lig.setPlaceholderText("SMILES, e.g. CC(=O)OC1=CC=CC=C1C(=O)O")
-        form.addRow("Ligand (SMILES)", self.nim_lig)
+        _add("Ligand (SMILES)", self.nim_lig)
 
         self.nim_poses = QSpinBox()
         self.nim_poses.setRange(1, nim.MAX_POSES)
         self.nim_poses.setValue(10)
-        form.addRow("Poses", self.nim_poses)
+        _add("Poses", self.nim_poses)
 
         lay.addWidget(box)
 
@@ -242,6 +258,7 @@ class DockingPanel(QWidget, JobMixin):
 
         box = QGroupBox("Receptor and ligand")
         form = QFormLayout(box)
+        form.setRowWrapPolicy(QFormLayout.WrapLongRows)
         row = QHBoxLayout()
         self.rec_path = QLineEdit()
         self.rec_path.setPlaceholderText("A PDB file of the protein")
@@ -275,6 +292,7 @@ class DockingPanel(QWidget, JobMixin):
 
         site = QGroupBox("Where to search")
         site_form = QFormLayout(site)
+        site_form.setRowWrapPolicy(QFormLayout.WrapLongRows)
         self.box_cx = QDoubleSpinBox(); self.box_cy = QDoubleSpinBox()
         self.box_cz = QDoubleSpinBox()
         for spin in (self.box_cx, self.box_cy, self.box_cz):
@@ -321,6 +339,7 @@ class DockingPanel(QWidget, JobMixin):
 
         effort = QGroupBox("How hard to look")
         effort_form = QFormLayout(effort)
+        effort_form.setRowWrapPolicy(QFormLayout.WrapLongRows)
         self.n_conformers = QSpinBox()
         self.n_conformers.setRange(1, 200)
         self.n_conformers.setValue(20)
@@ -392,6 +411,7 @@ class DockingPanel(QWidget, JobMixin):
 
         source = QGroupBox("1 · Protein conformation ensemble")
         sf = QFormLayout(source)
+        sf.setRowWrapPolicy(QFormLayout.WrapLongRows)
         folderrow = QHBoxLayout()
         self.ensemble_folder = QLineEdit()
         self.ensemble_folder.setPlaceholderText("Folder containing multiple PDB / PDBQT models")
@@ -409,6 +429,7 @@ class DockingPanel(QWidget, JobMixin):
 
         ligand = QGroupBox("2 · Shared ligand and docking settings")
         lf = QFormLayout(ligand)
+        lf.setRowWrapPolicy(QFormLayout.WrapLongRows)
         ligrow = QHBoxLayout(); self.ensemble_ligand = QLineEdit()
         self.ensemble_ligand.setPlaceholderText("Prepared ligand .pdbqt")
         ligbrowse = QPushButton("Browse")
@@ -532,6 +553,7 @@ class DockingPanel(QWidget, JobMixin):
         intro.setWordWrap(True); intro.setObjectName("hint"); lay.addWidget(intro)
         box = QGroupBox("Functional residue annotations")
         form = QFormLayout(box)
+        form.setRowWrapPolicy(QFormLayout.WrapLongRows)
         self.analysis_active = QLineEdit()
         self.analysis_active.setPlaceholderText("e.g. A:45, A:78, 102")
         self.analysis_allosteric = QLineEdit()
@@ -567,6 +589,7 @@ class DockingPanel(QWidget, JobMixin):
         self.analysis_table.setMinimumHeight(220); lay.addWidget(self.analysis_table, 2)
         md_box = QGroupBox("Molecular dynamics trajectory analysis (optional MDTraj)")
         md_form = QFormLayout(md_box)
+        md_form.setRowWrapPolicy(QFormLayout.WrapLongRows)
         self.md_topology_path = QLineEdit(); self.md_topology_path.setPlaceholderText("Topology: PDB / PSF / GRO")
         top_row = QHBoxLayout(); top_row.addWidget(self.md_topology_path, 1)
         top_pick = QPushButton("Browse"); top_pick.clicked.connect(lambda: self._pick_md_file(self.md_topology_path, "Topology files (*.pdb *.psf *.gro *.prmtop)"))
@@ -868,6 +891,7 @@ class DockingPanel(QWidget, JobMixin):
 
         box = QGroupBox("Ligands")
         form = QFormLayout(box)
+        form.setRowWrapPolicy(QFormLayout.WrapLongRows)
         self.staged_ligands = QPlainTextEdit()
         self.staged_ligands.setPlaceholderText(
             "One ligand per line, as  name = SMILES\n"
@@ -880,6 +904,7 @@ class DockingPanel(QWidget, JobMixin):
 
         settings = QGroupBox("The funnel")
         grid = QFormLayout(settings)
+        grid.setRowWrapPolicy(QFormLayout.WrapLongRows)
         self.staged_fraction = QDoubleSpinBox()
         self.staged_fraction.setRange(0.01, 1.0)
         self.staged_fraction.setSingleStep(0.05)
@@ -1127,6 +1152,7 @@ class DockingPanel(QWidget, JobMixin):
 
         box = QGroupBox("What to profile")
         form = QFormLayout(box)
+        form.setRowWrapPolicy(QFormLayout.WrapLongRows)
         self.chem_source = QComboBox()
         self.chem_source.addItems([
             "The pose selected on the Dock tab",
@@ -1450,6 +1476,7 @@ class DockingPanel(QWidget, JobMixin):
             "that finds a better score, was not at the bottom."))
         box = QGroupBox("Pushes")
         form = QFormLayout(box)
+        form.setRowWrapPolicy(QFormLayout.WrapLongRows)
         self.st_trials = QSpinBox()
         self.st_trials.setRange(5, 500)
         self.st_trials.setValue(60)
@@ -1483,6 +1510,7 @@ class DockingPanel(QWidget, JobMixin):
             "score, not molecular dynamics."))
         box = QGroupBox("Run")
         form = QFormLayout(box)
+        form.setRowWrapPolicy(QFormLayout.WrapLongRows)
         self.mc_steps = QSpinBox()
         self.mc_steps.setRange(100, 2000000)
         self.mc_steps.setSingleStep(1000)
@@ -1551,6 +1579,7 @@ class DockingPanel(QWidget, JobMixin):
 
         box = QGroupBox("Vina")
         form = QFormLayout(box)
+        form.setRowWrapPolicy(QFormLayout.WrapLongRows)
         import shutil
         row = QHBoxLayout()
         self.vina_exe = QLineEdit(shutil.which("vina")

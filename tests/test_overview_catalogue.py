@@ -161,7 +161,7 @@ def test_no_label_contains_a_stray_mnemonic_ampersand(path):
     a typo in the shipped application. A literal ampersand has to be doubled.
     """
     bad = []
-    for line_number, line in enumerate(path.read_text().splitlines(), start=1):
+    for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
         for tab_label, widget_label in LABEL_CALLS.findall(line):
             text = tab_label or widget_label
             if not text:

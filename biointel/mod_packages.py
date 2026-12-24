@@ -181,6 +181,7 @@ class PackagesPanel(QWidget):
 
         presets = QGroupBox("Package")
         form = QFormLayout(presets)
+        form.setRowWrapPolicy(QFormLayout.WrapLongRows)
         self.preset = QComboBox()
         for key, label, about in PRESETS:
             self.preset.addItem(label, key)

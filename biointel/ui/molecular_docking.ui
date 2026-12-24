@@ -1730,7 +1730,7 @@
                    <italic>false</italic>
                   </font>
                  </property>
-                 <layout class="QFormLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.DockingPanel1.ScrollTabWidget1.QScrollArea4.QWidget1.QGroupBox1.QFormLayout1">
+                 <layout class="QGridLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.DockingPanel1.ScrollTabWidget1.QScrollArea4.QWidget1.QGroupBox1.QGridLayout1">
                   <property name="spacing">
                    <number>8</number>
                   </property>
@@ -1792,7 +1792,7 @@
                    </widget>
                   </item>
                   <item>
-                   <layout class="QHBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.DockingPanel1.ScrollTabWidget1.QScrollArea4.QWidget1.QGroupBox1.QFormLayout1.QHBoxLayout1">
+                   <layout class="QHBoxLayout" name="moduleSurface.moduleCard1.moduleScrollArea1.DockingPanel1.ScrollTabWidget1.QScrollArea4.QWidget1.QGroupBox1.QGridLayout1.QHBoxLayout1">
                     <property name="spacing">
                      <number>8</number>
                     </property>

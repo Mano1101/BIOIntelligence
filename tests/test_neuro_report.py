@@ -50,8 +50,8 @@ def test_write_html_and_markdown(tmp_path):
     r=report.build_report(result)
     hp=tmp_path/"report.html"; mp=tmp_path/"report.md"
     report.write_report(str(hp),r); report.write_report(str(mp),r)
-    assert hp.read_text().startswith("<!doctype html>")
-    assert mp.read_text().startswith("# Neuroscience experimental results")
+    assert hp.read_text(encoding="utf-8").startswith("<!doctype html>")
+    assert mp.read_text(encoding="utf-8").startswith("# Neuroscience experimental results")
 
 
 def test_write_report_rejects_unknown_extension(tmp_path):

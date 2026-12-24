@@ -1071,6 +1071,7 @@ class CellViewerPanel(QWidget, JobMixin):
 
         box = QGroupBox("The particle — every field may be left unknown")
         form = QFormLayout(box)
+        form.setRowWrapPolicy(QFormLayout.WrapLongRows)
         self.particle_kind = QComboBox()
         self.particle_kind.addItem("unspecified")
         for kind in particle_route.PARTICLE_KINDS:
@@ -1341,6 +1342,7 @@ class CellViewerPanel(QWidget, JobMixin):
 
         box = QGroupBox("Cell type")
         form = QFormLayout(box)
+        form.setRowWrapPolicy(QFormLayout.WrapLongRows)
         self.ds_category = QComboBox()
         self.ds_category.addItem("every category", "")
         for name in datasets.CATEGORIES:

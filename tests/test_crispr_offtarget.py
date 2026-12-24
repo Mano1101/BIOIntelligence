@@ -116,7 +116,7 @@ def test_a_fasta_file_can_be_searched(tmp_path):
     path = tmp_path / "ref.fasta"
     target = random_dna(2000, 20)
     target = target[:300] + GUIDE + "AGG" + target[323:]
-    path.write_text(f">chrDemo demo contig\n{target}\n")
+    path.write_text(f">chrDemo demo contig\n{target}\n", encoding="utf-8")
     result = off.scan_offtargets(GUIDE, str(path), max_mismatches=0)
     assert result["total_hits"] == 1
     assert result["hits"][0]["sequence_name"] == "chrDemo"

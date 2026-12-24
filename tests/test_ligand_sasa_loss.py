@@ -45,7 +45,7 @@ def _structure_with_ligand(tmp_path, offset_angstrom: float, element: str = "ZN"
            + f"{x:8.3f}{y:8.3f}{z:8.3f}" + "  1.00  0.00" + " " * 10
            + f"{element:>2s}")
     path = tmp_path / f"ubq_lig_{offset_angstrom:g}.pdb"
-    path.write_text("\n".join(atoms + [het]) + "\nEND\n")
+    path.write_text("\n".join(atoms + [het]) + "\nEND\n", encoding="utf-8")
     return path
 
 

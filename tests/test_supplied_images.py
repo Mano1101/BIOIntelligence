@@ -147,7 +147,7 @@ def test_every_item_has_a_picture():
     import json
     from pathlib import Path
     unified = json.loads((Path(__file__).resolve().parents[1] / "biointel" /
-                          "data" / "catalogue_unified.json").read_text())
+                          "data" / "catalogue_unified.json").read_text(encoding="utf-8"))
     methods = unified["methods"]
     expected = (len({m["category"] for m in methods})
                 + len({(m["category"], m["sub"]) for m in methods if m["sub"]})

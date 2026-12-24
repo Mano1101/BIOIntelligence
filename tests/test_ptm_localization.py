@@ -17,9 +17,9 @@ class PTMLocalizationTests(unittest.TestCase):
     def test_philosopher_command(self):
         with tempfile.TemporaryDirectory() as td:
             pep = Path(td) / "in.pep.xml"
-            pep.write_text("<root/>")
+            pep.write_text("<root/>", encoding="utf-8")
             exe = Path(td) / "philosopher"
-            exe.write_text("#!/bin/sh\\n")
+            exe.write_text("#!/bin/sh\\n", encoding="utf-8")
             cmd = ptm.build_philosopher_command(
                 str(exe), str(pep), ["Phosphorylation"], em=2,
                 extra_flags=["--direct"])
@@ -43,7 +43,7 @@ class PTMLocalizationTests(unittest.TestCase):
         </spectrum_query></msms_run_summary></msms_pipeline_analysis>"""
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "localized.pep.xml"
-            p.write_text(xml)
+            p.write_text(xml, encoding="utf-8")
             df = ptm.parse_ptmprophet_pepxml(str(p), 0.75)
         self.assertEqual(len(df), 1)
         self.assertEqual(df.iloc[0]["residue"], "S")
