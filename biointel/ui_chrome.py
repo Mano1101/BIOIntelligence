@@ -7352,19 +7352,21 @@ class PillButton(QWidget):
                    Qt.AlignVCenter | Qt.AlignLeft, self.text)
 
 
+# Reverted to the header as it was. It was cut to a flat 54px strip with
+# no artwork, to match a design artifact I was working from; the helix
+# and the full-size wordmark are MM's branding and were not mine to drop.
 class Header(QWidget):
     """The branded bar.
 
-    One height, 54px, on every page, as the confirmed Workspace design has
-    it. It used to be 88px on the dashboard with a photographic helix across
-    it and 44px elsewhere, so the application changed shape as you moved
-    through it and the front page spent a sixth of the window on a picture
-    that said nothing. The band is flat navy now; what it carries is the
-    name, what is in the catalogue, and the search.
+    Two heights. The dashboard gets the full 88px with the helix artwork; every
+    working page gets a 44px strip, because on a working page the vertical
+    space belongs to the results. A technique that pushed half its output below
+    the fold to make room for decoration had its priorities the wrong way
+    round.
     """
 
-    TALL = 54
-    SHORT = 54
+    TALL = 88
+    SHORT = 44
 
     def __init__(self, version="", parent=None):
         super().__init__(parent)
@@ -7375,45 +7377,38 @@ class Header(QWidget):
         lay.setContentsMargins(26, 0, 22, 0)
         lay.setSpacing(0)
 
-        logo = QLabel()
-        logo_pixmap = pix("logo")
-        if logo_pixmap is not None:
-            # Scaled to the band. It was drawn at its own size, which was
-            # taller than the band once the band came down to 54px, so it
-            # spilled over the wordmark and sat on top of it.
-            side = self.TALL - 16
-            logo_pixmap = logo_pixmap.scaled(side, side, Qt.KeepAspectRatio,
-                                             Qt.SmoothTransformation)
-            logo.setPixmap(logo_pixmap)
-            logo.setFixedSize(logo_pixmap.size())
+        # The mark MM asked for: the drawn double helix, not the circular
+        # badge. The badge is the product logo at full size, where its
+        # lettering can be read; in a 56px slot on a dark band it rendered as
+        # a muddy disc with a ring round it. The badge still stands where it
+        # has the room: the About box and the installer icon.
+        logo = Icon("dna", 56, QColor("#cfe8ff"), 3.0)
+        logo.setFixedSize(56, 56)
         logo.setStyleSheet("background:transparent;")
         lay.addWidget(logo, 0, Qt.AlignVCenter)
-        lay.addSpacing(9)
+        lay.addSpacing(14)
 
         txt = QVBoxLayout()
-        txt.setSpacing(0)
-        txt.setContentsMargins(0, 0, 0, 0)
+        txt.setSpacing(4)
+        txt.setContentsMargins(0, 12, 0, 16)
         title = QLabel()
         title.setTextFormat(Qt.RichText)
-        title.setFont(font(15, QFont.DemiBold))
-        title.setStyleSheet("background:transparent; font-size:15px; font-weight:600;")
+        title.setFont(font(27, QFont.Bold))
+        title.setStyleSheet("background:transparent; font-size:27px; font-weight:700;")
         title.setText(
             '<span style="color:#00e8f0;">BIO</span>'
             '<span style="color:#ffffff;">INTELLIGENCE</span>'
-            '<sup style="color:#9fc4ee; font-size:8px;">&reg;</sup>'
+            '<sup style="color:#ffffff; font-size:15px;">&reg;</sup>'
         )
         subtitle = "RESEARCH OS  •  COMPUTATIONAL BIOLOGY WORKSPACE"
         if version:
             subtitle += f"  •  {version}"
-        sub = label(subtitle, 11, QFont.Normal, "#bcd3ee")
-        # One line, as the confirmed design has it. Stacked, the two lines
-        # came to more than the band is tall and the second was cut in half.
+        sub = label(subtitle, 13, QFont.Medium, "#e6f2ff")
         txt.addWidget(title)
+        txt.addWidget(sub)
         self._title, self._subtitle, self._text_block = title, sub, txt
         self._logo = logo
         lay.addLayout(txt)
-        lay.addSpacing(14)
-        lay.addWidget(sub, 0, Qt.AlignVCenter)
         lay.addStretch(1)
 
         # One example button for the whole application. Every page has an
@@ -7479,14 +7474,26 @@ class Header(QWidget):
         p = QPainter(self)
         p.setRenderHint(QPainter.SmoothPixmapTransform)
         r = self.rect()
-        p.fillRect(r, QColor("#0d2a4d"))     # the design's chrome colour
+        g = QLinearGradient(0, 0, r.width(), 0)
+        g.setColorAt(0.0, QColor("#011c4a"))
+        g.setColorAt(0.35, QColor("#00285f"))
+        g.setColorAt(0.75, QColor("#003179"))
+        g.setColorAt(1.0, QColor("#002053"))
+        p.fillRect(r, g)
         # subtle vertical darkening at the bottom
         g2 = QLinearGradient(0, 0, 0, r.height())
         g2.setColorAt(0, QColor(0, 0, 0, 0))
         g2.setColorAt(1, QColor(0, 10, 40, 60))
         p.fillRect(r, g2)
-        # No artwork. The helix photograph that used to run across this band
-        # carried no information and is not in the confirmed design.
+        # The helix belongs to the dashboard only. On a working page it is
+        # decoration competing with the results for the same pixels.
+        if self.compact:
+            return
+        hx = pix("header_helix")
+        scale = r.height() / hx.height()
+        tw = hx.width() * scale
+        x0 = max(500.0, r.width() * 0.311)
+        p.drawPixmap(QRectF(x0, 0, tw, r.height()), hx, QRectF(hx.rect()))
 
 
 # --------------------------------------------------------------------------
