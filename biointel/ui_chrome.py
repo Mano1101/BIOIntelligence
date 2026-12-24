@@ -7377,16 +7377,22 @@ class Header(QWidget):
         lay.setContentsMargins(26, 0, 22, 0)
         lay.setSpacing(0)
 
-        # The mark MM asked for: the drawn double helix, not the circular
-        # badge. The badge is the product logo at full size, where its
-        # lettering can be read; in a 56px slot on a dark band it rendered as
-        # a muddy disc with a ring round it. The badge still stands where it
-        # has the room: the About box and the installer icon.
-        logo = Icon("dna", 56, QColor("#cfe8ff"), 3.0)
-        logo.setFixedSize(56, 56)
+        # MM's logo. I had swapped it for a drawn helix glyph because the
+        # badge looked muddy at 56px. That was not mine to decide twice over:
+        # it is his mark, and a mark that is hard to read is a sizing problem,
+        # not a reason to substitute someone else's drawing for it. It is
+        # given the full height the band allows.
+        logo = QLabel()
+        logo_pixmap = pix("logo")
+        if logo_pixmap is not None:
+            side = self.TALL - 18
+            logo_pixmap = logo_pixmap.scaled(side, side, Qt.KeepAspectRatio,
+                                             Qt.SmoothTransformation)
+            logo.setPixmap(logo_pixmap)
+            logo.setFixedSize(logo_pixmap.size())
         logo.setStyleSheet("background:transparent;")
         lay.addWidget(logo, 0, Qt.AlignVCenter)
-        lay.addSpacing(14)
+        lay.addSpacing(12)
 
         txt = QVBoxLayout()
         txt.setSpacing(4)
